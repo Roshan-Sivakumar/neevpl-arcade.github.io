@@ -1,0 +1,289 @@
+{
+  "updated_at": "2026-12-06T17:59:03.276Z",
+  "current_gw": 14,
+  "gw_meta": {
+    "name": "Gameweek 14",
+    "finished": false,
+    "deadline_time": "2026-12-05T11:00:00Z",
+    "average_entry_score": 36,
+    "highest_score": 113
+  },
+  "league": {
+    "id": 2497227,
+    "name": "NeevPL",
+    "type": "classic",
+    "created": "2026-11-13T12:48:57.662995Z"
+  },
+  "standings": [
+    {
+      "id": 1720853,
+      "entry": 1720853,
+      "entry_name": "spudszftw",
+      "player_name": "Vinayak Sharma",
+      "rank": 1,
+      "last_rank": 1,
+      "rank_sort": 1,
+      "event_total": 51,
+      "total": 223
+    },
+    {
+      "id": 11302883,
+      "entry": 11302883,
+      "entry_name": "Akshat's Team",
+      "player_name": "Akshat M",
+      "rank": 2,
+      "last_rank": 3,
+      "rank_sort": 2,
+      "event_total": 56,
+      "total": 208
+    },
+    {
+      "id": 11302532,
+      "entry": 11302532,
+      "entry_name": "GREENBLAZE",
+      "player_name": "Pranav Chowdary",
+      "rank": 3,
+      "last_rank": 2,
+      "rank_sort": 3,
+      "event_total": 45,
+      "total": 206
+    },
+    {
+      "id": 11303325,
+      "entry": 11303325,
+      "entry_name": "Mohnish H's Team",
+      "player_name": "Mohnish H Reddy",
+      "rank": 4,
+      "last_rank": 5,
+      "rank_sort": 4,
+      "event_total": 47,
+      "total": 192
+    },
+    {
+      "id": 11306997,
+      "entry": 11306997,
+      "entry_name": "coldpraxx",
+      "player_name": "Hecker _PR",
+      "rank": 5,
+      "last_rank": 9,
+      "rank_sort": 5,
+      "event_total": 49,
+      "total": 186
+    },
+    {
+      "id": 11305633,
+      "entry": 11305633,
+      "entry_name": "Tony Team",
+      "player_name": "Rohan Tony",
+      "rank": 6,
+      "last_rank": 10,
+      "rank_sort": 6,
+      "event_total": 51,
+      "total": 183
+    },
+    {
+      "id": 11303169,
+      "entry": 11303169,
+      "entry_name": "Varun's Team",
+      "player_name": "Varun Siddam",
+      "rank": 7,
+      "last_rank": 11,
+      "rank_sort": 7,
+      "event_total": 48,
+      "total": 180
+    },
+    {
+      "id": 11298381,
+      "entry": 11298381,
+      "entry_name": "Omkar's Team",
+      "player_name": "Omkar Swamy",
+      "rank": 8,
+      "last_rank": 6,
+      "rank_sort": 8,
+      "event_total": 36,
+      "total": 180
+    },
+    {
+      "id": 11306205,
+      "entry": 11306205,
+      "entry_name": "Kaiser Crown XI",
+      "player_name": "Mohit P",
+      "rank": 9,
+      "last_rank": 13,
+      "rank_sort": 9,
+      "event_total": 54,
+      "total": 179
+    },
+    {
+      "id": 9799371,
+      "entry": 9799371,
+      "entry_name": "chair",
+      "player_name": "Dhruv Joshi",
+      "rank": 10,
+      "last_rank": 8,
+      "rank_sort": 10,
+      "event_total": 37,
+      "total": 178
+    },
+    {
+      "id": 11049055,
+      "entry": 11049055,
+      "entry_name": "AFC",
+      "player_name": "Adish Das",
+      "rank": 11,
+      "last_rank": 12,
+      "rank_sort": 11,
+      "event_total": 41,
+      "total": 172
+    },
+    {
+      "id": 11302746,
+      "entry": 11302746,
+      "entry_name": "beru",
+      "player_name": "Aryan Choudhary",
+      "rank": 12,
+      "last_rank": 4,
+      "rank_sort": 12,
+      "event_total": 22,
+      "total": 171
+    },
+    {
+      "id": 11298366,
+      "entry": 11298366,
+      "entry_name": "Sreesh's team",
+      "player_name": "Sreesh Srikanth",
+      "rank": 13,
+      "last_rank": 14,
+      "rank_sort": 13,
+      "event_total": 49,
+      "total": 168
+    },
+    {
+      "id": 11302927,
+      "entry": 11302927,
+      "entry_name": "mallu_represent",
+      "player_name": "Nived Nair",
+      "rank": 14,
+      "last_rank": 18,
+      "rank_sort": 14,
+      "event_total": 43,
+      "total": 158
+    },
+    {
+      "id": 11134514,
+      "entry": 11134514,
+      "entry_name": "Sunrisers Manchester",
+      "player_name": "Rishabh P",
+      "rank": 15,
+      "last_rank": 15,
+      "rank_sort": 15,
+      "event_total": 44,
+      "total": 157
+    },
+    {
+      "id": 11300892,
+      "entry": 11300892,
+      "entry_name": "Vidhatru's Team",
+      "player_name": "Vidhatru Donthi",
+      "rank": 16,
+      "last_rank": 17,
+      "rank_sort": 16,
+      "event_total": 36,
+      "total": 152
+    },
+    {
+      "id": 9971421,
+      "entry": 9971421,
+      "entry_name": "unactivated_liver",
+      "player_name": "rishon rejish",
+      "rank": 17,
+      "last_rank": 16,
+      "rank_sort": 17,
+      "event_total": 35,
+      "total": 152
+    },
+    {
+      "id": 11352647,
+      "entry": 11352647,
+      "entry_name": "Roshan's Team",
+      "player_name": "Roshan Sivakumar",
+      "rank": 18,
+      "last_rank": 19,
+      "rank_sort": 18,
+      "event_total": 35,
+      "total": 96
+    }
+  ],
+  "news": [
+    {
+      "title": "Glazer 'doesn't blame' fans for frustration, but what next for Man Utd?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cky86l6qynnno?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United co-chair Avi Glazer speaks about the protests that caused Saturday's Premier League clash with Coventry to be delayed by 95 minutes.",
+      "pubDate": "Sun, 06 Dec 2026 11:59:19 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Palmer criticism 'ridiculous' says team-mate Rogers",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cj62pd236rk9o?at_medium=RSS&at_campaign=rss",
+      "description": "Morgan Rogers says critics of his Chelsea team-mate Cole Palmer \"don't know what they're talking about\".",
+      "pubDate": "Sun, 06 Dec 2026 17:00:14 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "How Kinsky became Tottenham's 'warrior' goalkeeper",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cv36g4g9r1pxo?at_medium=RSS&at_campaign=rss",
+      "description": "As he prepares to face Arsenal in the north London derby, Tottenham goalkeeper Antonin Kinsky is looking forward - not back - after putting the lowest moment of his career behind him.",
+      "pubDate": "Sun, 06 Dec 2026 07:45:34 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "The lowest-quality title race in years? Man City and Co stumble again",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c63rgz3wpz4ro?at_medium=RSS&at_campaign=rss",
+      "description": "Brentford 1-1 Man City: Premier League title chasing pack continue to falter",
+      "pubDate": "Sat, 05 Dec 2026 23:50:16 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Anderson shines as Igor Thiago gets reward - player ratings for Brentford v Man City",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cm2kl89ge30eo?at_medium=RSS&at_campaign=rss",
+      "description": "How Brentford and Manchester City's players rated in their 1-1 Premier League draw.",
+      "pubDate": "Sat, 05 Dec 2026 21:58:18 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Frank stunned as Palace suffer late heartbreak twice in four days",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cm5y1gl3n5e4o?at_medium=RSS&at_campaign=rss",
+      "description": "Bottom-placed Crystal Palace have twice led in stoppage time in the past few days only to not see out a win.",
+      "pubDate": "Sat, 05 Dec 2026 18:48:04 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man Utd claim first win under Pochettino against Coventry",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c933g8x5jxmzo?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United secure their first Premier League win since August with a decisive 3-1 win against Coventry. Kick-off was delayed by 95 minutes due to an earlier fan protest.",
+      "pubDate": "Sat, 05 Dec 2026 22:31:04 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Brentford's Igor Thiago snatches late equaliser against Man City",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c9kgmkj574rxo?at_medium=RSS&at_campaign=rss",
+      "description": "A 88th-minute equaliser from Brentford striker Igor Thiago prevents Manchester City from moving within a point of Premier League leaders Arsenal.",
+      "pubDate": "Sat, 05 Dec 2026 22:39:11 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Chelsea impress in victory over 10-man Liverpool",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cwp802gmzl7qo?at_medium=RSS&at_campaign=rss",
+      "description": "Chelsea register successive Premier League wins for the first time since mid-October after cruising to a 3-0 win over 10-man Liverpool at Stamford Bridge.",
+      "pubDate": "Sat, 05 Dec 2026 22:45:10 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Villa fight back from three goals down to earn draw against Palace",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c68081zp1x78o?at_medium=RSS&at_campaign=rss",
+      "description": "Aston Villa produce a stunning recovery from 3-0 down with 11 minutes left to salvage a point against Crystal Palace.",
+      "pubDate": "Sat, 05 Dec 2026 22:45:26 GMT",
+      "source": "BBC Sport"
+    }
+  ]
+}
