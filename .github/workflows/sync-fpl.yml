@@ -1,0 +1,201 @@
+name: Sync Live FPL Data & PL News (neev pl)
+
+on:
+  schedule:
+    # Runs automatically every 15 minutes
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-fpl-data-2497227
+  cancel-in-progress: true
+
+env:
+  FPL_LEAGUE_ID: '2497227'
+
+jobs:
+  sync-fpl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch live FPL standings & BBC Premier League news
+        run: |
+          node << 'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const LEAGUE_ID = process.env.FPL_LEAGUE_ID || '2497227';
+          const JSON_HEADERS = {
+            'User-Agent': 'Mozilla/5.0 (compatible; NeevPL-Arcade-Tracker/2.0)',
+            'Accept': 'application/json',
+          };
+          const XML_HEADERS = {
+            'User-Agent': 'Mozilla/5.0 (compatible; NeevPL-Arcade-Tracker/2.0)',
+            'Accept': 'application/rss+xml, application/xml, text/xml',
+          };
+
+          async function fetchJson(url) {
+            const res = await fetch(url, { headers: JSON_HEADERS });
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status} fetching ${url}`);
+            }
+            return res.json();
+          }
+
+          function decodeXmlEntities(str) {
+            return String(str || '')
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+              .replace(/&amp;/g, '&')
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;/g, "'")
+              .replace(/&apos;/g, "'")
+              .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
+              .replace(/<[^>]+>/g, '')
+              .replace(/\s+/g, ' ')
+              .trim();
+          }
+
+          function extractTag(block, tagName) {
+            const regex = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`, 'i');
+            const match = block.match(regex);
+            return match ? decodeXmlEntities(match[1]) : '';
+          }
+
+          async function fetchPremierLeagueNews() {
+            const rssUrl = 'https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml';
+            try {
+              const res = await fetch(rssUrl, { headers: XML_HEADERS });
+              if (!res.ok) {
+                throw new Error(`HTTP ${res.status} fetching BBC RSS`);
+              }
+              const xml = await res.text();
+              const itemMatches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+              const news = [];
+
+              for (const itemXml of itemMatches.slice(0, 10)) {
+                const title = extractTag(itemXml, 'title');
+                const link = extractTag(itemXml, 'link');
+                const description = extractTag(itemXml, 'description');
+                const pubDate = extractTag(itemXml, 'pubDate');
+                if (title && link) {
+                  news.push({
+                    title,
+                    link,
+                    description,
+                    pubDate,
+                    source: 'BBC Sport',
+                  });
+                }
+              }
+              return news;
+            } catch (err) {
+              console.warn('BBC RSS fetch failed, continuing with empty news array:', err.message);
+              return [];
+            }
+          }
+
+          async function main() {
+            // 1. Fetch active Gameweek from bootstrap-static
+            const bootstrap = await fetchJson('https://fantasy.premierleague.com/api/bootstrap-static/');
+            const events = Array.isArray(bootstrap.events) ? bootstrap.events : [];
+
+            const activeEvent =
+              events.find((e) => e.is_current === true) ||
+              events.find((e) => e.is_next === true) ||
+              events.filter((e) => e.finished).slice(-1)[0] ||
+              events[0] ||
+              { id: 1, name: 'Gameweek 1', finished: false, average_entry_score: 0, highest_score: 0 };
+
+            const currentGw = Number(activeEvent.id) || 1;
+
+            // 2. Fetch live Classic League standings for neev pl (2497227)
+            const classicBaseUrl = `https://fantasy.premierleague.com/api/leagues-classic/${LEAGUE_ID}/standings/`;
+            let page = 1;
+            let hasNext = true;
+            let leagueInfo = null;
+            const rawStandings = [];
+
+            while (hasNext && page <= 10) {
+              const data = await fetchJson(`${classicBaseUrl}?page_standings=${page}`);
+              if (!leagueInfo) leagueInfo = data.league || {};
+              const results = data.standings?.results || [];
+              rawStandings.push(...results);
+              hasNext = Boolean(data.standings?.has_next);
+              page += 1;
+            }
+
+            const standings = rawStandings.map((row, idx) => ({
+              id: row.id ?? row.entry ?? idx + 1,
+              entry: Number(row.entry),
+              entry_name: row.entry_name || `Team #${row.entry}`,
+              player_name: row.player_name || 'Unknown Manager',
+              rank: Number(row.rank ?? idx + 1),
+              last_rank: Number(row.last_rank ?? row.rank ?? idx + 1),
+              rank_sort: Number(row.rank_sort ?? row.rank ?? idx + 1),
+              event_total: Number(row.event_total ?? 0),
+              total: Number(row.total ?? 0),
+            }));
+
+            // 3. Fetch latest Premier League headlines from BBC Sport RSS
+            const news = await fetchPremierLeagueNews();
+
+            const output = {
+              updated_at: new Date().toISOString(),
+              current_gw: currentGw,
+              gw_meta: {
+                name: activeEvent.name || `Gameweek ${currentGw}`,
+                finished: Boolean(activeEvent.finished),
+                deadline_time: activeEvent.deadline_time || null,
+                average_entry_score: Number(activeEvent.average_entry_score ?? 0),
+                highest_score: Number(activeEvent.highest_score ?? 0),
+              },
+              league: {
+                id: Number(leagueInfo?.id) || Number(LEAGUE_ID),
+                name: leagueInfo?.name || 'neev pl',
+                type: 'classic',
+                created: leagueInfo?.created || null,
+              },
+              standings,
+              news,
+            };
+
+            const outPath = path.resolve(process.cwd(), 'fpl-data.json');
+            fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
+            console.log(
+              `Wrote fpl-data.json for "${output.league.name}" (League ${output.league.id}, GW ${currentGw}, ${standings.length} managers, ${news.length} news headlines).`
+            );
+          }
+
+          main().catch((err) => {
+            console.error('FPL sync failed:', err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit and push updated fpl-data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fpl-data.json
+          if git diff --staged --quiet; then
+            echo "No changes to fpl-data.json; skipping commit."
+          else
+            git commit -m "chore(fpl): sync live neev pl standings and PL news [skip ci]"
+            git push origin main
+          fi

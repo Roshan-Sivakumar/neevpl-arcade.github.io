@@ -1,0 +1,260 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'roshansivak10@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLeagueId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 32 && id.matches('^[0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isLeagueMember(leagueId) {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/leagues/$(leagueId)/members/$(request.auth.uid));
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidLeague(data, leagueId) {
+      return data.keys().hasAll(['leagueId', 'name', 'ownerId', 'createdAt'])
+        && data.keys().hasOnly(['leagueId', 'name', 'ownerId', 'createdAt'])
+        && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMember(data, leagueId, userId) {
+      return data.keys().hasAll(['userId', 'leagueId', 'displayName', 'role', 'joinedAt'])
+        && data.keys().hasOnly(['userId', 'leagueId', 'displayName', 'role', 'joinedAt'])
+        && data.userId is string && data.userId == userId && isValidId(data.userId)
+        && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.role is string && data.role == 'member'
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidSpice(val) {
+      return val is string && (val == 'MILD' || val == 'SPICY' || val == 'BRUTAL');
+    }
+
+    function isValidForfeit(data, leagueId) {
+      return data.keys().hasAll([
+          'leagueId', 'managerName', 'teamName', 'gw', 'spice',
+          'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'leagueId', 'managerName', 'teamName', 'gw', 'spice',
+          'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
+        && data.managerName is string && data.managerName.size() >= 1 && data.managerName.size() <= 80
+        && data.teamName is string && data.teamName.size() <= 80
+        && data.gw is int && data.gw >= 1 && data.gw <= 38
+        && isValidSpice(data.spice)
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
+        && data.status is string && (data.status == 'PENDING' || data.status == 'COMPLETED')
+        && data.createdBy is string && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBallot(data, leagueId) {
+      return data.keys().hasAll([
+          'leagueId', 'title', 'description', 'spice', 'votes',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'leagueId', 'title', 'description', 'spice', 'votes',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
+        && isValidSpice(data.spice)
+        && data.votes is int && data.votes >= 0 && data.votes <= 10000
+        && data.status is string && (data.status == 'OPEN' || data.status == 'LOCKED')
+        && data.createdBy is string && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Admin Registry (No client writes) ---
+    match /admins/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    // --- Leagues Root ---
+    match /leagues/{leagueId} {
+      allow get: if isVerifiedUser() && isValidLeagueId(leagueId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidLeagueId(leagueId)
+        && isValidLeague(incoming(), leagueId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidLeagueId(leagueId)
+        && isValidLeague(incoming(), leagueId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name']);
+      allow delete: if false;
+
+      // --- League Members (Master Gate Source of Truth) ---
+      match /members/{userId} {
+        allow get: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && (request.auth.uid == userId || isAdmin());
+        allow list: if isAdmin() && resource.data.leagueId == leagueId;
+        allow create: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && request.auth.uid == userId
+          && isValidMember(incoming(), leagueId, userId)
+          && incoming().joinedAt == request.time
+          && exists(/databases/$(database)/documents/leagues/$(leagueId));
+        allow update: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && isValidMember(incoming(), leagueId, userId)
+          && (request.auth.uid == userId || isAdmin())
+          && incoming().userId == existing().userId
+          && incoming().leagueId == existing().leagueId
+          && incoming().role == existing().role
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
+        allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(userId);
+      }
+
+      // --- Hall of Shame Forfeits ---
+      match /forfeits/{forfeitId} {
+        allow get: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(forfeitId)
+          && isLeagueMember(leagueId)
+          && resource.data.leagueId == leagueId;
+        allow list: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isLeagueMember(leagueId)
+          && resource.data.leagueId == leagueId;
+        allow create: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(forfeitId)
+          && isValidForfeit(incoming(), leagueId)
+          && incoming().createdBy == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isLeagueMember(leagueId);
+        allow update: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(forfeitId)
+          && isValidForfeit(incoming(), leagueId)
+          && incoming().leagueId == existing().leagueId
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && isLeagueMember(leagueId)
+          && (
+            // Action: Mark Pending Forfeit as Completed (Terminal Transition)
+            (
+              existing().status == 'PENDING'
+              && incoming().status == 'COMPLETED'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            ) ||
+            // Action: Admin Override / Re-open
+            (
+              isAdmin()
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'description', 'spice', 'updatedAt'])
+            )
+          );
+        allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(forfeitId);
+      }
+
+      // --- Forfeit Voting Ballots ---
+      match /ballots/{ballotId} {
+        allow get: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(ballotId)
+          && isLeagueMember(leagueId)
+          && resource.data.leagueId == leagueId;
+        allow list: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isLeagueMember(leagueId)
+          && resource.data.leagueId == leagueId;
+        allow create: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(ballotId)
+          && isValidBallot(incoming(), leagueId)
+          && incoming().createdBy == request.auth.uid
+          && incoming().status == 'OPEN'
+          && incoming().votes == 1
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isLeagueMember(leagueId);
+        allow update: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(ballotId)
+          && isValidBallot(incoming(), leagueId)
+          && incoming().leagueId == existing().leagueId
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && isLeagueMember(leagueId)
+          && (
+            // Action: Cast +1 Vote on an Open Ballot
+            (
+              existing().status == 'OPEN'
+              && incoming().status == 'OPEN'
+              && incoming().votes == existing().votes + 1
+              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'updatedAt'])
+            ) ||
+            // Action: Lock Ballot Winner (Terminal Transition)
+            (
+              existing().status == 'OPEN'
+              && incoming().status == 'LOCKED'
+              && incoming().votes == existing().votes
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            ) ||
+            // Action: Admin Reset Ballot
+            (
+              isAdmin()
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'votes', 'updatedAt'])
+            )
+          );
+        allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(ballotId);
+      }
+    }
+  }
+}

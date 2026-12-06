@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "League": {
+      "title": "League",
+      "description": "An FPL league container (e.g., neev pl, ID 2497227).",
+      "type": "object",
+      "properties": {
+        "leagueId": {
+          "type": "string",
+          "description": "Numeric FPL league identifier string.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the FPL league.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who initialized the league doc.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the league record was created."
+        }
+      },
+      "required": ["leagueId", "name", "ownerId", "createdAt"]
+    },
+    "LeagueMember": {
+      "title": "LeagueMember",
+      "description": "Membership record granting a verified user read/write access to league forfeits and ballots.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the league member.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "leagueId": {
+          "type": "string",
+          "description": "Parent league ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[0-9]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public arcade handle for the member (no PII).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member"],
+          "description": "Self-enrolled standard league member role."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the member joined."
+        }
+      },
+      "required": ["userId", "leagueId", "displayName", "role", "joinedAt"]
+    },
+    "Forfeit": {
+      "title": "Forfeit",
+      "description": "Assigned weekly Hall of Shame punishment for a league manager.",
+      "type": "object",
+      "properties": {
+        "leagueId": {
+          "type": "string",
+          "description": "Parent league ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[0-9]+$"
+        },
+        "managerName": {
+          "type": "string",
+          "description": "Assigned manager's display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "teamName": {
+          "type": "string",
+          "description": "Assigned manager's FPL team name.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "gw": {
+          "type": "integer",
+          "description": "Premier League Gameweek number (1-38)."
+        },
+        "spice": {
+          "type": "string",
+          "enum": ["MILD", "SPICY", "BRUTAL"],
+          "description": "Punishment severity level."
+        },
+        "description": {
+          "type": "string",
+          "description": "Forfeit punishment details.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "COMPLETED"],
+          "description": "Completion state of the assigned forfeit."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the user who logged the forfeit.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "leagueId",
+        "managerName",
+        "teamName",
+        "gw",
+        "spice",
+        "description",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BallotOption": {
+      "title": "BallotOption",
+      "description": "A candidate forfeit punishment in the interactive voting box.",
+      "type": "object",
+      "properties": {
+        "leagueId": {
+          "type": "string",
+          "description": "Parent league ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short uppercase forfeit option title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the proposed punishment.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "spice": {
+          "type": "string",
+          "enum": ["MILD", "SPICY", "BRUTAL"],
+          "description": "Punishment severity level."
+        },
+        "votes": {
+          "type": "integer",
+          "description": "Current cumulative vote count."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "LOCKED"],
+          "description": "Voting state; LOCKED is terminal once winner is assigned."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the user who created the ballot option.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "leagueId",
+        "title",
+        "description",
+        "spice",
+        "votes",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin registry entry keyed by UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Admin role marker."
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/leagues/{leagueId}": {
+      "schema": { "$ref": "#/entities/League" },
+      "description": "League root metadata for neev pl (2497227)."
+    },
+    "/leagues/{leagueId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/LeagueMember" },
+      "description": "League membership records gating subcollection access."
+    },
+    "/leagues/{leagueId}/forfeits/{forfeitId}": {
+      "schema": { "$ref": "#/entities/Forfeit" },
+      "description": "Hall of Shame assigned forfeits for the league."
+    },
+    "/leagues/{leagueId}/ballots/{ballotId}": {
+      "schema": { "$ref": "#/entities/BallotOption" },
+      "description": "Forfeit Voting Counter options and vote tallies."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted server-managed admin allowlist."
+    }
+  }
+}

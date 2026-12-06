@@ -1,29 +1,3006 @@
-<!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FPL Arcade &amp; Forfeit Tracker — GW 15</title>
-    <meta
-      name="description"
-      content="8-bit retro arcade Fantasy Premier League head-to-head matchup dashboard, league standings table, Hall of Shame forfeit log, and interactive punishment ballot box."
-    />
-    <meta property="og:title" content="FPL Arcade &amp; Forfeit Tracker — GW 15" />
-    <meta
-      property="og:description"
-      content="8-bit retro arcade Fantasy Premier League head-to-head matchup dashboard, league standings table, Hall of Shame forfeit log, and interactive punishment ballot box."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-dark-surface text-dark-on-surface min-h-screen relative overflow-x-hidden antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>neev pl — FPL Arcade &amp; Forfeit Tracker</title>
+  <meta name="description" content="neev pl (League ID: 2497227) 8-bit retro arcade Fantasy Premier League standings, live Premier League news, Hall of Shame forfeit tracker, and interactive forfeit voting counter." />
+  <meta property="og:title" content="neev pl — FPL Arcade &amp; Forfeit Tracker" />
+  <meta property="og:description" content="Live Fantasy Premier League standings, Premier League news, Hall of Shame forfeit tracker, and 8-bit forfeit voting counter for neev pl (League 2497227)." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #140c24;
+      --bg-surface-low: #1f1730;
+      --bg-royal: #2a174d;
+      --bg-cobalt: #1b2a6b;
+      --blue-primary: #2979ff;
+      --blue-container: #00429b;
+      --blue-ink: #00153b;
+      --red-crimson: #ff2a4b;
+      --red-container: #920021;
+      --red-ink: #ffedec;
+      --violet: #9d4edd;
+      --violet-ink: #07000d;
+      --gold: #ffd60a;
+      --gold-ink: #221b00;
+      --white: #f8f9fa;
+      --muted: #cec1e2;
+      --outline: #4b425d;
+      --font-pixel: 'Press Start 2P', monospace;
+      --font-body: 'VT323', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--white);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Pixel Grid & Subtle CRT Scanlines */
+    .arcade-backdrop {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      overflow-x: clip;
+      background-color: var(--bg-deep);
+      background-image:
+        linear-gradient(to right, rgba(41, 121, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 121, 255, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+      position: relative;
+    }
+
+    .crt-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.05) 3px,
+        rgba(0, 0, 0, 0.05) 4px
+      );
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Pixel Shadows & Bevel Controls */
+    .pixel-shadow {
+      box-shadow: 4px 4px 0 #000000;
+    }
+
+    .pixel-shadow-lg {
+      box-shadow: 5px 5px 0 #000000;
+    }
+
+    .btn-arcade {
+      appearance: none;
+      border-radius: 0;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1.45;
+      letter-spacing: 0.4px;
+      padding: 10px 14px;
+      border: 4px solid var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      max-width: 100%;
+      box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.35), 4px 4px 0 #000000;
+      transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), filter 120ms ease;
+    }
+
+    .btn-arcade:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-arcade:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.45), 2px 2px 0 #000000;
+    }
+
+    .btn-arcade:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .btn-arcade:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .btn-blue {
+      background: var(--blue-primary);
+      color: var(--blue-ink);
+    }
+
+    .btn-cobalt {
+      background: var(--bg-cobalt);
+      color: var(--white);
+      border-color: var(--outline);
+    }
+
+    .btn-cobalt:hover:not(:disabled) {
+      border-color: var(--blue-primary);
+    }
+
+    .btn-violet {
+      background: var(--violet);
+      color: var(--violet-ink);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .btn-red {
+      background: var(--red-crimson);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      font-size: 9px;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-width: 3px;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    /* Compact Sticky Top Bar with Small neev pl Logo */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      height: 58px;
+      background: var(--bg-royal);
+      border-bottom: 4px solid var(--blue-primary);
+      box-shadow: 0 4px 0 #000000;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-toggle-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+      background: var(--bg-cobalt);
+      color: var(--white);
+      border: 3px solid var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.35), 3px 3px 0 #000000;
+      transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), border-color 120ms ease;
+    }
+
+    .menu-toggle-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .menu-toggle-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.45), 1px 1px 0 #000000;
+    }
+
+    .menu-toggle-btn:focus-visible,
+    .top-logo-btn:focus-visible,
+    .drawer-close-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .top-logo-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      color: inherit;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .logo-crest {
+      width: 34px;
+      height: 34px;
+      background: var(--bg-cobalt);
+      border: 3px solid var(--gold);
+      box-shadow: 2px 2px 0 #000000;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wordmark-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .logo-wordmark {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 13px;
+      line-height: 1.15;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .logo-sub {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .meta-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 3px solid var(--white);
+      background: var(--bg-cobalt);
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    /* App Shell: Left Side Menu + Main Workspace */
+    .app-shell {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      align-items: start;
+      position: relative;
+      z-index: 10;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 22, 0.76);
+      z-index: 70;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      background: var(--bg-royal);
+      border-right: 4px solid var(--blue-primary);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .drawer-mobile-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 4px solid var(--outline);
+    }
+
+    .drawer-close-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+      background: var(--red-container);
+      color: var(--white);
+      border: 3px solid var(--red-crimson);
+      font-family: var(--font-pixel);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0 #000000;
+    }
+
+    .drawer-section-label {
+      margin: 0 0 10px;
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+    }
+
+    .side-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      width: 100%;
+      min-height: 48px;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 10px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--blue-primary);
+      color: var(--blue-ink);
+      border-color: var(--white);
+    }
+
+    .tab-count {
+      margin-left: auto;
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 9px;
+      border: 2px solid var(--red-crimson);
+      background: var(--red-container);
+      color: var(--red-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--bg-deep);
+      color: var(--gold);
+      border-color: var(--blue-ink);
+    }
+
+    .side-drawer-footer {
+      padding-top: 14px;
+      border-top: 4px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-league-meta {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--muted);
+    }
+
+    .main-workspace {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 18px 40px;
+      min-width: 0;
+    }
+
+    @media (min-width: 960px) {
+      .menu-toggle-btn {
+        display: none;
+      }
+      .top-bar {
+        padding: 0 20px;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .app-shell {
+        display: block;
+      }
+      .side-drawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        height: 100dvh;
+        width: min(296px, 84vw);
+        z-index: 80;
+        border-right: 4px solid var(--blue-primary);
+        box-shadow: 6px 0 0 #000000;
+        transform: translateX(-106%);
+        visibility: hidden;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms ease;
+      }
+      .side-drawer.open {
+        transform: translateX(0);
+        visibility: visible;
+      }
+      .drawer-mobile-head {
+        display: flex;
+      }
+      .main-workspace {
+        padding: 14px 12px 36px;
+      }
+    }
+
+    /* Danger Zone Banner */
+    .danger-banner {
+      background: var(--red-container);
+      border: 4px solid var(--red-crimson);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .danger-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .danger-icon-box {
+      background: var(--bg-deep);
+      border: 4px solid var(--red-crimson);
+      padding: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .danger-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .blink-badge {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      line-height: 1.4;
+      background: var(--gold);
+      color: var(--gold-ink);
+      padding: 4px 8px;
+      border: 2px solid var(--white);
+      animation: arcade-border-blink 900ms steps(2, start) infinite;
+    }
+
+    @keyframes arcade-border-blink {
+      0%, 49% { border-color: var(--white); }
+      50%, 100% { border-color: var(--red-crimson); }
+    }
+
+    .danger-kicker {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: var(--red-ink);
+    }
+
+    .danger-text {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.2;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .danger-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-pill-box {
+      background: var(--bg-deep);
+      border: 4px solid var(--red-crimson);
+      padding: 8px 14px;
+      text-align: right;
+    }
+
+    .score-pill-label {
+      margin: 0 0 2px;
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .score-pill-value {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 17px;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Headers */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 4px solid var(--blue-primary);
+    }
+
+    .section-head-red {
+      border-bottom-color: var(--red-crimson);
+    }
+
+    .section-head-gold {
+      border-bottom-color: var(--gold);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: clamp(13px, 2.5vw, 17px);
+      line-height: 1.45;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      font-family: var(--font-body);
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+
+    .section-meta {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* League Standings Table — Zero Horizontal Scroll on Mobile */
+    .table-frame {
+      width: 100%;
+      background: var(--bg-cobalt);
+      border: 4px solid var(--blue-primary);
+      overflow: hidden;
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .standings-table thead {
+      background: var(--blue-container);
+      border-bottom: 4px solid var(--blue-primary);
+    }
+
+    .standings-table th {
+      padding: 12px 8px;
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: var(--white);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .standings-table th.col-rnk { width: 68px; }
+    .standings-table th.col-gw { width: 68px; text-align: right; }
+    .standings-table th.col-tot { width: 82px; text-align: right; }
+
+    .sort-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sort-btn.active {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .standings-table tbody tr {
+      border-top: 2px solid var(--outline);
+    }
+
+    .standings-table tbody tr:nth-child(odd) {
+      background: var(--bg-royal);
+    }
+
+    .standings-table tbody tr:nth-child(even) {
+      background: var(--bg-cobalt);
+    }
+
+    .standings-table tbody tr.row-danger {
+      background: var(--red-container);
+    }
+
+    .standings-table td {
+      padding: 12px 8px;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .standings-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-delta {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .delta-up { color: #5ef2a5; }
+    .delta-down { color: var(--red-crimson); }
+    .delta-flat { color: var(--muted); }
+
+    .team-name {
+      margin: 0 0 2px;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--white);
+    }
+
+    .manager-name {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.15;
+      color: var(--muted);
+    }
+
+    .row-leader .team-name,
+    .row-leader .rank-cell,
+    .row-leader .gw-val,
+    .row-leader .tot-val {
+      color: var(--gold);
+    }
+
+    .row-danger .team-name,
+    .row-danger .manager-name,
+    .row-danger .rank-cell,
+    .row-danger .gw-val,
+    .row-danger .tot-val {
+      color: var(--red-ink);
+    }
+
+    .gw-val {
+      font-family: var(--font-body);
+      font-size: 24px;
+      color: var(--white);
+    }
+
+    .tot-val {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      color: var(--white);
+    }
+
+    /* Premier League News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .news-card {
+      background: var(--bg-royal);
+      border: 4px solid var(--blue-primary);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .news-card:nth-child(even) {
+      border-color: var(--violet);
+    }
+
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--outline);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--gold);
+    }
+
+    .news-date {
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 17px;
+    }
+
+    .news-headline {
+      margin: 0 0 8px;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .news-desc {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .news-link {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: var(--gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .news-link:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* Hall of Shame & Voting Forms */
+    .arcade-form {
+      background: var(--bg-cobalt);
+      border: 4px solid var(--violet);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .col-span-12 { grid-column: span 12; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-3 { grid-column: span 3; }
+    .col-span-2 { grid-column: span 2; }
+
+    .field label {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--white);
+    }
+
+    .arcade-input,
+    .arcade-select {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-deep);
+      color: var(--white);
+      border: 4px solid var(--blue-primary);
+      border-radius: 0;
+      padding: 8px 10px;
+      font-family: var(--font-body);
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .form-error {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: var(--red-ink);
+      background: var(--red-container);
+      border: 2px solid var(--red-crimson);
+      padding: 8px 10px;
+    }
+
+    /* Filter Bar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-surface-low);
+      border: 4px solid var(--outline);
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--blue-primary);
+      color: var(--blue-ink);
+    }
+
+    /* Hall of Shame Grid */
+    .shame-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .shame-card {
+      background: var(--bg-royal);
+      border: 4px solid var(--blue-primary);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .shame-card.spice-BRUTAL { border-color: var(--red-crimson); }
+    .shame-card.spice-SPICY { border-color: var(--violet); }
+    .shame-card.spice-MILD { border-color: var(--blue-primary); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-box {
+      width: 44px;
+      height: 44px;
+      background: var(--bg-cobalt);
+      border: 4px solid var(--white);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shame-manager {
+      margin: 0 0 2px;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .shame-sub {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 18px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .spice-tag {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      padding: 5px 7px;
+      flex-shrink: 0;
+      border: 2px solid var(--white);
+    }
+
+    .spice-tag.BRUTAL {
+      background: var(--red-container);
+      color: var(--red-ink);
+      border-color: var(--red-crimson);
+    }
+
+    .spice-tag.SPICY {
+      background: var(--violet);
+      color: var(--violet-ink);
+    }
+
+    .spice-tag.MILD {
+      background: var(--blue-primary);
+      color: var(--blue-ink);
+    }
+
+    .shame-desc {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 2px solid var(--outline);
+    }
+
+    .status-label {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+    }
+
+    .status-pending { color: var(--red-ink); }
+    .status-completed { color: var(--gold); }
+
+    /* Forfeit Voting Grid & Vote Meter */
+    .ballot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .ballot-card {
+      background: var(--bg-royal);
+      border: 4px solid var(--blue-primary);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .ballot-card.spice-BRUTAL { border-color: var(--red-crimson); }
+    .ballot-card.spice-SPICY { border-color: var(--violet); }
+    .ballot-card.spice-MILD { border-color: var(--blue-primary); }
+    .ballot-card.winner-locked { border-color: var(--gold); }
+
+    .ballot-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .ballot-desc {
+      margin: 10px 0 0;
+      font-family: var(--font-body);
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .meter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meter-label {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--gold);
+    }
+
+    .vote-count {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vote-meter-bar {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--bg-deep);
+      border: 2px solid var(--white);
+      padding: 4px;
+    }
+
+    .meter-seg {
+      height: 16px;
+      background: var(--bg-surface-low);
+    }
+
+    .meter-seg.filled-BRUTAL { background: var(--red-crimson); }
+    .meter-seg.filled-SPICY { background: var(--violet); }
+    .meter-seg.filled-MILD { background: var(--blue-primary); }
+
+    .toast-banner {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border: 4px solid var(--white);
+      padding: 14px 16px;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .empty-panel {
+      background: var(--bg-royal);
+      border: 4px solid var(--blue-primary);
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sync-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-surface-low);
+      border: 3px solid var(--outline);
+      font-family: var(--font-body);
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints — Mobile Touch Ergonomics & Zero Horizontal Scroll */
+    @media (max-width: 1100px) {
+      .ballot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .col-span-6, .col-span-5, .col-span-4, .col-span-3, .col-span-2 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .main-workspace {
+        padding: 12px 10px 32px;
+      }
+      .section-stack {
+        gap: 18px;
+      }
+      .pixel-shadow-lg {
+        box-shadow: 4px 4px 0 #000000;
+      }
+      .top-bar {
+        height: 56px;
+        padding: 0 10px;
+      }
+      .logo-wordmark {
+        font-size: 11px;
+      }
+      .logo-sub {
+        font-size: 14px;
+      }
+      .danger-banner {
+        padding: 12px;
+        gap: 12px;
+      }
+      .danger-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .danger-right .btn-arcade {
+        flex: 1 1 auto;
+      }
+      .news-grid,
+      .shame-grid,
+      .ballot-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .col-span-6, .col-span-5, .col-span-4, .col-span-3, .col-span-2 {
+        grid-column: span 12;
+      }
+      .controls-row {
+        width: 100%;
+      }
+      .filter-btn {
+        min-height: 36px;
+        padding: 8px 10px;
+      }
+      .arcade-input,
+      .arcade-select {
+        min-height: 44px;
+      }
+      .standings-table th {
+        padding: 10px 6px;
+        font-size: 8px;
+      }
+      .standings-table td {
+        padding: 10px 6px;
+      }
+      .standings-table th.col-rnk { width: 50px; }
+      .standings-table th.col-gw { width: 46px; }
+      .standings-table th.col-tot { width: 62px; }
+      .team-name { font-size: 9px; }
+      .manager-name { font-size: 16px; }
+      .gw-val { font-size: 20px; }
+      .tot-val { font-size: 10px; }
+      .rank-cell { font-size: 9px; gap: 3px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blink-badge {
+        animation: none;
+        border-color: var(--red-crimson);
+      }
+      .btn-arcade:active:not(:disabled),
+      .menu-toggle-btn:active {
+        transform: none;
+      }
+      .side-drawer,
+      .drawer-backdrop {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <div class="arcade-backdrop">
+    <!-- 1. COMPACT STICKY TOP BAR WITH SMALL NEEV PL LOGO -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button
+          id="menu-toggle-btn"
+          type="button"
+          class="menu-toggle-btn"
+          aria-label="Open navigation menu"
+          aria-controls="side-menu"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="2"></rect>
+            <rect x="2" y="7" width="12" height="2"></rect>
+            <rect x="2" y="11" width="12" height="2"></rect>
+          </svg>
+        </button>
+
+        <button id="top-logo-btn" type="button" class="top-logo-btn" aria-label="neev pl home">
+          <span class="logo-crest" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <rect x="2" y="1" width="12" height="10" fill="#2979ff"></rect>
+              <rect x="4" y="11" width="8" height="2" fill="#2979ff"></rect>
+              <rect x="6" y="13" width="4" height="2" fill="#2979ff"></rect>
+              <rect x="4" y="3" width="2" height="7" fill="#ffd60a"></rect>
+              <rect x="6" y="4" width="2" height="2" fill="#ffd60a"></rect>
+              <rect x="8" y="6" width="2" height="2" fill="#ffd60a"></rect>
+              <rect x="10" y="3" width="2" height="7" fill="#ffd60a"></rect>
+              <rect x="2" y="1" width="12" height="1" fill="#ff2a4b"></rect>
+            </svg>
+          </span>
+          <span class="logo-wordmark-wrap">
+            <span id="league-title" class="logo-wordmark">NEEV PL</span>
+            <span class="logo-sub">FPL ARCADE • 2497227</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="top-bar-right">
+        <div class="meta-box pixel-shadow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="#ffd60a" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="2" width="6" height="2"></rect>
+            <rect x="3" y="4" width="10" height="8"></rect>
+            <rect x="5" y="12" width="6" height="2"></rect>
+            <rect x="7" y="5" width="2" height="6" fill="#1b2a6b"></rect>
+          </svg>
+          <span id="gw-badge">GW --</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE SIDE DRAWER BACKDROP -->
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- APP SHELL: SIDE MENU + MAIN CONTENT -->
+    <div class="app-shell">
+      <aside id="side-menu" class="side-drawer" aria-label="Arcade Navigation Menu">
+        <div>
+          <div class="drawer-mobile-head">
+            <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+              <span class="logo-crest" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                  <rect x="2" y="1" width="12" height="10" fill="#2979ff"></rect>
+                  <rect x="4" y="11" width="8" height="2" fill="#2979ff"></rect>
+                  <rect x="6" y="13" width="4" height="2" fill="#2979ff"></rect>
+                  <rect x="4" y="3" width="2" height="7" fill="#ffd60a"></rect>
+                  <rect x="6" y="4" width="2" height="2" fill="#ffd60a"></rect>
+                  <rect x="8" y="6" width="2" height="2" fill="#ffd60a"></rect>
+                  <rect x="10" y="3" width="2" height="7" fill="#ffd60a"></rect>
+                  <rect x="2" y="1" width="12" height="1" fill="#ff2a4b"></rect>
+                </svg>
+              </span>
+              <span class="logo-wordmark">NEEV PL</span>
+            </div>
+            <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close navigation menu">
+              X
+            </button>
+          </div>
+
+          <nav aria-label="Arcade Dashboard Views" style="margin-top: 12px;">
+            <p class="drawer-section-label">MENU</p>
+            <div role="tablist" aria-orientation="vertical" class="side-nav-list">
+              <button
+                role="tab"
+                id="tab-main"
+                type="button"
+                aria-selected="true"
+                aria-controls="panel-main"
+                class="btn-arcade btn-cobalt tab-btn"
+                data-tab="main"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="3"></rect>
+                  <rect x="2" y="7" width="12" height="2"></rect>
+                  <rect x="2" y="11" width="12" height="3"></rect>
+                </svg>
+                <span>STANDINGS &amp; NEWS</span>
+              </button>
+
+              <button
+                role="tab"
+                id="tab-shame"
+                type="button"
+                aria-selected="false"
+                aria-controls="panel-shame"
+                class="btn-arcade btn-cobalt tab-btn"
+                data-tab="shame"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="4" y="2" width="8" height="2"></rect>
+                  <rect x="2" y="4" width="12" height="6"></rect>
+                  <rect x="4" y="10" width="8" height="2"></rect>
+                  <rect x="5" y="12" width="2" height="2"></rect>
+                  <rect x="9" y="12" width="2" height="2"></rect>
+                  <rect x="4" y="5" width="2" height="2" fill="#140c24"></rect>
+                  <rect x="10" y="5" width="2" height="2" fill="#140c24"></rect>
+                </svg>
+                <span>HALL OF SHAME</span>
+                <span id="pending-tab-badge" class="tab-count">0</span>
+              </button>
+
+              <button
+                role="tab"
+                id="tab-voting"
+                type="button"
+                aria-selected="false"
+                aria-controls="panel-voting"
+                class="btn-arcade btn-cobalt tab-btn"
+                data-tab="voting"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="3" y="2" width="10" height="4"></rect>
+                  <rect x="2" y="6" width="12" height="8"></rect>
+                  <rect x="5" y="8" width="6" height="2" fill="#140c24"></rect>
+                </svg>
+                <span>FORFEIT VOTING</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+
+        <div class="side-drawer-footer">
+          <p id="drawer-league-meta" class="drawer-league-meta">neev pl • League ID 2497227</p>
+          <button id="auth-btn" type="button" class="btn-arcade btn-cobalt btn-sm" style="width: 100%;">
+            <span id="auth-btn-label">CLOUD SYNC LOGIN</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN PANELS -->
+      <main class="main-workspace">
+        <!-- PANEL 1: MAIN TAB (1. DANGER ZONE BANNER -> 2. LEAGUE STANDINGS -> 3. PREMIER LEAGUE NEWS) -->
+        <section id="panel-main" role="tabpanel" aria-labelledby="tab-main" class="section-stack">
+          <!-- 1. GAMEWEEK DANGER ZONE BANNER -->
+          <section aria-label="Gameweek Danger Zone Alert" class="danger-banner pixel-shadow-lg">
+            <div class="danger-left">
+              <div class="danger-icon-box pixel-shadow" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 16 16" fill="#ff2a4b" shape-rendering="crispEdges">
+                  <rect x="4" y="1" width="8" height="2"></rect>
+                  <rect x="2" y="3" width="12" height="7"></rect>
+                  <rect x="4" y="10" width="8" height="2"></rect>
+                  <rect x="4" y="12" width="2" height="3"></rect>
+                  <rect x="7" y="12" width="2" height="3"></rect>
+                  <rect x="10" y="12" width="2" height="3"></rect>
+                  <rect x="4" y="5" width="3" height="3" fill="#140c24"></rect>
+                  <rect x="9" y="5" width="3" height="3" fill="#140c24"></rect>
+                  <rect x="7" y="8" width="2" height="2" fill="#140c24"></rect>
+                </svg>
+              </div>
+              <div>
+                <div class="danger-tags">
+                  <span class="blink-badge">IN DANGER OF FORFEIT</span>
+                  <span id="danger-kicker" class="danger-kicker">LOWEST LIVE GW SCORE</span>
+                </div>
+                <p id="danger-text" class="danger-text">LOADING LIVE STANDINGS...</p>
+              </div>
+            </div>
+
+            <div class="danger-right">
+              <button id="jump-vote-btn" type="button" class="btn-arcade btn-gold btn-sm">
+                VOTE FORFEIT
+              </button>
+              <div class="score-pill-box pixel-shadow">
+                <p id="danger-gw-label" class="score-pill-label">GW PTS</p>
+                <p id="danger-pts-value" class="score-pill-value">-- PTS</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. LEAGUE STANDINGS FIRST -->
+          <section aria-label="neev pl League Standings" class="section-block">
+            <div class="section-head">
+              <div>
+                <h2 id="standings-heading" class="section-title">NEEV PL — LEAGUE STANDINGS</h2>
+                <p id="standings-sub" class="section-subtitle">Live Classic Table • Sorted by Rank</p>
+              </div>
+              <span id="standings-meta" class="section-meta">LEAGUE 2497227</span>
+            </div>
+
+            <div class="table-frame pixel-shadow-lg">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-rnk">
+                      <button type="button" class="sort-btn active" data-sort="rank">RNK</button>
+                    </th>
+                    <th scope="col">TEAM / MANAGER</th>
+                    <th scope="col" class="col-gw">
+                      <button type="button" class="sort-btn" data-sort="gw">GW</button>
+                    </th>
+                    <th scope="col" class="col-tot">
+                      <button type="button" class="sort-btn" data-sort="tot">TOT</button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="standings-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3. PREMIER LEAGUE NEWS (REPLACES H2H STANDINGS) -->
+          <section aria-label="Premier League News Feed" class="section-block">
+            <div class="section-head section-head-gold">
+              <div>
+                <h2 class="section-title">PREMIER LEAGUE NEWS</h2>
+                <p id="news-sub" class="section-subtitle">Latest BBC Sport Premier League headlines</p>
+              </div>
+              <span id="news-source-tag" class="section-meta">BBC SPORT RSS</span>
+            </div>
+
+            <div id="news-grid" class="news-grid"></div>
+          </section>
+
+          <div class="sync-strip">
+            <span id="data-sync-status">Reading ./fpl-data.json...</span>
+            <span id="storage-mode-status">Persistence: Local Arcade Storage</span>
+          </div>
+        </section>
+
+        <!-- PANEL 2: HALL OF SHAME (FORFEIT TRACKER) -->
+        <section id="panel-shame" role="tabpanel" aria-labelledby="tab-shame" class="section-stack hidden">
+          <div class="section-head section-head-red">
+            <div>
+              <h2 class="section-title">HALL OF SHAME — FORFEIT TRACKER</h2>
+              <p class="section-subtitle">Assigned weekly punishments for lowest-scoring managers.</p>
+            </div>
+            <div class="controls-row">
+              <div class="filter-group" role="group" aria-label="Filter forfeits">
+                <button type="button" class="filter-btn active" data-shame-filter="ALL">ALL</button>
+                <button type="button" class="filter-btn" data-shame-filter="PENDING">PENDING</button>
+                <button type="button" class="filter-btn" data-shame-filter="COMPLETED">COMPLETED</button>
+              </div>
+              <button id="toggle-assign-form-btn" type="button" class="btn-arcade btn-violet btn-sm">
+                + ASSIGN FORFEIT
+              </button>
+              <span id="shame-summary" class="meta-box pixel-shadow">0 PENDING / 0 COMPLETED</span>
+            </div>
+          </div>
+
+          <form id="assign-forfeit-form" class="arcade-form pixel-shadow-lg hidden" novalidate>
+            <h3 class="form-title">ASSIGN NEW FORFEIT</h3>
+            <div class="form-grid">
+              <div class="field col-span-4">
+                <label for="shame-manager-input">MANAGER NAME</label>
+                <input
+                  id="shame-manager-input"
+                  class="arcade-input"
+                  list="league-managers-datalist"
+                  maxlength="80"
+                  placeholder="Select or type manager..."
+                  required
+                />
+                <datalist id="league-managers-datalist"></datalist>
+              </div>
+              <div class="field col-span-2">
+                <label for="shame-gw-input">GAMEWEEK</label>
+                <input
+                  id="shame-gw-input"
+                  class="arcade-input"
+                  type="number"
+                  min="1"
+                  max="38"
+                  value="15"
+                  required
+                />
+              </div>
+              <div class="field col-span-2">
+                <label for="shame-spice-select">SPICE LEVEL</label>
+                <select id="shame-spice-select" class="arcade-select">
+                  <option value="MILD">MILD</option>
+                  <option value="SPICY" selected>SPICY</option>
+                  <option value="BRUTAL">BRUTAL</option>
+                </select>
+              </div>
+              <div class="field col-span-4">
+                <label for="shame-desc-input">FORFEIT DESCRIPTION</label>
+                <input
+                  id="shame-desc-input"
+                  class="arcade-input"
+                  type="text"
+                  maxlength="400"
+                  placeholder="Punishment details..."
+                  required
+                />
+              </div>
+              <div class="field col-span-12" style="flex-direction: row; justify-content: flex-end; gap: 10px;">
+                <button id="cancel-assign-btn" type="button" class="btn-arcade btn-cobalt btn-sm">CANCEL</button>
+                <button type="submit" class="btn-arcade btn-gold btn-sm">ASSIGN FORFEIT</button>
+              </div>
+            </div>
+            <p id="assign-form-error" class="form-error hidden"></p>
+          </form>
+
+          <div id="shame-grid" class="shame-grid"></div>
+        </section>
+
+        <!-- PANEL 3: FORFEIT VOTING COUNTER -->
+        <section id="panel-voting" role="tabpanel" aria-labelledby="tab-voting" class="section-stack hidden">
+          <div class="section-head section-head-gold">
+            <div>
+              <h2 id="voting-heading" class="section-title">FORFEIT VOTING COUNTER</h2>
+              <p id="voting-subtitle" class="section-subtitle">Vote on this week's punishment. Highest Vote Meter wins when locked.</p>
+            </div>
+            <div class="controls-row">
+              <button id="toggle-ballot-form-btn" type="button" class="btn-arcade btn-violet btn-sm">
+                + ADD FORFEIT
+              </button>
+              <button id="lock-winner-btn" type="button" class="btn-arcade btn-gold btn-sm">
+                LOCK WINNER &amp; ASSIGN
+              </button>
+              <button id="reset-ballot-btn" type="button" class="btn-arcade btn-cobalt btn-sm hidden">
+                NEW BALLOT
+              </button>
+            </div>
+          </div>
+
+          <form id="add-ballot-form" class="arcade-form pixel-shadow-lg hidden" novalidate>
+            <h3 class="form-title">SUBMIT NEW FORFEIT OPTION</h3>
+            <div class="form-grid">
+              <div class="field col-span-4">
+                <label for="ballot-title-input">FORFEIT TITLE</label>
+                <input
+                  id="ballot-title-input"
+                  class="arcade-input"
+                  type="text"
+                  maxlength="80"
+                  placeholder="e.g. ICE BATH CHALLENGE"
+                  required
+                />
+              </div>
+              <div class="field col-span-5">
+                <label for="ballot-desc-input">DESCRIPTION</label>
+                <input
+                  id="ballot-desc-input"
+                  class="arcade-input"
+                  type="text"
+                  maxlength="400"
+                  placeholder="Short punishment details..."
+                  required
+                />
+              </div>
+              <div class="field col-span-3">
+                <label for="ballot-spice-select">SPICE LEVEL</label>
+                <select id="ballot-spice-select" class="arcade-select">
+                  <option value="MILD">MILD</option>
+                  <option value="SPICY" selected>SPICY</option>
+                  <option value="BRUTAL">BRUTAL</option>
+                </select>
+              </div>
+              <div class="field col-span-12" style="flex-direction: row; justify-content: flex-end; gap: 10px;">
+                <button id="cancel-ballot-btn" type="button" class="btn-arcade btn-cobalt btn-sm">CANCEL</button>
+                <button type="submit" class="btn-arcade btn-gold btn-sm">ADD OPTION</button>
+              </div>
+            </div>
+            <p id="ballot-form-error" class="form-error hidden"></p>
+          </form>
+
+          <div id="ballot-grid" class="ballot-grid"></div>
+          <div id="vote-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocFromServer,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      query,
+      where,
+      limit,
+      serverTimestamp,
+      increment,
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+    // =========================================================================
+    // 1. REAL PROVISIONED FIREBASE CONFIGURATION (neev pl, League ID 2497227)
+    // =========================================================================
+    const LEAGUE_ID = '2497227';
+    const ADMIN_EMAIL = 'roshansivak10@gmail.com';
+    const FIREBASE_CONFIG = {
+      projectId: 'gen-lang-client-0017240534',
+      appId: '1:1017111927118:web:76013a2b81f45f187ea61f',
+      apiKey: 'AIzaSyCujFIV3DWHy_JMx1gqrm9ZwXzxoqOi3Ok',
+      authDomain: 'gen-lang-client-0017240534.firebaseapp.com',
+      firestoreDatabaseId: 'ai-studio-neevplarcade-211d9cd4-39cb-4246-9972-f5b67a0b8c78',
+      storageBucket: 'gen-lang-client-0017240534.firebasestorage.app',
+      messagingSenderId: '1017111927118',
+    };
+
+    const STORAGE_KEYS = {
+      forfeits: 'neevpl_2497227_forfeits_v2',
+      ballots: 'neevpl_2497227_ballots_v2',
+      lockedWinner: 'neevpl_2497227_locked_v2',
+    };
+
+    const OperationType = {
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write',
+    };
+
+    // =========================================================================
+    // 2. FALLBACK DATA (Used automatically before fpl-data.json is generated)
+    // =========================================================================
+    const FALLBACK_FPL_DATA = {
+      updated_at: null,
+      current_gw: 15,
+      gw_meta: { name: 'Gameweek 15', finished: false, average_entry_score: 57, highest_score: 94 },
+      league: { id: 2497227, name: 'neev pl', type: 'classic' },
+      standings: [
+        { entry: 101, rank: 1, last_rank: 1, entry_name: "Klopp's Kopites", player_name: 'Alex Mercer', event_total: 78, total: 984 },
+        { entry: 102, rank: 2, last_rank: 3, entry_name: 'Saka Punch', player_name: 'Maya Lin', event_total: 71, total: 961 },
+        { entry: 103, rank: 3, last_rank: 2, entry_name: 'Sonny Side Up', player_name: 'Tariq Vance', event_total: 66, total: 928 },
+        { entry: 104, rank: 4, last_rank: 4, entry_name: 'Watkins Express', player_name: 'Chloe Grant', event_total: 66, total: 905 },
+        { entry: 105, rank: 5, last_rank: 6, entry_name: 'Isak Newtons', player_name: 'Priya Nair', event_total: 52, total: 874 },
+        { entry: 106, rank: 6, last_rank: 5, entry_name: "Varane's Villains", player_name: 'Samir Patel', event_total: 64, total: 849 },
+        { entry: 107, rank: 7, last_rank: 7, entry_name: "Palmer's Cold XI", player_name: 'Leo Rossi', event_total: 59, total: 812 },
+        { entry: 108, rank: 8, last_rank: 8, entry_name: 'Benchwarmers Utd', player_name: 'Dan Brooks', event_total: 29, total: 743 },
+      ],
+      news: [
+        {
+          title: 'Premier League title race tightens as top four all face tricky away fixtures',
+          description: 'Managers across the league weigh late fitness calls and captaincy swings ahead of the weekend deadline.',
+          link: 'https://www.bbc.com/sport/football/premier-league',
+          pubDate: 'Sample Headline • Sync Action pending',
+          source: 'BBC Sport',
+        },
+        {
+          title: 'Injury latest: Key midfielders return to full training before double fixture run',
+          description: 'Clubs issue updates on hamstring recoveries and yellow-card suspension tightropes across the top flight.',
+          link: 'https://www.bbc.com/sport/football/premier-league',
+          pubDate: 'Sample Headline • Sync Action pending',
+          source: 'BBC Sport',
+        },
+        {
+          title: 'Form guide: Which budget forwards are outperforming expected goals this month?',
+          description: 'A look at the clinical finishers climbing the Premier League scoring charts and shaking up mini-leagues.',
+          link: 'https://www.bbc.com/sport/football/premier-league',
+          pubDate: 'Sample Headline • Sync Action pending',
+          source: 'BBC Sport',
+        },
+        {
+          title: 'Manager press conferences: Rotation warnings ahead of busy winter schedule',
+          description: 'Bosses hint at tactical tweaks and minutes management with three matchdays packed into ten days.',
+          link: 'https://www.bbc.com/sport/football/premier-league',
+          pubDate: 'Sample Headline • Sync Action pending',
+          source: 'BBC Sport',
+        },
+      ],
+    };
+
+    const INITIAL_LOCAL_FORFEITS = [
+      {
+        id: 'forfeit-gw14',
+        managerName: 'Dan Brooks',
+        teamName: 'Benchwarmers Utd',
+        gw: 14,
+        spice: 'BRUTAL',
+        description: 'Perform a 90-second karaoke rendition of a rival club anthem at the next matchday meetup.',
+        status: 'PENDING',
+      },
+      {
+        id: 'forfeit-gw13',
+        managerName: 'Leo Rossi',
+        teamName: "Palmer's Cold XI",
+        gw: 13,
+        spice: 'SPICY',
+        description: 'Rename FPL squad to "Pep\'s Bald Fraud Academy" for two full gameweeks and bring match snacks.',
+        status: 'PENDING',
+      },
+      {
+        id: 'forfeit-gw12',
+        managerName: 'Samir Patel',
+        teamName: "Varane's Villains",
+        gw: 12,
+        spice: 'MILD',
+        description: 'Post a 60-second tactical apology video in the league group chat explaining your captain choice.',
+        status: 'COMPLETED',
+      },
+      {
+        id: 'forfeit-gw11',
+        managerName: 'Priya Nair',
+        teamName: 'Isak Newtons',
+        gw: 11,
+        spice: 'SPICY',
+        description: 'Wear a retro full-kit shin-pad combo during Sunday watch party.',
+        status: 'COMPLETED',
+      },
+    ];
+
+    const INITIAL_LOCAL_BALLOTS = [
+      {
+        id: 'ballot-wings',
+        title: 'GHOST PEPPER WINGS',
+        description: 'Eat 6 ghost-pepper wings on league livestream with zero milk allowed for 10 minutes.',
+        spice: 'BRUTAL',
+        votes: 9,
+        status: 'OPEN',
+      },
+      {
+        id: 'ballot-sign',
+        title: 'SHAME SIGN CHALLENGE',
+        description: 'Hold a cardboard sign reading "I CAPTAINED A BENCHWARMER" outside the pub for 30 mins.',
+        spice: 'SPICY',
+        votes: 6,
+        status: 'OPEN',
+      },
+      {
+        id: 'ballot-coffee',
+        title: 'ROUND OF ESPRESSOS',
+        description: 'Buy pre-match espressos for the top 3 managers in neev pl before next GW deadline.',
+        spice: 'MILD',
+        votes: 3,
+        status: 'OPEN',
+      },
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & FIREBASE INITIALIZATION
+    // =========================================================================
+    const state = {
+      activeTab: 'main',
+      sortKey: 'rank',
+      shameFilter: 'ALL',
+      fplData: FALLBACK_FPL_DATA,
+      isLiveFplData: false,
+      forfeits: loadLocalJson(STORAGE_KEYS.forfeits, INITIAL_LOCAL_FORFEITS),
+      ballots: loadLocalJson(STORAGE_KEYS.ballots, INITIAL_LOCAL_BALLOTS),
+      lockedWinnerId: loadLocalJson(STORAGE_KEYS.lockedWinner, null),
+      user: null,
+      firestoreReady: false,
+      unsubForfeits: null,
+      unsubBallots: null,
+    };
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+
+    function loadLocalJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return structuredClone(fallback);
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.forfeits, JSON.stringify(state.forfeits));
+        localStorage.setItem(STORAGE_KEYS.ballots, JSON.stringify(state.ballots));
+        localStorage.setItem(STORAGE_KEYS.lockedWinner, JSON.stringify(state.lockedWinnerId));
+      } catch {
+        // Ignore storage quota issues
+      }
+    }
+
+    function handleFirestoreError(error, operationType, path) {
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: auth?.currentUser?.uid ?? null,
+          email: auth?.currentUser?.email ?? null,
+          emailVerified: auth?.currentUser?.emailVerified ?? null,
+          isAnonymous: auth?.currentUser?.isAnonymous ?? null,
+          tenantId: auth?.currentUser?.tenantId ?? null,
+          providerInfo:
+            auth?.currentUser?.providerData?.map((p) => ({
+              providerId: p.providerId,
+              email: p.email,
+            })) || [],
+        },
+        operationType,
+        path,
+      };
+      console.error('Firestore Error:', JSON.stringify(errInfo));
+      return errInfo;
+    }
+
+    async function initFirebase() {
+      try {
+        firebaseApp = initializeApp(FIREBASE_CONFIG);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp, FIREBASE_CONFIG.firestoreDatabaseId);
+
+        // Startup connection check required by Firebase guidelines
+        try {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('the client is offline')) {
+            console.error('Firebase client is offline; falling back to localStorage.');
+          }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          state.user = user;
+          cleanupListeners();
+
+          if (user && user.emailVerified) {
+            try {
+              await ensureLeagueMembership(user);
+              state.firestoreReady = true;
+              attachFirestoreListeners();
+            } catch (err) {
+              state.firestoreReady = false;
+              handleFirestoreError(err, OperationType.WRITE, `leagues/${LEAGUE_ID}`);
+            }
+          } else {
+            state.firestoreReady = false;
+            state.forfeits = loadLocalJson(STORAGE_KEYS.forfeits, INITIAL_LOCAL_FORFEITS);
+            state.ballots = loadLocalJson(STORAGE_KEYS.ballots, INITIAL_LOCAL_BALLOTS);
+            state.lockedWinnerId = loadLocalJson(STORAGE_KEYS.lockedWinner, null);
+          }
+
+          renderAll();
+        });
+      } catch (err) {
+        console.warn('Firebase initialization failed; running in localStorage mode:', err);
+        state.firestoreReady = false;
+        renderAll();
+      }
+    }
+
+    function cleanupListeners() {
+      if (state.unsubForfeits) {
+        state.unsubForfeits();
+        state.unsubForfeits = null;
+      }
+      if (state.unsubBallots) {
+        state.unsubBallots();
+        state.unsubBallots = null;
+      }
+    }
+
+    async function ensureLeagueMembership(user) {
+      const leagueRef = doc(db, 'leagues', LEAGUE_ID);
+      const leagueSnap = await getDoc(leagueRef);
+      if (!leagueSnap.exists()) {
+        await setDoc(leagueRef, {
+          leagueId: LEAGUE_ID,
+          name: (state.fplData.league?.name || 'neev pl').slice(0, 80),
+          ownerId: user.uid,
+          createdAt: serverTimestamp(),
+        });
+      }
+
+      const memberRef = doc(db, 'leagues', LEAGUE_ID, 'members', user.uid);
+      const memberSnap = await getDoc(memberRef);
+      if (!memberSnap.exists()) {
+        const safeDisplay = (user.displayName || 'League Manager').trim().slice(0, 60) || 'League Manager';
+        await setDoc(memberRef, {
+          userId: user.uid,
+          leagueId: LEAGUE_ID,
+          displayName: safeDisplay,
+          role: 'member',
+          joinedAt: serverTimestamp(),
+        });
+      }
+    }
+
+    function attachFirestoreListeners() {
+      const forfeitsPath = `leagues/${LEAGUE_ID}/forfeits`;
+      const ballotsPath = `leagues/${LEAGUE_ID}/ballots`;
+
+      const forfeitsQuery = query(
+        collection(db, 'leagues', LEAGUE_ID, 'forfeits'),
+        where('leagueId', '==', LEAGUE_ID),
+        limit(100)
+      );
+
+      state.unsubForfeits = onSnapshot(
+        forfeitsQuery,
+        (snapshot) => {
+          const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.gw || 0) - (a.gw || 0));
+          state.forfeits = items;
+          renderShamePanel();
+          updateTabCounts();
+        },
+        (error) => {
+          handleFirestoreError(error, OperationType.LIST, forfeitsPath);
+          state.firestoreReady = false;
+          renderStorageStatus();
+        }
+      );
+
+      const ballotsQuery = query(
+        collection(db, 'leagues', LEAGUE_ID, 'ballots'),
+        where('leagueId', '==', LEAGUE_ID),
+        limit(50)
+      );
+
+      state.unsubBallots = onSnapshot(
+        ballotsQuery,
+        (snapshot) => {
+          const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          items.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+          state.ballots = items;
+          const lockedDoc = items.find((b) => b.status === 'LOCKED');
+          state.lockedWinnerId = lockedDoc ? lockedDoc.id : null;
+          renderVotingPanel();
+        },
+        (error) => {
+          handleFirestoreError(error, OperationType.LIST, ballotsPath);
+          state.firestoreReady = false;
+          renderStorageStatus();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 4. LOAD LIVE DATA FROM ./fpl-data.json (ZERO CORS ERRORS ON GITHUB PAGES)
+    // =========================================================================
+    async function loadLiveFplData() {
+      try {
+        const res = await fetch('./fpl-data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json && Array.isArray(json.standings) && json.standings.length > 0) {
+          state.fplData = {
+            updated_at: json.updated_at || null,
+            current_gw: Number(json.current_gw) || 1,
+            gw_meta: json.gw_meta || {},
+            league: json.league || { id: 2497227, name: 'neev pl', type: 'classic' },
+            standings: json.standings,
+            news: Array.isArray(json.news) && json.news.length > 0 ? json.news : FALLBACK_FPL_DATA.news,
+          };
+          state.isLiveFplData = true;
+        }
+      } catch {
+        state.fplData = FALLBACK_FPL_DATA;
+        state.isLiveFplData = false;
+      }
+
+      const gwInput = document.getElementById('shame-gw-input');
+      if (gwInput) gwInput.value = String(state.fplData.current_gw || 15);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. HELPERS & SAFE DOM RENDERING
+    // =========================================================================
+    function getLowestGwManager() {
+      const list = state.fplData.standings || [];
+      if (list.length === 0) {
+        return { entry: 0, entry_name: 'N/A', player_name: 'No Manager', event_total: 0, total: 0, rank: 0 };
+      }
+      return list.reduce((lowest, curr) => {
+        const currPts = Number(curr.event_total ?? 0);
+        const lowPts = Number(lowest.event_total ?? 0);
+        if (currPts < lowPts) return curr;
+        if (currPts === lowPts && Number(curr.total ?? 0) < Number(lowest.total ?? 0)) return curr;
+        return lowest;
+      }, list[0]);
+    }
+
+    function avatarPaletteForName(name) {
+      const palettes = [
+        ['#ffd60a', '#ff2a4b'],
+        ['#9d4edd', '#2979ff'],
+        ['#2979ff', '#ffd60a'],
+        ['#ff2a4b', '#9d4edd'],
+        ['#5ef2a5', '#2979ff'],
+      ];
+      let hash = 0;
+      const str = String(name || 'M');
+      for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) | 0;
+      return palettes[Math.abs(hash) % palettes.length];
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
+    }
+
+    function buildAvatarSvg(name) {
+      const [hat, jersey] = avatarPaletteForName(name);
+      const svg = createSvgEl('svg', { width: 32, height: 32, viewBox: '0 0 12 12', 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' });
+      svg.append(
+        createSvgEl('rect', { x: 3, y: 1, width: 6, height: 2, fill: hat }),
+        createSvgEl('rect', { x: 2, y: 3, width: 8, height: 4, fill: '#f8f9fa' }),
+        createSvgEl('rect', { x: 4, y: 4, width: 1, height: 1, fill: '#140c24' }),
+        createSvgEl('rect', { x: 7, y: 4, width: 1, height: 1, fill: '#140c24' }),
+        createSvgEl('rect', { x: 2, y: 7, width: 8, height: 4, fill: jersey })
+      );
+      return svg;
+    }
+
+    function buildSmallTrophySvg() {
+      const svg = createSvgEl('svg', { width: 14, height: 14, viewBox: '0 0 16 16', fill: '#ffd60a', 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' });
+      svg.append(
+        createSvgEl('rect', { x: 4, y: 2, width: 8, height: 6 }),
+        createSvgEl('rect', { x: 2, y: 3, width: 2, height: 3 }),
+        createSvgEl('rect', { x: 12, y: 3, width: 2, height: 3 }),
+        createSvgEl('rect', { x: 6, y: 8, width: 4, height: 3 }),
+        createSvgEl('rect', { x: 4, y: 11, width: 8, height: 3 })
+      );
+      return svg;
+    }
+
+    function buildSmallSkullSvg() {
+      const svg = createSvgEl('svg', { width: 14, height: 14, viewBox: '0 0 16 16', fill: '#ff2a4b', 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' });
+      svg.append(
+        createSvgEl('rect', { x: 4, y: 2, width: 8, height: 2 }),
+        createSvgEl('rect', { x: 2, y: 4, width: 12, height: 6 }),
+        createSvgEl('rect', { x: 4, y: 10, width: 8, height: 2 }),
+        createSvgEl('rect', { x: 5, y: 12, width: 2, height: 2 }),
+        createSvgEl('rect', { x: 9, y: 12, width: 2, height: 2 })
+      );
+      return svg;
+    }
+
+    function formatSafeHttpUrl(raw) {
+      try {
+        const u = new URL(String(raw || ''));
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+      } catch {
+        // invalid URL
+      }
+      return 'https://www.bbc.com/sport/football/premier-league';
+    }
+
+    function formatDateLabel(raw) {
+      if (!raw) return 'Latest';
+      const parsed = Date.parse(raw);
+      if (Number.isNaN(parsed)) return String(raw);
+      return new Intl.DateTimeFormat(undefined, {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date(parsed));
+    }
+
+    function makeDocId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`.replace(/[^a-zA-Z0-9_\-]/g, '');
+    }
+
+    // =========================================================================
+    // 6. RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderHeader();
+      renderDangerBanner();
+      renderStandingsTable();
+      renderNewsFeed();
+      renderManagerDatalist();
+      renderShamePanel();
+      renderVotingPanel();
+      updateTabCounts();
+      renderStorageStatus();
+    }
+
+    function renderHeader() {
+      const leagueName = (state.fplData.league?.name || 'neev pl').toUpperCase();
+      document.getElementById('league-title').textContent = leagueName;
+      document.getElementById('gw-badge').textContent = `GW ${state.fplData.current_gw || '--'}`;
+      const drawerMeta = document.getElementById('drawer-league-meta');
+      if (drawerMeta) {
+        drawerMeta.textContent = `${state.fplData.league?.name || 'neev pl'} • League ID ${LEAGUE_ID}`;
+      }
+
+      const authBtn = document.getElementById('auth-btn');
+      const authLabel = document.getElementById('auth-btn-label');
+      if (state.user) {
+        authBtn.classList.remove('btn-cobalt');
+        authBtn.classList.add('btn-gold');
+        const shortName = (state.user.displayName || 'SIGNED IN').split(' ')[0].toUpperCase().slice(0, 12);
+        authLabel.textContent = `${shortName} (LOGOUT)`;
+      } else {
+        authBtn.classList.remove('btn-gold');
+        authBtn.classList.add('btn-cobalt');
+        authLabel.textContent = 'CLOUD SYNC LOGIN';
+      }
+    }
+
+    function renderStorageStatus() {
+      const syncEl = document.getElementById('data-sync-status');
+      const modeEl = document.getElementById('storage-mode-status');
+
+      if (state.isLiveFplData && state.fplData.updated_at) {
+        syncEl.textContent = `Live fpl-data.json synced: ${formatDateLabel(state.fplData.updated_at)}`;
+      } else {
+        syncEl.textContent = 'Using fallback preview data until GitHub Action generates fpl-data.json';
+      }
+
+      if (state.firestoreReady && state.user) {
+        modeEl.textContent = `Persistence: Firebase Firestore Live (${state.user.displayName || 'Signed In'})`;
+      } else {
+        modeEl.textContent = 'Persistence: Local Storage Fallback (Sign in for Cloud Sync)';
+      }
+    }
+
+    function updateTabCounts() {
+      const pending = state.forfeits.filter((f) => f.status !== 'COMPLETED').length;
+      const badge = document.getElementById('pending-tab-badge');
+      badge.textContent = String(pending);
+      badge.classList.toggle('hidden', pending === 0);
+    }
+
+    function renderDangerBanner() {
+      const gw = state.fplData.current_gw || 15;
+      const lowest = getLowestGwManager();
+
+      document.getElementById('danger-kicker').textContent = `GW ${gw} LOWEST LIVE SCORE`;
+      document.getElementById('danger-gw-label').textContent = `GW ${gw} PTS`;
+      document.getElementById('danger-pts-value').textContent = `${Number(lowest.event_total ?? 0)} PTS`;
+      document.getElementById('danger-text').textContent =
+        `${String(lowest.player_name).toUpperCase()} ("${String(lowest.entry_name).toUpperCase()}") HAS THE LOWEST GW ${gw} SCORE — FORFEIT TARGET!`;
+    }
+
+    function renderStandingsTable() {
+      const leagueName = (state.fplData.league?.name || 'neev pl').toUpperCase();
+      const gw = state.fplData.current_gw || 15;
+      const standings = [...(state.fplData.standings || [])];
+      const lowest = getLowestGwManager();
+
+      document.getElementById('standings-heading').textContent = `${leagueName} — LEAGUE STANDINGS`;
+      document.getElementById('standings-sub').textContent =
+        `Live Classic Table • GW ${gw} • ${standings.length} Managers`;
+      document.getElementById('standings-meta').textContent =
+        state.isLiveFplData ? `LIVE • ID ${LEAGUE_ID}` : `PREVIEW • ID ${LEAGUE_ID}`;
+
+      standings.sort((a, b) => {
+        if (state.sortKey === 'gw') {
+          return Number(b.event_total ?? 0) - Number(a.event_total ?? 0) || Number(a.rank) - Number(b.rank);
+        }
+        if (state.sortKey === 'tot') {
+          return Number(b.total ?? 0) - Number(a.total ?? 0) || Number(a.rank) - Number(b.rank);
+        }
+        return Number(a.rank) - Number(b.rank);
+      });
+
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.sort === state.sortKey);
+      });
+
+      const tbody = document.getElementById('standings-tbody');
+      tbody.replaceChildren();
+
+      standings.forEach((row) => {
+        const tr = document.createElement('tr');
+        const isLeader = Number(row.rank) === 1;
+        const isLowestGw = Number(row.entry) === Number(lowest.entry);
+
+        if (isLeader) tr.classList.add('row-leader');
+        if (isLowestGw) tr.classList.add('row-danger');
+
+        // Rank Cell
+        const tdRank = document.createElement('td');
+        const rankWrap = document.createElement('div');
+        rankWrap.className = 'rank-cell';
+        if (isLeader) rankWrap.append(buildSmallTrophySvg());
+        else if (isLowestGw) rankWrap.append(buildSmallSkullSvg());
+        const rankNum = document.createElement('span');
+        rankNum.textContent = String(row.rank).padStart(2, '0');
+        rankWrap.append(rankNum);
+        tdRank.append(rankWrap);
+
+        const lastRank = Number(row.last_rank || row.rank);
+        const currRank = Number(row.rank);
+        const deltaSpan = document.createElement('span');
+        deltaSpan.className = 'rank-delta';
+        if (lastRank > currRank) {
+          deltaSpan.classList.add('delta-up');
+          deltaSpan.textContent = `▲${lastRank - currRank}`;
+        } else if (lastRank < currRank) {
+          deltaSpan.classList.add('delta-down');
+          deltaSpan.textContent = `▼${currRank - lastRank}`;
+        } else {
+          deltaSpan.classList.add('delta-flat');
+          deltaSpan.textContent = '•';
+        }
+        tdRank.append(deltaSpan);
+
+        // Team & Manager Cell
+        const tdTeam = document.createElement('td');
+        const teamP = document.createElement('p');
+        teamP.className = 'team-name';
+        teamP.textContent = row.entry_name || 'Unknown Team';
+        const mgrP = document.createElement('p');
+        mgrP.className = 'manager-name';
+        mgrP.textContent = isLowestGw ? `${row.player_name} (Danger Zone)` : row.player_name;
+        tdTeam.append(teamP, mgrP);
+
+        // GW Points Cell
+        const tdGw = document.createElement('td');
+        tdGw.className = 'num';
+        const gwSpan = document.createElement('span');
+        gwSpan.className = 'gw-val';
+        gwSpan.textContent = String(Number(row.event_total ?? 0));
+        tdGw.append(gwSpan);
+
+        // Total Points Cell
+        const tdTot = document.createElement('td');
+        tdTot.className = 'num';
+        const totSpan = document.createElement('span');
+        totSpan.className = 'tot-val';
+        totSpan.textContent = String(Number(row.total ?? 0));
+        tdTot.append(totSpan);
+
+        tr.append(tdRank, tdTeam, tdGw, tdTot);
+        tbody.append(tr);
+      });
+    }
+
+    function renderNewsFeed() {
+      const grid = document.getElementById('news-grid');
+      grid.replaceChildren();
+      const articles = state.fplData.news && state.fplData.news.length > 0
+        ? state.fplData.news
+        : FALLBACK_FPL_DATA.news;
+
+      document.getElementById('news-source-tag').textContent =
+        state.isLiveFplData ? 'LIVE BBC SPORT' : 'SAMPLE FEED';
+
+      articles.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'news-card pixel-shadow-lg';
+
+        const topWrap = document.createElement('div');
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+
+        const srcSpan = document.createElement('span');
+        srcSpan.textContent = `NEWS #${String(index + 1).padStart(2, '0')} • ${(item.source || 'BBC SPORT').toUpperCase()}`;
+        const dateSpan = document.createElement('span');
+        dateSpan.className = 'news-date';
+        dateSpan.textContent = formatDateLabel(item.pubDate);
+        meta.append(srcSpan, dateSpan);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'news-headline';
+        h3.textContent = item.title || 'Premier League Update';
+
+        const desc = document.createElement('p');
+        desc.className = 'news-desc';
+        desc.textContent = item.description || 'Read the full Premier League story on BBC Sport.';
+
+        topWrap.append(meta, h3, desc);
+
+        const footer = document.createElement('div');
+        const link = document.createElement('a');
+        link.className = 'news-link';
+        link.href = formatSafeHttpUrl(item.link);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'READ FULL STORY >>';
+        footer.append(link);
+
+        card.append(topWrap, footer);
+        grid.append(card);
+      });
+    }
+
+    function renderManagerDatalist() {
+      const dl = document.getElementById('league-managers-datalist');
+      dl.replaceChildren();
+      (state.fplData.standings || []).forEach((row) => {
+        const opt = document.createElement('option');
+        opt.value = row.player_name;
+        opt.label = `${row.player_name} (${row.entry_name})`;
+        dl.append(opt);
+      });
+    }
+
+    function renderShamePanel() {
+      const pending = state.forfeits.filter((f) => f.status !== 'COMPLETED').length;
+      const completed = state.forfeits.filter((f) => f.status === 'COMPLETED').length;
+      document.getElementById('shame-summary').textContent = `${pending} PENDING / ${completed} COMPLETED`;
+
+      document.querySelectorAll('[data-shame-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.shameFilter === state.shameFilter);
+      });
+
+      const visible = state.forfeits.filter((item) => {
+        if (state.shameFilter === 'PENDING') return item.status !== 'COMPLETED';
+        if (state.shameFilter === 'COMPLETED') return item.status === 'COMPLETED';
+        return true;
+      });
+
+      const grid = document.getElementById('shame-grid');
+      grid.replaceChildren();
+
+      if (visible.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-panel pixel-shadow-lg';
+        empty.style.gridColumn = '1 / -1';
+
+        const title = document.createElement('p');
+        title.className = 'section-title';
+        title.textContent = `NO ${state.shameFilter} FORFEITS LOGGED`;
+
+        const sub = document.createElement('p');
+        sub.className = 'section-subtitle';
+        sub.textContent = 'Assign a punishment above or lock a winner in the Forfeit Voting tab.';
+
+        empty.append(title, sub);
+        grid.append(empty);
+        return;
+      }
+
+      const isAdminUser = Boolean(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
+
+      visible.forEach((entry) => {
+        const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(entry.spice) ? entry.spice : 'SPICY';
+        const isDone = entry.status === 'COMPLETED';
+
+        const card = document.createElement('article');
+        card.className = `shame-card spice-${spice} pixel-shadow-lg`;
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const avatarRow = document.createElement('div');
+        avatarRow.className = 'avatar-row';
+
+        const avatarBox = document.createElement('div');
+        avatarBox.className = 'avatar-box';
+        avatarBox.append(buildAvatarSvg(entry.managerName));
+
+        const info = document.createElement('div');
+        const mgrEl = document.createElement('p');
+        mgrEl.className = 'shame-manager';
+        mgrEl.textContent = String(entry.managerName || 'MANAGER').toUpperCase();
+        const subEl = document.createElement('p');
+        subEl.className = 'shame-sub';
+        subEl.textContent = `${entry.teamName || 'neev pl'} • GW ${entry.gw || state.fplData.current_gw}`;
+        info.append(mgrEl, subEl);
+
+        avatarRow.append(avatarBox, info);
+
+        const spiceTag = document.createElement('span');
+        spiceTag.className = `spice-tag ${spice}`;
+        spiceTag.textContent = spice;
+
+        top.append(avatarRow, spiceTag);
+
+        const desc = document.createElement('p');
+        desc.className = 'shame-desc';
+        desc.textContent = entry.description || '';
+
+        const footer = document.createElement('footer');
+        footer.className = 'card-footer';
+
+        const statusLabel = document.createElement('span');
+        statusLabel.className = `status-label ${isDone ? 'status-completed' : 'status-pending'}`;
+        statusLabel.textContent = isDone ? '[COMPLETED]' : '[PENDING]';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.setAttribute('aria-pressed', String(isDone));
+        toggleBtn.className = `btn-arcade btn-sm ${isDone ? 'btn-gold' : 'btn-cobalt'}`;
+        toggleBtn.textContent = isDone ? 'COMPLETED ✓' : 'MARK COMPLETED';
+        // In Firestore mode, COMPLETED is terminal for non-admins; admins or local mode can toggle both ways
+        if (state.firestoreReady && isDone && !isAdminUser) {
+          toggleBtn.disabled = true;
+          toggleBtn.title = 'Completed forfeits are locked in cloud mode (admin override only)';
+        }
+        toggleBtn.addEventListener('click', () => handleToggleForfeitStatus(entry));
+
+        footer.append(statusLabel, toggleBtn);
+        card.append(top, desc, footer);
+        grid.append(card);
+      });
+    }
+
+    function renderVotingPanel() {
+      const gw = state.fplData.current_gw || 15;
+      const lowest = getLowestGwManager();
+      const locked = Boolean(state.lockedWinnerId);
+
+      document.getElementById('voting-heading').textContent = `GW ${gw} FORFEIT VOTING COUNTER`;
+      document.getElementById('voting-subtitle').textContent =
+        `Vote on ${lowest.player_name}'s GW ${gw} punishment. Highest Vote Meter wins when locked.`;
+
+      const addBtn = document.getElementById('toggle-ballot-form-btn');
+      const lockBtn = document.getElementById('lock-winner-btn');
+      const resetBtn = document.getElementById('reset-ballot-btn');
+      const toastEl = document.getElementById('vote-toast');
+
+      addBtn.disabled = locked;
+      lockBtn.disabled = locked || state.ballots.length === 0;
+      lockBtn.textContent = locked ? 'WINNER LOCKED' : 'LOCK WINNER & ASSIGN';
+
+      const isAdminUser = Boolean(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
+      resetBtn.classList.toggle('hidden', !locked || (state.firestoreReady && !isAdminUser));
+
+      const grid = document.getElementById('ballot-grid');
+      grid.replaceChildren();
+
+      if (state.ballots.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-panel pixel-shadow-lg';
+        empty.style.gridColumn = '1 / -1';
+
+        const p1 = document.createElement('p');
+        p1.className = 'section-title';
+        p1.textContent = 'BALLOT BOX IS EMPTY';
+
+        const p2 = document.createElement('p');
+        p2.className = 'section-subtitle';
+        p2.textContent = 'Add a custom forfeit option or load the 3 starter arcade punishments.';
+
+        const seedBtn = document.createElement('button');
+        seedBtn.type = 'button';
+        seedBtn.className = 'btn-arcade btn-gold btn-sm';
+        seedBtn.textContent = 'LOAD STARTER BALLOTS';
+        seedBtn.addEventListener('click', handleSeedStarterBallots);
+
+        empty.append(p1, p2, seedBtn);
+        grid.append(empty);
+      } else {
+        const maxVotes = Math.max(10, ...state.ballots.map((b) => Number(b.votes || 0)));
+
+        state.ballots.forEach((ballot) => {
+          const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(ballot.spice) ? ballot.spice : 'SPICY';
+          const votes = Number(ballot.votes || 0);
+          const isWinner = state.lockedWinnerId === ballot.id;
+          const filledSegments =
+            maxVotes <= 10
+              ? Math.min(10, votes)
+              : Math.min(10, Math.max(votes > 0 ? 1 : 0, Math.round((votes / maxVotes) * 10)));
+
+          const card = document.createElement('article');
+          card.className = `ballot-card spice-${spice} pixel-shadow-lg ${isWinner ? 'winner-locked' : ''}`;
+
+          const top = document.createElement('div');
+          const header = document.createElement('header');
+          header.className = 'card-top';
+
+          const h3 = document.createElement('h3');
+          h3.className = 'ballot-title';
+          h3.textContent = String(ballot.title || 'FORFEIT OPTION').toUpperCase();
+
+          const tag = document.createElement('span');
+          tag.className = `spice-tag ${spice}`;
+          tag.textContent = spice;
+          header.append(h3, tag);
+
+          const desc = document.createElement('p');
+          desc.className = 'ballot-desc';
+          desc.textContent = ballot.description || '';
+
+          top.append(header, desc);
+
+          const meterWrap = document.createElement('div');
+          meterWrap.className = 'meter-section';
+
+          const meterHeader = document.createElement('div');
+          meterHeader.className = 'meter-header';
+
+          const meterLabel = document.createElement('span');
+          meterLabel.className = 'meter-label';
+          meterLabel.textContent = isWinner ? 'VOTE METER ★' : 'VOTE METER';
+
+          const countEl = document.createElement('span');
+          countEl.className = 'vote-count';
+          countEl.textContent = `${votes} ${votes === 1 ? 'VOTE' : 'VOTES'}`;
+
+          meterHeader.append(meterLabel, countEl);
+
+          const meterBar = document.createElement('div');
+          meterBar.className = 'vote-meter-bar';
+          meterBar.setAttribute('aria-label', `${ballot.title} Vote Meter: ${votes} votes`);
+
+          for (let i = 0; i < 10; i++) {
+            const seg = document.createElement('div');
+            seg.className = i < filledSegments ? `meter-seg filled-${spice}` : 'meter-seg';
+            meterBar.append(seg);
+          }
+
+          const voteBtn = document.createElement('button');
+          voteBtn.type = 'button';
+          voteBtn.disabled = locked;
+          voteBtn.className = `btn-arcade ${locked ? 'btn-cobalt' : 'btn-blue'}`;
+          voteBtn.style.width = '100%';
+          voteBtn.textContent = isWinner ? 'WINNER ASSIGNED ★' : '+1 VOTE';
+          voteBtn.addEventListener('click', () => handleCastVote(ballot));
+
+          meterWrap.append(meterHeader, meterBar, voteBtn);
+          card.append(top, meterWrap);
+          grid.append(card);
+        });
+      }
+
+      const winnerObj = state.ballots.find((b) => b.id === state.lockedWinnerId);
+      if (winnerObj) {
+        toastEl.textContent = `LOCKED: "${winnerObj.title}" (${winnerObj.votes} VOTES) ASSIGNED TO ${String(lowest.player_name).toUpperCase()} IN HALL OF SHAME!`;
+        toastEl.classList.remove('hidden');
+      } else {
+        toastEl.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. USER ACTIONS (FIRESTORE WITH AUTOMATIC LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    function openSideMenu() {
+      const drawer = document.getElementById('side-menu');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const toggleBtn = document.getElementById('menu-toggle-btn');
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.classList.add('drawer-open');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSideMenu() {
+      const drawer = document.getElementById('side-menu');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const toggleBtn = document.getElementById('menu-toggle-btn');
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.classList.remove('drawer-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('[role="tab"]').forEach((tab) => {
+        const active = tab.dataset.tab === tabId;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      document.getElementById('panel-main').classList.toggle('hidden', tabId !== 'main');
+      document.getElementById('panel-shame').classList.toggle('hidden', tabId !== 'shame');
+      document.getElementById('panel-voting').classList.toggle('hidden', tabId !== 'voting');
+      closeSideMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function handleAuthClick() {
+      if (!auth) return;
+      if (state.user) {
+        await signOut(auth);
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.warn('Google sign-in dismissed or unavailable on this host; continuing in Local Storage mode.', err);
+      }
+    }
+
+    async function handleAssignForfeit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('assign-form-error');
+      const mgrInput = document.getElementById('shame-manager-input');
+      const gwInput = document.getElementById('shame-gw-input');
+      const spiceSelect = document.getElementById('shame-spice-select');
+      const descInput = document.getElementById('shame-desc-input');
+
+      const managerName = mgrInput.value.trim().slice(0, 80);
+      const description = descInput.value.trim().slice(0, 400);
+      const gw = Math.min(38, Math.max(1, parseInt(gwInput.value, 10) || state.fplData.current_gw || 15));
+      const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSelect.value) ? spiceSelect.value : 'SPICY';
+
+      if (!managerName || !description) {
+        errEl.textContent = 'ENTER BOTH MANAGER NAME AND FORFEIT DESCRIPTION.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const matched = (state.fplData.standings || []).find(
+        (s) => s.player_name.toLowerCase() === managerName.toLowerCase()
+      );
+      const teamName = (matched?.entry_name || 'neev pl').slice(0, 80);
+      const newId = makeDocId('forfeit');
+
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/forfeits/${newId}`;
+        try {
+          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', newId), {
+            leagueId: LEAGUE_ID,
+            managerName,
+            teamName,
+            gw,
+            spice,
+            description,
+            status: 'PENDING',
+            createdBy: state.user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, docPath);
+        }
+      } else {
+        state.forfeits.unshift({ id: newId, managerName, teamName, gw, spice, description, status: 'PENDING' });
+        saveLocalState();
+        renderShamePanel();
+        updateTabCounts();
+      }
+
+      mgrInput.value = '';
+      descInput.value = '';
+      document.getElementById('assign-forfeit-form').classList.add('hidden');
+    }
+
+    async function handleToggleForfeitStatus(entry) {
+      const nextStatus = entry.status === 'COMPLETED' ? 'PENDING' : 'COMPLETED';
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/forfeits/${entry.id}`;
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', entry.id), {
+            status: nextStatus,
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, docPath);
+        }
+      } else {
+        state.forfeits = state.forfeits.map((item) =>
+          item.id === entry.id ? { ...item, status: nextStatus } : item
+        );
+        saveLocalState();
+        renderShamePanel();
+        updateTabCounts();
+      }
+    }
+
+    async function handleAddBallot(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('ballot-form-error');
+      const titleInput = document.getElementById('ballot-title-input');
+      const descInput = document.getElementById('ballot-desc-input');
+      const spiceSelect = document.getElementById('ballot-spice-select');
+
+      const title = titleInput.value.trim().toUpperCase().slice(0, 80);
+      const description =
+        descInput.value.trim().slice(0, 400) ||
+        'League-voted punishment to be completed before the next Gameweek deadline.';
+      const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSelect.value) ? spiceSelect.value : 'SPICY';
+
+      if (!title) {
+        errEl.textContent = 'ENTER A FORFEIT TITLE FIRST.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const newId = makeDocId('ballot');
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/ballots/${newId}`;
+        try {
+          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', newId), {
+            leagueId: LEAGUE_ID,
+            title,
+            description,
+            spice,
+            votes: 1,
+            status: 'OPEN',
+            createdBy: state.user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, docPath);
+        }
+      } else {
+        state.ballots.push({ id: newId, title, description, spice, votes: 1, status: 'OPEN' });
+        saveLocalState();
+        renderVotingPanel();
+      }
+
+      titleInput.value = '';
+      descInput.value = '';
+      document.getElementById('add-ballot-form').classList.add('hidden');
+    }
+
+    async function handleSeedStarterBallots() {
+      if (state.firestoreReady && state.user) {
+        for (const seed of INITIAL_LOCAL_BALLOTS) {
+          const newId = makeDocId('ballot');
+          const docPath = `leagues/${LEAGUE_ID}/ballots/${newId}`;
+          try {
+            await setDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', newId), {
+              leagueId: LEAGUE_ID,
+              title: seed.title,
+              description: seed.description,
+              spice: seed.spice,
+              votes: 1,
+              status: 'OPEN',
+              createdBy: state.user.uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, docPath);
+          }
+        }
+      } else {
+        state.ballots = structuredClone(INITIAL_LOCAL_BALLOTS);
+        saveLocalState();
+        renderVotingPanel();
+      }
+    }
+
+    async function handleCastVote(ballot) {
+      if (state.lockedWinnerId) return;
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/ballots/${ballot.id}`;
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', ballot.id), {
+            votes: increment(1),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, docPath);
+        }
+      } else {
+        state.ballots = state.ballots.map((b) =>
+          b.id === ballot.id ? { ...b, votes: Number(b.votes || 0) + 1 } : b
+        );
+        saveLocalState();
+        renderVotingPanel();
+      }
+    }
+
+    async function handleLockWinner() {
+      if (state.lockedWinnerId || state.ballots.length === 0) return;
+      const winner = state.ballots.reduce((best, curr) =>
+        Number(curr.votes || 0) > Number(best.votes || 0) ? curr : best
+      );
+      const lowest = getLowestGwManager();
+      const gw = state.fplData.current_gw || 15;
+      const forfeitDesc = `${winner.title}: ${winner.description}`.slice(0, 400);
+      const newForfeitId = makeDocId(`forfeit_gw${gw}`);
+
+      if (state.firestoreReady && state.user) {
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', winner.id), {
+            status: 'LOCKED',
+            updatedAt: serverTimestamp(),
+          });
+          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', newForfeitId), {
+            leagueId: LEAGUE_ID,
+            managerName: String(lowest.player_name || 'Lowest Scorer').slice(0, 80),
+            teamName: String(lowest.entry_name || 'neev pl').slice(0, 80),
+            gw,
+            spice: winner.spice,
+            description: forfeitDesc,
+            status: 'PENDING',
+            createdBy: state.user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.WRITE, `leagues/${LEAGUE_ID}/ballots/${winner.id}`);
+        }
+      } else {
+        state.lockedWinnerId = winner.id;
+        state.ballots = state.ballots.map((b) =>
+          b.id === winner.id ? { ...b, status: 'LOCKED' } : b
+        );
+        state.forfeits.unshift({
+          id: newForfeitId,
+          managerName: lowest.player_name,
+          teamName: lowest.entry_name,
+          gw,
+          spice: winner.spice,
+          description: forfeitDesc,
+          status: 'PENDING',
+        });
+        saveLocalState();
+        renderVotingPanel();
+        renderShamePanel();
+        updateTabCounts();
+      }
+    }
+
+    async function handleResetBallot() {
+      if (state.firestoreReady && state.user) {
+        const lockedBallots = state.ballots.filter((b) => b.status === 'LOCKED');
+        for (const b of lockedBallots) {
+          const docPath = `leagues/${LEAGUE_ID}/ballots/${b.id}`;
+          try {
+            await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', b.id), {
+              status: 'OPEN',
+              votes: 0,
+              updatedAt: serverTimestamp(),
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.UPDATE, docPath);
+          }
+        }
+      } else {
+        state.lockedWinnerId = null;
+        state.ballots = structuredClone(INITIAL_LOCAL_BALLOTS);
+        saveLocalState();
+        renderVotingPanel();
+      }
+    }
+
+    // =========================================================================
+    // 8. WIRE EVENTS & BOOT
+    // =========================================================================
+    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+
+    document.getElementById('menu-toggle-btn').addEventListener('click', () => {
+      const isOpen = document.getElementById('side-menu').classList.contains('open');
+      if (isOpen) closeSideMenu();
+      else openSideMenu();
+    });
+    document.getElementById('drawer-close-btn').addEventListener('click', closeSideMenu);
+    document.getElementById('drawer-backdrop').addEventListener('click', closeSideMenu);
+    document.getElementById('top-logo-btn').addEventListener('click', () => switchTab('main'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('side-menu').classList.contains('open')) {
+        closeSideMenu();
+        document.getElementById('menu-toggle-btn').focus();
+      }
+    });
+
+    document.getElementById('jump-vote-btn').addEventListener('click', () => switchTab('voting'));
+    document.getElementById('auth-btn').addEventListener('click', handleAuthClick);
+
+    document.querySelectorAll('.sort-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.sortKey = btn.dataset.sort;
+        renderStandingsTable();
+      });
+    });
+
+    document.querySelectorAll('[data-shame-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.shameFilter = btn.dataset.shameFilter;
+        renderShamePanel();
+      });
+    });
+
+    document.getElementById('toggle-assign-form-btn').addEventListener('click', () => {
+      document.getElementById('assign-forfeit-form').classList.toggle('hidden');
+    });
+    document.getElementById('cancel-assign-btn').addEventListener('click', () => {
+      document.getElementById('assign-forfeit-form').classList.add('hidden');
+    });
+    document.getElementById('assign-forfeit-form').addEventListener('submit', handleAssignForfeit);
+
+    document.getElementById('toggle-ballot-form-btn').addEventListener('click', () => {
+      document.getElementById('add-ballot-form').classList.toggle('hidden');
+    });
+    document.getElementById('cancel-ballot-btn').addEventListener('click', () => {
+      document.getElementById('add-ballot-form').classList.add('hidden');
+    });
+    document.getElementById('add-ballot-form').addEventListener('submit', handleAddBallot);
+
+    document.getElementById('lock-winner-btn').addEventListener('click', handleLockWinner);
+    document.getElementById('reset-ballot-btn').addEventListener('click', handleResetBallot);
+
+    renderAll();
+    loadLiveFplData();
+    initFirebase();
+  </script>
+</body>
 </html>
