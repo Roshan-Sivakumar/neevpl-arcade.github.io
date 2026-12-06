@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-06T18:16:33.345Z",
+  "updated_at": "2026-12-06T23:58:57.907Z",
   "current_gw": 14,
   "gw_meta": {
     "name": "Gameweek 14",
     "finished": false,
     "deadline_time": "2026-12-05T11:00:00Z",
-    "average_entry_score": 36,
-    "highest_score": 113
+    "average_entry_score": 45,
+    "highest_score": 122
   },
   "league": {
     "id": 2497227,
@@ -34,8 +34,8 @@
       "rank": 2,
       "last_rank": 2,
       "rank_sort": 2,
-      "event_total": 51,
-      "total": 212
+      "event_total": 53,
+      "total": 214
     },
     {
       "id": 11302883,
@@ -56,8 +56,8 @@
       "rank": 4,
       "last_rank": 9,
       "rank_sort": 4,
-      "event_total": 55,
-      "total": 192
+      "event_total": 57,
+      "total": 194
     },
     {
       "id": 11305633,
@@ -67,8 +67,8 @@
       "rank": 5,
       "last_rank": 10,
       "rank_sort": 5,
-      "event_total": 57,
-      "total": 189
+      "event_total": 59,
+      "total": 191
     },
     {
       "id": 11303325,
@@ -89,8 +89,8 @@
       "rank": 7,
       "last_rank": 6,
       "rank_sort": 7,
-      "event_total": 42,
-      "total": 186
+      "event_total": 44,
+      "total": 188
     },
     {
       "id": 11306205,
@@ -100,8 +100,8 @@
       "rank": 8,
       "last_rank": 13,
       "rank_sort": 8,
-      "event_total": 60,
-      "total": 185
+      "event_total": 62,
+      "total": 187
     },
     {
       "id": 11303169,
@@ -111,8 +111,8 @@
       "rank": 9,
       "last_rank": 11,
       "rank_sort": 9,
-      "event_total": 50,
-      "total": 182
+      "event_total": 52,
+      "total": 184
     },
     {
       "id": 9799371,
@@ -133,8 +133,8 @@
       "rank": 11,
       "last_rank": 14,
       "rank_sort": 11,
-      "event_total": 55,
-      "total": 174
+      "event_total": 57,
+      "total": 176
     },
     {
       "id": 11049055,
@@ -166,8 +166,8 @@
       "rank": 14,
       "last_rank": 17,
       "rank_sort": 14,
-      "event_total": 47,
-      "total": 163
+      "event_total": 49,
+      "total": 165
     },
     {
       "id": 11302927,
@@ -177,8 +177,8 @@
       "rank": 15,
       "last_rank": 18,
       "rank_sort": 15,
-      "event_total": 45,
-      "total": 160
+      "event_total": 47,
+      "total": 162
     },
     {
       "id": 9971421,
@@ -188,8 +188,8 @@
       "rank": 16,
       "last_rank": 16,
       "rank_sort": 16,
-      "event_total": 41,
-      "total": 158
+      "event_total": 43,
+      "total": 160
     },
     {
       "id": 11134514,
@@ -216,6 +216,55 @@
   ],
   "news": [
     {
+      "title": "The powerful figures and detail behind Man City deception - over 958 pages",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport looks at the key points from the 958-page judgement of an independent commission into Man City's financial breaches.",
+      "pubDate": "Sun, 06 Dec 2026 18:46:09 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "'We know what they're capable of now' - can Spurs push for Champions League?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c9n70jpnvkyvo?at_medium=RSS&at_campaign=rss",
+      "description": "Match of the Day pundit Danny Murphy explains why Tottenham's performance in Sunday's draw with Arsenal was so encouraging for their players and fans.",
+      "pubDate": "Sun, 06 Dec 2026 23:27:20 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Extraordinary era is over - but Arsenal set pace in throwback season",
+      "link": "https://www.bbc.co.uk/sport/football/articles/crx20epv4p14o?at_medium=RSS&at_campaign=rss",
+      "description": "An element of normality is returning to the Premier League after an extraordinary era of entertainment - but Arsenal's draw at Tottenham proves the Gunners remain the team to beat.",
+      "pubDate": "Sun, 06 Dec 2026 21:31:26 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "'Brainless and unprofessional' - Dedic sorry for 154 seconds of chaos",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c94gndrd8dmzo?at_medium=RSS&at_campaign=rss",
+      "description": "Amar Dedic endured a nightmare first Tyne-Wear derby after the Newcastle full-back came on as a substitute and conceded a penalty before being sent off.",
+      "pubDate": "Sun, 06 Dec 2026 19:26:15 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Who has made Troy's Premier League team of the week?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cwq6ej2d6qmno?at_medium=RSS&at_campaign=rss",
+      "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
+      "pubDate": "Sun, 06 Dec 2026 22:06:07 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man City spent £420m on players after learning of charges verdict",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cxlyldv7dmj7o?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester City completed the signing of five players worth £420m in the summer after being sent a draft verdict of the Premier League charges against them, new documents show.",
+      "pubDate": "Sun, 06 Dec 2026 19:23:54 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c893reykwez5o?at_medium=RSS&at_campaign=rss",
+      "description": "How Tottenham and Arsenal's players rated in their 1-1 Premier League draw.",
+      "pubDate": "Sun, 06 Dec 2026 18:29:57 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Glazer 'doesn't blame' fans for frustration, but what next for Man Utd?",
       "link": "https://www.bbc.co.uk/sport/football/articles/cky86l6qynnno?at_medium=RSS&at_campaign=rss",
       "description": "Manchester United co-chair Avi Glazer speaks about the protests that caused Saturday's Premier League clash with Coventry to be delayed by 95 minutes.",
@@ -230,59 +279,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "How Kinsky became Tottenham's 'warrior' goalkeeper",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cv36g4g9r1pxo?at_medium=RSS&at_campaign=rss",
-      "description": "As he prepares to face Arsenal in the north London derby, Tottenham goalkeeper Antonin Kinsky is looking forward - not back - after putting the lowest moment of his career behind him.",
-      "pubDate": "Sun, 06 Dec 2026 07:45:34 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The lowest-quality title race in years? Man City and Co stumble again",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c63rgz3wpz4ro?at_medium=RSS&at_campaign=rss",
-      "description": "Brentford 1-1 Man City: Premier League title chasing pack continue to falter",
-      "pubDate": "Sat, 05 Dec 2026 23:50:16 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Anderson shines as Igor Thiago gets reward - player ratings for Brentford v Man City",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm2kl89ge30eo?at_medium=RSS&at_campaign=rss",
-      "description": "How Brentford and Manchester City's players rated in their 1-1 Premier League draw.",
-      "pubDate": "Sat, 05 Dec 2026 21:58:18 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Frank stunned as Palace suffer late heartbreak twice in four days",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm5y1gl3n5e4o?at_medium=RSS&at_campaign=rss",
-      "description": "Bottom-placed Crystal Palace have twice led in stoppage time in the past few days only to not see out a win.",
-      "pubDate": "Sat, 05 Dec 2026 18:48:04 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Man Utd claim first win under Pochettino against Coventry",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c933g8x5jxmzo?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester United secure their first Premier League win since August with a decisive 3-1 win against Coventry. Kick-off was delayed by 95 minutes due to an earlier fan protest.",
-      "pubDate": "Sat, 05 Dec 2026 22:31:04 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Brentford's Igor Thiago snatches late equaliser against Man City",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c9kgmkj574rxo?at_medium=RSS&at_campaign=rss",
-      "description": "A 88th-minute equaliser from Brentford striker Igor Thiago prevents Manchester City from moving within a point of Premier League leaders Arsenal.",
-      "pubDate": "Sat, 05 Dec 2026 22:39:11 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Chelsea impress in victory over 10-man Liverpool",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cwp802gmzl7qo?at_medium=RSS&at_campaign=rss",
-      "description": "Chelsea register successive Premier League wins for the first time since mid-October after cruising to a 3-0 win over 10-man Liverpool at Stamford Bridge.",
-      "pubDate": "Sat, 05 Dec 2026 22:45:10 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Villa fight back from three goals down to earn draw against Palace",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c68081zp1x78o?at_medium=RSS&at_campaign=rss",
-      "description": "Aston Villa produce a stunning recovery from 3-0 down with 11 minutes left to salvage a point against Crystal Palace.",
-      "pubDate": "Sat, 05 Dec 2026 22:45:26 GMT",
+      "title": "Late Gabriel header rescues point for Arsenal against Spurs",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c32l5g5n952eo?at_medium=RSS&at_campaign=rss",
+      "description": "Gabriel's 74th-minute header from a superb Declan Rice delivery earns Arsenal a draw in the north London derby at Tottenham.",
+      "pubDate": "Sun, 06 Dec 2026 20:00:11 GMT",
       "source": "BBC Sport"
     }
   ]
