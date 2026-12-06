@@ -1,0 +1,1051 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPL Arcade &amp; Forfeit Tracker — GW 15</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e6bc1274ddc14edd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-indigo': '#140c24',
+        'royal-purple': '#2a174d',
+        'cobalt-blue': '#1b2a6b',
+        'electric-blue': '#2979ff',
+        'crimson-red': '#ff2a4b',
+        'vibrant-violet': '#9d4edd',
+        'arcade-gold': '#ffd60a',
+        'pixel-white': '#f8f9fa',
+        'dark-surface': '#140c24',
+        'dark-on-surface': '#f8f9fa',
+        'dark-on-surface-variant': '#CEC1E2',
+        'dark-surface-container-low': '#1F1730',
+        'dark-surface-container': '#2a174d',
+        'dark-surface-container-high': '#1b2a6b',
+        'dark-primary': '#2979ff',
+        'dark-on-primary': '#00153B',
+        'dark-primary-container': '#00429B',
+        'dark-on-primary-container': '#EDF0FF',
+        'dark-secondary': '#9d4edd',
+        'dark-on-secondary': '#07000D',
+        'dark-secondary-container': '#4C007D',
+        'dark-on-secondary-container': '#FAECFF',
+        'dark-tertiary': '#ffd60a',
+        'dark-on-tertiary': '#221B00',
+        'dark-tertiary-container': '#554600',
+        'dark-on-tertiary-container': '#FFF0C4',
+        'dark-error': '#ff2a4b',
+        'dark-on-error': '#400009',
+        'dark-error-container': '#920021',
+        'dark-on-error-container': '#FFEDEC',
+        'dark-outline': '#7D7290',
+        'dark-outline-variant': '#4B425D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'px-1': '4px',
+        'px-2': '8px',
+        'px-3': '12px',
+        'px-4': '16px',
+        'px-5': '20px',
+        'px-6': '24px',
+        'px-8': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Silkscreen"', 'sans-serif'],
+        'label': ['"Press Start 2P"', 'sans-serif'],
+        'body': ['"VT323"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '1px', fontWeight: '400' }],
+        'display-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['16px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['14px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'body-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['20px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'arcade-press': '80ms',
+        'arcade-blink': '900ms',
+      },
+      transitionDelay: {
+        'arcade-press': '0ms',
+        'arcade-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'arcade-press': 'steps(2, end)',
+        'arcade-blink': 'steps(2, start)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+  <style>
+    .pixel-grid-bg {
+      background-color: #140c24;
+      background-image:
+        linear-gradient(to right, rgba(41, 121, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 121, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .crt-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.05) 3px,
+        rgba(0, 0, 0, 0.05) 4px
+      );
+    }
+    .pixel-shadow {
+      box-shadow: 4px 4px 0px #000000;
+    }
+    .pixel-shadow-lg {
+      box-shadow: 6px 6px 0px #000000;
+    }
+    .pixel-bevel {
+      box-shadow: inset -3px -3px 0px rgba(0, 0, 0, 0.35), 4px 4px 0px #000000;
+    }
+    .pixel-bevel:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.45), 2px 2px 0px #000000;
+    }
+    @keyframes arcade-border-blink {
+      0%, 49% { border-color: #f8f9fa; }
+      50%, 100% { border-color: #ff2a4b; }
+    }
+    .animate-arcade-blink {
+      animation: arcade-border-blink 900ms steps(2, start) infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-screen relative overflow-x-hidden">
+
+  <!-- Subtle CRT Scanline Overlay -->
+  <div class="crt-scanlines pointer-events-none fixed inset-0 z-50" aria-hidden="true"></div>
+
+  <div class="pixel-grid-bg min-h-screen w-full">
+    <div class="max-w-7xl mx-auto px-px-4 sm:px-px-6 py-px-6 flex flex-col gap-px-6 relative z-10">
+
+      <!-- 1. TOP ARCADE HEADER & TAB BAR -->
+      <header class="bg-royal-purple border-4 border-electric-blue p-px-4 sm:p-px-6 pixel-shadow-lg flex flex-col gap-px-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-px-4 border-b-4 border-dark-outline-variant pb-px-4">
+          <div class="flex items-center gap-px-4">
+            <!-- 8-Bit Trophy Emblem -->
+            <div class="bg-cobalt-blue border-4 border-arcade-gold p-px-2 pixel-shadow shrink-0 flex items-center justify-center">
+              <svg class="w-9 h-9 text-arcade-gold" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="4" y="2" width="8" height="6"></rect>
+                <rect x="2" y="3" width="2" height="3"></rect>
+                <rect x="12" y="3" width="2" height="3"></rect>
+                <rect x="6" y="8" width="4" height="3"></rect>
+                <rect x="4" y="11" width="8" height="3"></rect>
+                <rect x="7" y="4" width="2" height="2" fill="#1b2a6b"></rect>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-display text-headline-lg text-arcade-gold text-balance" data-design-text-token="headline-lg">
+                FPL ARCADE &amp; FORFEIT TRACKER
+              </h1>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                PREMIER LEAGUE H2H CABINET // 8-MANAGER EDITION // INSERT COIN
+              </p>
+            </div>
+          </div>
+
+          <!-- Gameweek Badge & Coin Counter -->
+          <div class="flex flex-wrap items-center gap-px-3">
+            <div class="inline-flex items-center gap-px-2 bg-cobalt-blue border-4 border-pixel-white px-px-3 py-px-2 pixel-shadow">
+              <svg class="w-5 h-5 text-arcade-gold shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="2" width="6" height="2"></rect>
+                <rect x="3" y="4" width="10" height="8"></rect>
+                <rect x="5" y="12" width="6" height="2"></rect>
+                <rect x="7" y="5" width="2" height="6" fill="#1b2a6b"></rect>
+              </svg>
+              <span class="font-label text-label-lg text-arcade-gold tabular-nums" data-design-text-token="label-lg">GW 15</span>
+            </div>
+            <div class="inline-flex items-center gap-px-2 bg-dark-surface-container-low border-4 border-vibrant-violet px-px-3 py-px-2 pixel-shadow">
+              <svg class="w-5 h-5 text-pixel-white shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="2" width="6" height="2"></rect>
+                <rect x="3" y="4" width="2" height="8"></rect>
+                <rect x="11" y="4" width="2" height="8"></rect>
+                <rect x="5" y="12" width="6" height="2"></rect>
+                <rect x="6" y="6" width="4" height="4"></rect>
+                <rect x="5" y="4" width="6" height="2" fill="#2979ff"></rect>
+                <rect x="5" y="10" width="6" height="2" fill="#2979ff"></rect>
+              </svg>
+              <span class="font-title text-title-sm text-pixel-white tabular-nums" data-design-text-token="title-sm">4 MATCHES LIVE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Chunky Pixel Navigation Tabs -->
+        <nav aria-label="Arcade Dashboard Views">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" class="flex flex-wrap gap-px-3">
+            <button role="tab" id="tab-matches" aria-selected="true" aria-controls="panel-matches" tabindex="0" data-tab-target="panel-matches" class="arcade-tab inline-flex items-center gap-px-2 bg-dark-primary-container text-pixel-white border-4 border-electric-blue px-px-4 py-px-3 pixel-bevel cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="3"></rect><rect x="2" y="7" width="12" height="2"></rect><rect x="2" y="11" width="12" height="3"></rect>
+              </svg>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">[MATCHES &amp; TABLE]</span>
+            </button>
+
+            <button role="tab" id="tab-shame" aria-selected="false" aria-controls="panel-shame" tabindex="-1" data-tab-target="panel-shame" class="arcade-tab inline-flex items-center gap-px-2 bg-cobalt-blue text-pixel-white border-4 border-dark-outline-variant hover:border-electric-blue px-px-4 py-px-3 pixel-bevel cursor-pointer">
+              <svg class="w-4 h-4 text-crimson-red shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="4" y="2" width="8" height="2"></rect><rect x="2" y="4" width="12" height="6"></rect>
+                <rect x="4" y="10" width="8" height="2"></rect><rect x="5" y="12" width="2" height="2"></rect><rect x="9" y="12" width="2" height="2"></rect>
+                <rect x="4" y="5" width="2" height="2" fill="#140c24"></rect><rect x="10" y="5" width="2" height="2" fill="#140c24"></rect>
+              </svg>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">[HALL OF SHAME]</span>
+            </button>
+
+            <button role="tab" id="tab-voting" aria-selected="false" aria-controls="panel-voting" tabindex="-1" data-tab-target="panel-voting" class="arcade-tab inline-flex items-center gap-px-2 bg-cobalt-blue text-pixel-white border-4 border-dark-outline-variant hover:border-electric-blue px-px-4 py-px-3 pixel-bevel cursor-pointer">
+              <svg class="w-4 h-4 text-arcade-gold shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="3" y="2" width="10" height="4"></rect><rect x="2" y="6" width="12" height="8"></rect>
+                <rect x="5" y="8" width="6" height="2" fill="#140c24"></rect>
+              </svg>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">[FORFEIT VOTING]</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- 2. GAMEWEEK DANGER ZONE BANNER (RED ALERT BOX) -->
+      <section aria-label="Gameweek Danger Zone Alert" class="bg-dark-error-container border-4 border-crimson-red p-px-4 sm:p-px-5 pixel-shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-px-4">
+        <div class="flex items-center gap-px-4">
+          <div class="bg-dark-surface border-4 border-crimson-red p-px-2 pixel-shadow shrink-0">
+            <svg class="w-10 h-10 text-crimson-red" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="1" width="8" height="2"></rect>
+              <rect x="2" y="3" width="12" height="7"></rect>
+              <rect x="4" y="10" width="8" height="2"></rect>
+              <rect x="4" y="12" width="2" height="3"></rect>
+              <rect x="7" y="12" width="2" height="3"></rect>
+              <rect x="10" y="12" width="2" height="3"></rect>
+              <rect x="4" y="5" width="3" height="3" fill="#140c24"></rect>
+              <rect x="9" y="5" width="3" height="3" fill="#140c24"></rect>
+              <rect x="7" y="8" width="2" height="2" fill="#140c24"></rect>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-px-2 mb-px-1">
+              <span class="font-label text-label-sm bg-arcade-gold text-dark-on-tertiary px-px-2 py-px-1 border-2 border-pixel-white animate-arcade-blink" data-design-text-token="label-sm">
+                IN DANGER OF FORFEIT
+              </span>
+              <span class="font-title text-title-sm text-dark-on-error-container" data-design-text-token="title-sm">
+                GW 15 LOWEST SCORE ALERT
+              </span>
+            </div>
+            <p class="font-body text-body-lg text-pixel-white" data-design-text-token="body-lg">
+              DAN “BENCHWARMERS UTD” IS ROCK BOTTOM — CAPTAIN HAALAND BLANKED (-4 HIT)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-px-4 shrink-0 bg-dark-surface border-4 border-crimson-red px-px-4 py-px-2 pixel-shadow">
+          <div class="text-right">
+            <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">GW 15 PTS</p>
+            <p class="font-headline text-headline-lg text-pixel-white tabular-nums" data-design-text-token="headline-lg">29 PTS</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN CONTENT PANELS -->
+      <main>
+
+        <!-- PANEL 1: MATCHES & TABLE -->
+        <section role="tabpanel" id="panel-matches" aria-labelledby="tab-matches" tabindex="0" class="grid grid-cols-1 lg:grid-cols-12 gap-px-6 items-start">
+          <!-- LEFT COLUMN: HEAD-TO-HEAD MATCHUPS (5 COLS) -->
+          <div class="lg:col-span-5 flex flex-col gap-px-4">
+            <div class="flex items-center justify-between border-b-4 border-electric-blue pb-px-2">
+              <h2 class="font-headline text-headline-md text-pixel-white" data-design-text-token="headline-md">
+                H2H MATCHUPS
+              </h2>
+              <span class="font-title text-title-sm text-arcade-gold tabular-nums" data-design-text-token="title-sm">GW 15 FINAL</span>
+            </div>
+
+            <!-- Matchup Card 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-royal-purple border-4 border-electric-blue p-px-4 pixel-shadow-lg">
+              <header class="flex items-center justify-between border-b-2 border-dark-outline-variant pb-px-2 mb-px-3">
+                <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">MATCH #01</span>
+                <span class="font-label text-label-sm bg-dark-primary-container text-pixel-white border-2 border-electric-blue px-px-2 py-px-1" data-design-text-token="label-sm">KO WIN</span>
+              </header>
+              <div class="grid grid-cols-7 items-center gap-px-2">
+                <div class="col-span-3">
+                  <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">KLOPP&#39;S KOPITES</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Alex • WIN</p>
+                </div>
+                <div class="col-span-1 text-center">
+                  <span class="font-headline text-label-sm text-arcade-gold" data-design-text-token="label-sm">VS</span>
+                </div>
+                <div class="col-span-3 text-right">
+                  <p class="font-title text-title-sm text-dark-on-surface-variant text-balance" data-design-text-token="title-sm">VARANE&#39;S VILLAINS</p>
+                  <p class="font-body text-body-sm text-dark-on-error-container" data-design-text-token="body-sm">Sam • LOSS</p>
+                </div>
+              </div>
+              <div class="mt-px-3 pt-px-2 border-t-2 border-dark-outline-variant flex items-center justify-between">
+                <span class="font-headline text-headline-lg text-arcade-gold tabular-nums" data-design-text-token="headline-lg">78</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">MARGIN +14</span>
+                <span class="font-headline text-headline-lg text-pixel-white tabular-nums" data-design-text-token="headline-lg">64</span>
+              </div>
+            </article>
+
+            <!-- Matchup Card 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-royal-purple border-4 border-electric-blue p-px-4 pixel-shadow-lg">
+              <header class="flex items-center justify-between border-b-2 border-dark-outline-variant pb-px-2 mb-px-3">
+                <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">MATCH #02</span>
+                <span class="font-label text-label-sm bg-dark-primary-container text-pixel-white border-2 border-electric-blue px-px-2 py-px-1" data-design-text-token="label-sm">WIN</span>
+              </header>
+              <div class="grid grid-cols-7 items-center gap-px-2">
+                <div class="col-span-3">
+                  <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">SAKA PUNCH</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Maya • WIN</p>
+                </div>
+                <div class="col-span-1 text-center">
+                  <span class="font-headline text-label-sm text-arcade-gold" data-design-text-token="label-sm">VS</span>
+                </div>
+                <div class="col-span-3 text-right">
+                  <p class="font-title text-title-sm text-dark-on-surface-variant text-balance" data-design-text-token="title-sm">PALMER&#39;S COLD XI</p>
+                  <p class="font-body text-body-sm text-dark-on-error-container" data-design-text-token="body-sm">Leo • LOSS</p>
+                </div>
+              </div>
+              <div class="mt-px-3 pt-px-2 border-t-2 border-dark-outline-variant flex items-center justify-between">
+                <span class="font-headline text-headline-lg text-arcade-gold tabular-nums" data-design-text-token="headline-lg">71</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">MARGIN +12</span>
+                <span class="font-headline text-headline-lg text-pixel-white tabular-nums" data-design-text-token="headline-lg">59</span>
+              </div>
+            </article>
+
+            <!-- Matchup Card 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-royal-purple border-4 border-vibrant-violet p-px-4 pixel-shadow-lg">
+              <header class="flex items-center justify-between border-b-2 border-dark-outline-variant pb-px-2 mb-px-3">
+                <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">MATCH #03</span>
+                <span class="font-label text-label-sm bg-vibrant-violet text-dark-on-secondary px-px-2 py-px-1" data-design-text-token="label-sm">DRAW</span>
+              </header>
+              <div class="grid grid-cols-7 items-center gap-px-2">
+                <div class="col-span-3">
+                  <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">SONNY SIDE UP</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Tariq • DRAW</p>
+                </div>
+                <div class="col-span-1 text-center">
+                  <span class="font-headline text-label-sm text-arcade-gold" data-design-text-token="label-sm">VS</span>
+                </div>
+                <div class="col-span-3 text-right">
+                  <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">WATKINS EXPRESS</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Chloe • DRAW</p>
+                </div>
+              </div>
+              <div class="mt-px-3 pt-px-2 border-t-2 border-dark-outline-variant flex items-center justify-between">
+                <span class="font-headline text-headline-lg text-pixel-white tabular-nums" data-design-text-token="headline-lg">66</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">SPLIT PTS</span>
+                <span class="font-headline text-headline-lg text-pixel-white tabular-nums" data-design-text-token="headline-lg">66</span>
+              </div>
+            </article>
+
+            <!-- Matchup Card 4 (Forfeit Danger Match) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-royal-purple border-4 border-crimson-red p-px-4 pixel-shadow-lg">
+              <header class="flex items-center justify-between border-b-2 border-dark-outline-variant pb-px-2 mb-px-3">
+                <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">MATCH #04</span>
+                <span class="font-label text-label-sm bg-dark-error-container text-dark-on-error-container border-2 border-crimson-red px-px-2 py-px-1" data-design-text-token="label-sm">FORFEIT DANGER</span>
+              </header>
+              <div class="grid grid-cols-7 items-center gap-px-2">
+                <div class="col-span-3">
+                  <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">ISAK NEWTONS</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Priya • WIN</p>
+                </div>
+                <div class="col-span-1 text-center">
+                  <span class="font-headline text-label-sm text-arcade-gold" data-design-text-token="label-sm">VS</span>
+                </div>
+                <div class="col-span-3 text-right">
+                  <p class="font-title text-title-sm text-dark-on-error-container text-balance" data-design-text-token="title-sm">BENCHWARMERS UTD</p>
+                  <p class="font-body text-body-sm text-dark-on-error-container" data-design-text-token="body-sm">Dan • LOSS</p>
+                </div>
+              </div>
+              <div class="mt-px-3 pt-px-2 border-t-2 border-dark-outline-variant flex items-center justify-between">
+                <span class="font-headline text-headline-lg text-arcade-gold tabular-nums" data-design-text-token="headline-lg">52</span>
+                <span class="font-body text-body-sm text-dark-on-error-container" data-design-text-token="body-sm">SKULL ZONE</span>
+                <span class="font-headline text-headline-lg text-pixel-white tabular-nums" data-design-text-token="headline-lg">29</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- RIGHT COLUMN: 8-BIT LEAGUE STANDINGS TABLE (7 COLS) -->
+          <div class="lg:col-span-7 flex flex-col gap-px-4">
+            <div class="flex items-center justify-between border-b-4 border-electric-blue pb-px-2">
+              <h2 class="font-headline text-headline-md text-pixel-white" data-design-text-token="headline-md">
+                LEAGUE STANDINGS
+              </h2>
+              <span class="font-title text-title-sm text-dark-on-surface-variant" data-design-text-token="title-sm">TOP 8 MANAGERS</span>
+            </div>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-cobalt-blue border-4 border-electric-blue pixel-shadow-lg overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-dark-primary-container border-b-4 border-electric-blue">
+                  <tr>
+                    <th scope="col" class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">RNK</span>
+                    </th>
+                    <th scope="col" class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-label text-label-sm text-pixel-white" data-design-text-token="label-sm">MANAGER / TEAM</span>
+                    </th>
+                    <th scope="col" class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-label text-label-sm text-pixel-white" data-design-text-token="label-sm">W-D-L</span>
+                    </th>
+                    <th scope="col" class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-label text-label-sm text-pixel-white" data-design-text-token="label-sm">GW</span>
+                    </th>
+                    <th scope="col" class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">TOT</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y-2 divide-dark-outline-variant">
+                  <!-- Rank 1 (Leader) -->
+                  <tr class="bg-royal-purple">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <div class="inline-flex items-center gap-px-1">
+                        <svg class="w-4 h-4 text-arcade-gold shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                          <rect x="4" y="2" width="8" height="6"></rect><rect x="2" y="3" width="2" height="3"></rect><rect x="12" y="3" width="2" height="3"></rect>
+                          <rect x="6" y="8" width="4" height="3"></rect><rect x="4" y="11" width="8" height="3"></rect>
+                        </svg>
+                        <span class="font-headline text-label-lg text-arcade-gold tabular-nums" data-design-text-token="label-lg">01</span>
+                      </div>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-arcade-gold text-balance" data-design-text-token="title-sm">Klopp&#39;s Kopites</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Alex Mercer</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">11-1-3</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-arcade-gold tabular-nums" data-design-text-token="body-lg">78</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-arcade-gold tabular-nums" data-design-text-token="label-lg">984</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 2 -->
+                  <tr class="bg-cobalt-blue">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">02</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">Saka Punch</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Maya Lin</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">10-2-3</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">71</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">961</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 3 -->
+                  <tr class="bg-royal-purple">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">03</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">Sonny Side Up</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Tariq Vance</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">9-2-4</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">66</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">928</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 4 -->
+                  <tr class="bg-cobalt-blue">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">04</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">Watkins Express</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Chloe Grant</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">8-3-4</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">66</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">905</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 5 -->
+                  <tr class="bg-royal-purple">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">05</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">Isak Newtons</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Priya Nair</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">7-2-6</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">52</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">874</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 6 -->
+                  <tr class="bg-cobalt-blue">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">06</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">Varane&#39;s Villains</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Samir Patel</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">6-1-8</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">64</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">849</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 7 -->
+                  <tr class="bg-royal-purple">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">07</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-pixel-white text-balance" data-design-text-token="title-sm">Palmer&#39;s Cold XI</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Leo Rossi</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">5-2-8</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-pixel-white tabular-nums" data-design-text-token="body-lg">59</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-pixel-white tabular-nums" data-design-text-token="label-lg">812</span>
+                    </td>
+                  </tr>
+                  <!-- Rank 8 (Danger Zone) -->
+                  <tr class="bg-dark-error-container">
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <div class="inline-flex items-center gap-px-1">
+                        <svg class="w-4 h-4 text-crimson-red shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                          <rect x="4" y="2" width="8" height="2"></rect><rect x="2" y="4" width="12" height="6"></rect>
+                          <rect x="4" y="10" width="8" height="2"></rect><rect x="5" y="12" width="2" height="2"></rect><rect x="9" y="12" width="2" height="2"></rect>
+                        </svg>
+                        <span class="font-headline text-label-lg text-dark-on-error-container tabular-nums" data-design-text-token="label-lg">08</span>
+                      </div>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3">
+                      <p class="font-title text-title-sm text-dark-on-error-container text-balance" data-design-text-token="title-sm">Benchwarmers Utd</p>
+                      <p class="font-body text-body-sm text-dark-on-error-container" data-design-text-token="body-sm">Dan Brooks (Forfeit Zone)</p>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-dark-on-error-container tabular-nums" data-design-text-token="body-lg">3-1-11</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-body text-body-lg text-dark-on-error-container tabular-nums" data-design-text-token="body-lg">29</span>
+                    </td>
+                    <td class="px-px-2 sm:px-px-3 py-px-3 text-right">
+                      <span class="font-headline text-label-lg text-dark-on-error-container tabular-nums" data-design-text-token="label-lg">743</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: HALL OF SHAME (FORFEIT TRACKER) -->
+        <section role="tabpanel" id="panel-shame" aria-labelledby="tab-shame" tabindex="0" hidden class="flex flex-col gap-px-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-px-3 border-b-4 border-crimson-red pb-px-3">
+            <div>
+              <h2 class="font-headline text-headline-lg text-arcade-gold" data-design-text-token="headline-lg">
+                HALL OF SHAME // FORFEIT LOG
+              </h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                Assigned weekly punishments for lowest-scoring managers. Toggle checkbox to verify completion.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-px-3 bg-royal-purple border-4 border-electric-blue px-px-4 py-px-2 pixel-shadow">
+              <span class="font-label text-label-sm text-arcade-gold tabular-nums" id="shame-summary" data-design-text-token="label-sm">2 PENDING / 2 COMPLETED</span>
+            </div>
+          </div>
+
+          <div id="shame-list" class="grid grid-cols-1 md:grid-cols-2 gap-px-5">
+            <!-- Shame Item 1 (Pending, Brutal) -->
+            <article data-component-id="card-shame" data-component-type="card" data-component-variant="elevated" class="shame-item bg-royal-purple border-4 border-crimson-red p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4">
+              <div class="flex items-start justify-between gap-px-3">
+                <div class="flex items-center gap-px-3">
+                  <div class="w-12 h-12 bg-cobalt-blue border-4 border-pixel-white shrink-0 flex items-center justify-center">
+                    <svg class="w-9 h-9" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="3" y="1" width="6" height="2" fill="#ffd60a"></rect>
+                      <rect x="2" y="3" width="8" height="4" fill="#f8f9fa"></rect>
+                      <rect x="4" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="7" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="2" y="7" width="8" height="4" fill="#ff2a4b"></rect>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-pixel-white" data-design-text-token="title-md">DAN BROOKS</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Benchwarmers Utd • GW 14</p>
+                  </div>
+                </div>
+                <span class="bg-dark-error-container text-dark-on-error-container border-2 border-crimson-red px-px-2 py-px-1 font-label text-label-sm" data-design-text-token="label-sm">
+                  BRUTAL
+                </span>
+              </div>
+
+              <p class="font-body text-body-lg text-pixel-white" data-design-text-token="body-lg">
+                Perform a 90-second karaoke rendition of “You&#39;ll Never Walk Alone” in a rival club shirt at Friday pub night.
+              </p>
+
+              <footer class="flex items-center justify-between pt-px-3 border-t-2 border-dark-outline-variant">
+                <span class="shame-status font-label text-label-sm text-dark-on-error-container" data-design-text-token="label-sm">[PENDING]</span>
+                <button type="button" onclick="toggleShameStatus(this)" class="bg-cobalt-blue text-pixel-white border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer" aria-pressed="false">
+                  <span data-design-text-token="label-sm">MARK COMPLETED</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Shame Item 2 (Pending, Spicy) -->
+            <article data-component-id="card-shame" data-component-type="card" data-component-variant="elevated" class="shame-item bg-royal-purple border-4 border-vibrant-violet p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4">
+              <div class="flex items-start justify-between gap-px-3">
+                <div class="flex items-center gap-px-3">
+                  <div class="w-12 h-12 bg-cobalt-blue border-4 border-pixel-white shrink-0 flex items-center justify-center">
+                    <svg class="w-9 h-9" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="3" y="1" width="6" height="2" fill="#9d4edd"></rect>
+                      <rect x="2" y="3" width="8" height="4" fill="#f8f9fa"></rect>
+                      <rect x="4" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="7" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="2" y="7" width="8" height="4" fill="#2979ff"></rect>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-pixel-white" data-design-text-token="title-md">LEO ROSSI</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Palmer&#39;s Cold XI • GW 13</p>
+                  </div>
+                </div>
+                <span class="bg-vibrant-violet text-dark-on-secondary border-2 border-pixel-white px-px-2 py-px-1 font-label text-label-sm" data-design-text-token="label-sm">
+                  SPICY
+                </span>
+              </div>
+
+              <p class="font-body text-body-lg text-pixel-white" data-design-text-token="body-lg">
+                Rename FPL squad to “Pep&#39;s Bald Fraud Academy” for two full gameweeks and buy pizza for the top 2.
+              </p>
+
+              <footer class="flex items-center justify-between pt-px-3 border-t-2 border-dark-outline-variant">
+                <span class="shame-status font-label text-label-sm text-dark-on-error-container" data-design-text-token="label-sm">[PENDING]</span>
+                <button type="button" onclick="toggleShameStatus(this)" class="bg-cobalt-blue text-pixel-white border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer" aria-pressed="false">
+                  <span data-design-text-token="label-sm">MARK COMPLETED</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Shame Item 3 (Completed, Mild) -->
+            <article data-component-id="card-shame" data-component-type="card" data-component-variant="elevated" class="shame-item bg-royal-purple border-4 border-electric-blue p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4">
+              <div class="flex items-start justify-between gap-px-3">
+                <div class="flex items-center gap-px-3">
+                  <div class="w-12 h-12 bg-cobalt-blue border-4 border-pixel-white shrink-0 flex items-center justify-center">
+                    <svg class="w-9 h-9" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="3" y="1" width="6" height="2" fill="#2979ff"></rect>
+                      <rect x="2" y="3" width="8" height="4" fill="#f8f9fa"></rect>
+                      <rect x="4" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="7" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="2" y="7" width="8" height="4" fill="#ffd60a"></rect>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-pixel-white" data-design-text-token="title-md">SAMIR PATEL</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Varane&#39;s Villains • GW 12</p>
+                  </div>
+                </div>
+                <span class="bg-electric-blue text-dark-on-primary border-2 border-pixel-white px-px-2 py-px-1 font-label text-label-sm" data-design-text-token="label-sm">
+                  MILD
+                </span>
+              </div>
+
+              <p class="font-body text-body-lg text-pixel-white" data-design-text-token="body-lg">
+                Post a 60-second tactical apology video in the league group chat explaining why you benched Palmer.
+              </p>
+
+              <footer class="flex items-center justify-between pt-px-3 border-t-2 border-dark-outline-variant">
+                <span class="shame-status font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">[COMPLETED]</span>
+                <button type="button" onclick="toggleShameStatus(this)" class="bg-arcade-gold text-dark-on-tertiary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer" aria-pressed="true">
+                  <span data-design-text-token="label-sm">COMPLETED ✓</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Shame Item 4 (Completed, Spicy) -->
+            <article data-component-id="card-shame" data-component-type="card" data-component-variant="elevated" class="shame-item bg-royal-purple border-4 border-vibrant-violet p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4">
+              <div class="flex items-start justify-between gap-px-3">
+                <div class="flex items-center gap-px-3">
+                  <div class="w-12 h-12 bg-cobalt-blue border-4 border-pixel-white shrink-0 flex items-center justify-center">
+                    <svg class="w-9 h-9" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="3" y="1" width="6" height="2" fill="#ff2a4b"></rect>
+                      <rect x="2" y="3" width="8" height="4" fill="#f8f9fa"></rect>
+                      <rect x="4" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="7" y="4" width="1" height="1" fill="#140c24"></rect>
+                      <rect x="2" y="7" width="8" height="4" fill="#9d4edd"></rect>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-pixel-white" data-design-text-token="title-md">PRIYA NAIR</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Isak Newtons • GW 11</p>
+                  </div>
+                </div>
+                <span class="bg-vibrant-violet text-dark-on-secondary border-2 border-pixel-white px-px-2 py-px-1 font-label text-label-sm" data-design-text-token="label-sm">
+                  SPICY
+                </span>
+              </div>
+
+              <p class="font-body text-body-lg text-pixel-white" data-design-text-token="body-lg">
+                Bring retro matchday snacks and wear a full-kit shin-pad combo to Sunday&#39;s watch party.
+              </p>
+
+              <footer class="flex items-center justify-between pt-px-3 border-t-2 border-dark-outline-variant">
+                <span class="shame-status font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">[COMPLETED]</span>
+                <button type="button" onclick="toggleShameStatus(this)" class="bg-arcade-gold text-dark-on-tertiary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer" aria-pressed="true">
+                  <span data-design-text-token="label-sm">COMPLETED ✓</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- PANEL 3: FORFEIT VOTING COUNTER -->
+        <section role="tabpanel" id="panel-voting" aria-labelledby="tab-voting" tabindex="0" hidden class="flex flex-col gap-px-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-px-4 border-b-4 border-arcade-gold pb-px-3">
+            <div>
+              <h2 class="font-headline text-headline-lg text-arcade-gold" data-design-text-token="headline-lg">
+                GW 15 FORFEIT BALLOT BOX
+              </h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                Vote on Dan&#39;s GW 15 punishment. Highest 8-bit meter wins when locked.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-px-3">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleAddForfeitForm()" class="inline-flex items-center gap-px-2 bg-vibrant-violet text-dark-on-secondary border-4 border-pixel-white px-px-4 py-px-3 pixel-bevel cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="7" y="2" width="2" height="12"></rect><rect x="2" y="7" width="12" height="2"></rect>
+                </svg>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">ADD FORFEIT</span>
+              </button>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="lockWinner()" id="lock-winner-btn" class="bg-arcade-gold text-dark-on-tertiary border-4 border-pixel-white px-px-4 py-px-3 pixel-bevel cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">LOCK WINNER &amp; ASSIGN</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Add Forfeit Drawer -->
+          <div id="add-forfeit-form" hidden class="bg-cobalt-blue border-4 border-vibrant-violet p-px-4 pixel-shadow-lg">
+            <h3 class="font-title text-title-md text-arcade-gold mb-px-3" data-design-text-token="title-md">SUBMIT NEW FORFEIT IDEA</h3>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-px-3 items-end">
+              <div class="md:col-span-4">
+                <label for="new-forfeit-title" class="block font-label text-label-sm text-pixel-white mb-px-1">FORFEIT TITLE</label>
+                <input id="new-forfeit-title" type="text" placeholder="e.g. ICE BATH CHALLENGE" class="w-full bg-dark-surface text-pixel-white border-4 border-electric-blue px-px-3 py-px-2 font-body text-body-md">
+              </div>
+              <div class="md:col-span-5">
+                <label for="new-forfeit-desc" class="block font-label text-label-sm text-pixel-white mb-px-1">DESCRIPTION</label>
+                <input id="new-forfeit-desc" type="text" placeholder="Short punishment details..." class="w-full bg-dark-surface text-pixel-white border-4 border-electric-blue px-px-3 py-px-2 font-body text-body-md">
+              </div>
+              <div class="md:col-span-2">
+                <label for="new-forfeit-spice" class="block font-label text-label-sm text-pixel-white mb-px-1">SPICE</label>
+                <select id="new-forfeit-spice" class="w-full bg-dark-surface text-pixel-white border-4 border-electric-blue px-px-3 py-px-2 font-body text-body-md">
+                  <option value="MILD">MILD</option>
+                  <option value="SPICY" selected>SPICY</option>
+                  <option value="BRUTAL">BRUTAL</option>
+                </select>
+              </div>
+              <div class="md:col-span-1">
+                <button type="button" onclick="submitNewForfeit()" class="w-full bg-arcade-gold text-dark-on-tertiary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer">
+                  ADD
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ballot Cards Grid -->
+          <div id="ballot-grid" class="grid grid-cols-1 md:grid-cols-3 gap-px-5 items-stretch">
+            <!-- Ballot 1: BRUTAL (Red) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-votes="9" data-title="GHOST PEPPER WINGS" class="ballot-card bg-royal-purple border-4 border-crimson-red p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4 h-full">
+              <div>
+                <header class="flex items-center justify-between gap-px-2 mb-px-2">
+                  <h3 class="font-title text-title-sm text-pixel-white" data-design-text-token="title-sm">GHOST PEPPER WINGS</h3>
+                  <span class="bg-dark-error-container text-dark-on-error-container border-2 border-crimson-red px-px-2 py-px-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">BRUTAL</span>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant mb-px-4" data-design-text-token="body-md">
+                  Eat 6 ghost-pepper wings on league livestream with zero milk allowed for 10 minutes.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-px-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">HEALTH METER</span>
+                  <span class="vote-count font-headline text-label-lg text-arcade-gold tabular-nums" data-design-text-token="label-lg">9 VOTES</span>
+                </div>
+                <div class="meter-bar grid grid-cols-10 gap-px-1 bg-dark-surface border-2 border-pixel-white p-px-1" data-color="bg-crimson-red">
+                  <div class="h-4 bg-crimson-red"></div><div class="h-4 bg-crimson-red"></div><div class="h-4 bg-crimson-red"></div>
+                  <div class="h-4 bg-crimson-red"></div><div class="h-4 bg-crimson-red"></div><div class="h-4 bg-crimson-red"></div>
+                  <div class="h-4 bg-crimson-red"></div><div class="h-4 bg-crimson-red"></div><div class="h-4 bg-crimson-red"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div>
+                </div>
+                <footer class="pt-px-2">
+                  <button type="button" onclick="castVote(this)" class="w-full bg-electric-blue text-dark-on-primary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-lg cursor-pointer">
+                    <span data-design-text-token="label-lg">+1 VOTE</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Ballot 2: SPICY (Purple) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-votes="6" data-title="BUSKER AT WATERLOO" class="ballot-card bg-royal-purple border-4 border-vibrant-violet p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4 h-full">
+              <div>
+                <header class="flex items-center justify-between gap-px-2 mb-px-2">
+                  <h3 class="font-title text-title-sm text-pixel-white" data-design-text-token="title-sm">BUSKER AT WATERLOO</h3>
+                  <span class="bg-vibrant-violet text-dark-on-secondary border-2 border-pixel-white px-px-2 py-px-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">SPICY</span>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant mb-px-4" data-design-text-token="body-md">
+                  Hold a cardboard sign reading “I CAPTAINED A BENCHWARMER” outside the pub for 30 mins.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-px-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">HEALTH METER</span>
+                  <span class="vote-count font-headline text-label-lg text-arcade-gold tabular-nums" data-design-text-token="label-lg">6 VOTES</span>
+                </div>
+                <div class="meter-bar grid grid-cols-10 gap-px-1 bg-dark-surface border-2 border-pixel-white p-px-1" data-color="bg-vibrant-violet">
+                  <div class="h-4 bg-vibrant-violet"></div><div class="h-4 bg-vibrant-violet"></div><div class="h-4 bg-vibrant-violet"></div>
+                  <div class="h-4 bg-vibrant-violet"></div><div class="h-4 bg-vibrant-violet"></div><div class="h-4 bg-vibrant-violet"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div><div class="h-4 bg-dark-surface-container-low"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div><div class="h-4 bg-dark-surface-container-low"></div>
+                </div>
+                <footer class="pt-px-2">
+                  <button type="button" onclick="castVote(this)" class="w-full bg-electric-blue text-dark-on-primary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-lg cursor-pointer">
+                    <span data-design-text-token="label-lg">+1 VOTE</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Ballot 3: MILD (Blue) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-votes="3" data-title="ROUND OF ESPRESSOS" class="ballot-card bg-royal-purple border-4 border-electric-blue p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4 h-full">
+              <div>
+                <header class="flex items-center justify-between gap-px-2 mb-px-2">
+                  <h3 class="font-title text-title-sm text-pixel-white" data-design-text-token="title-sm">ROUND OF ESPRESSOS</h3>
+                  <span class="bg-electric-blue text-dark-on-primary border-2 border-pixel-white px-px-2 py-px-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">MILD</span>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant mb-px-4" data-design-text-token="body-md">
+                  Buy pre-match espressos for the top 3 managers in the table before GW 16 deadline.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-px-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-arcade-gold" data-design-text-token="label-sm">HEALTH METER</span>
+                  <span class="vote-count font-headline text-label-lg text-arcade-gold tabular-nums" data-design-text-token="label-lg">3 VOTES</span>
+                </div>
+                <div class="meter-bar grid grid-cols-10 gap-px-1 bg-dark-surface border-2 border-pixel-white p-px-1" data-color="bg-electric-blue">
+                  <div class="h-4 bg-electric-blue"></div><div class="h-4 bg-electric-blue"></div><div class="h-4 bg-electric-blue"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div><div class="h-4 bg-dark-surface-container-low"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div><div class="h-4 bg-dark-surface-container-low"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div><div class="h-4 bg-dark-surface-container-low"></div>
+                  <div class="h-4 bg-dark-surface-container-low"></div>
+                </div>
+                <footer class="pt-px-2">
+                  <button type="button" onclick="castVote(this)" class="w-full bg-electric-blue text-dark-on-primary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-lg cursor-pointer">
+                    <span data-design-text-token="label-lg">+1 VOTE</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          </div>
+
+          <div id="vote-toast" hidden class="bg-arcade-gold text-dark-on-tertiary border-4 border-pixel-white p-px-4 pixel-shadow-lg font-label text-label-lg text-center"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.arcade-tab');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-tab-target');
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.tabIndex = active ? 0 : -1;
+          if (active) {
+            t.classList.remove('bg-cobalt-blue', 'text-pixel-white', 'border-dark-outline-variant');
+            t.classList.add('bg-electric-blue', 'text-dark-on-primary', 'border-pixel-white');
+          } else {
+            t.classList.remove('bg-electric-blue', 'text-dark-on-primary', 'border-pixel-white');
+            t.classList.add('bg-cobalt-blue', 'text-pixel-white', 'border-dark-outline-variant');
+          }
+        });
+        panels.forEach(p => {
+          if (p.id === targetId) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+      });
+    });
+
+    function toggleShameStatus(btn) {
+      const card = btn.closest('.shame-item');
+      const statusLabel = card.querySelector('.shame-status');
+      const isPressed = btn.getAttribute('aria-pressed') === 'true';
+      if (isPressed) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = 'bg-cobalt-blue text-pixel-white border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer';
+        btn.innerHTML = '<span data-design-text-token="label-sm">MARK COMPLETED</span>';
+        statusLabel.textContent = '[PENDING]';
+        statusLabel.classList.remove('text-arcade-gold');
+        statusLabel.classList.add('text-dark-on-error-container');
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = 'bg-arcade-gold text-dark-on-tertiary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-sm cursor-pointer';
+        btn.innerHTML = '<span data-design-text-token="label-sm">COMPLETED \u2713</span>';
+        statusLabel.textContent = '[COMPLETED]';
+        statusLabel.classList.remove('text-dark-on-error-container');
+        statusLabel.classList.add('text-arcade-gold');
+      }
+      updateShameSummary();
+    }
+
+    function updateShameSummary() {
+      const items = document.querySelectorAll('.shame-item');
+      let pending = 0;
+      let completed = 0;
+      items.forEach(item => {
+        const txt = item.querySelector('.shame-status').textContent;
+        if (txt.includes('COMPLETED')) completed++;
+        else pending++;
+      });
+      document.getElementById('shame-summary').textContent = pending + ' PENDING / ' + completed + ' COMPLETED';
+    }
+
+    function castVote(btn) {
+      const card = btn.closest('.ballot-card');
+      let votes = parseInt(card.getAttribute('data-votes'), 10) + 1;
+      card.setAttribute('data-votes', votes);
+      card.querySelector('.vote-count').textContent = votes + ' VOTES';
+
+      const meter = card.querySelector('.meter-bar');
+      const fillClass = meter.getAttribute('data-color');
+      const segments = meter.querySelectorAll('div');
+      const filledCount = Math.min(10, votes);
+      segments.forEach((seg, idx) => {
+        seg.className = 'h-4 ' + (idx < filledCount ? fillClass : 'bg-dark-surface-container-low');
+      });
+    }
+
+    function toggleAddForfeitForm() {
+      const form = document.getElementById('add-forfeit-form');
+      if (form.hasAttribute('hidden')) form.removeAttribute('hidden');
+      else form.setAttribute('hidden', '');
+    }
+
+    function submitNewForfeit() {
+      const titleInput = document.getElementById('new-forfeit-title');
+      const descInput = document.getElementById('new-forfeit-desc');
+      const spice = document.getElementById('new-forfeit-spice').value;
+      const title = (titleInput.value || 'MYSTERY FORFEIT').toUpperCase();
+      const desc = descInput.value || 'League-voted penalty to be completed before next GW deadline.';
+
+      const colorMap = {
+        MILD: { border: 'border-electric-blue', tag: 'bg-electric-blue text-dark-on-primary', bar: 'bg-electric-blue' },
+        SPICY: { border: 'border-vibrant-violet', tag: 'bg-vibrant-violet text-dark-on-secondary', bar: 'bg-vibrant-violet' },
+        BRUTAL: { border: 'border-crimson-red', tag: 'bg-dark-error-container text-dark-on-error-container border-crimson-red', bar: 'bg-crimson-red' }
+      };
+      const style = colorMap[spice] || colorMap.SPICY;
+
+      const article = document.createElement('article');
+      article.setAttribute('data-component-id', 'card-action');
+      article.setAttribute('data-component-type', 'card');
+      article.setAttribute('data-component-variant', 'action');
+      article.setAttribute('data-votes', '1');
+      article.setAttribute('data-title', title);
+      article.className = 'ballot-card bg-royal-purple border-4 ' + style.border + ' p-px-4 pixel-shadow-lg flex flex-col justify-between gap-px-4 h-full';
+      article.innerHTML =
+        '<div><header class="flex items-center justify-between gap-px-2 mb-px-2">' +
+        '<h3 class="font-title text-title-sm text-pixel-white">' + title + '</h3>' +
+        '<span class="' + style.tag + ' border-2 border-pixel-white px-px-2 py-px-1 font-label text-label-sm shrink-0">' + spice + '</span>' +
+        '</header><p class="font-body text-body-md text-dark-on-surface-variant mb-px-4">' + desc + '</p></div>' +
+        '<div class="flex flex-col gap-px-3"><div class="flex items-center justify-between">' +
+        '<span class="font-label text-label-sm text-arcade-gold">HEALTH METER</span>' +
+        '<span class="vote-count font-headline text-label-lg text-arcade-gold tabular-nums">1 VOTES</span></div>' +
+        '<div class="meter-bar grid grid-cols-10 gap-px-1 bg-dark-surface border-2 border-pixel-white p-px-1" data-color="' + style.bar + '">' +
+        '<div class="h-4 ' + style.bar + '"></div>' +
+        '<div class="h-4 bg-dark-surface-container-low"></div>'.repeat(9) +
+        '</div><footer class="pt-px-2"><button type="button" onclick="castVote(this)" class="w-full bg-electric-blue text-dark-on-primary border-4 border-pixel-white px-px-3 py-px-2 pixel-bevel font-label text-label-lg cursor-pointer">+1 VOTE</button></footer></div>';
+
+      document.getElementById('ballot-grid').appendChild(article);
+      titleInput.value = '';
+      descInput.value = '';
+      document.getElementById('add-forfeit-form').setAttribute('hidden', '');
+    }
+
+    function lockWinner() {
+      const cards = document.querySelectorAll('.ballot-card');
+      let best = null;
+      let maxVotes = -1;
+      cards.forEach(c => {
+        const v = parseInt(c.getAttribute('data-votes'), 10);
+        if (v > maxVotes) {
+          maxVotes = v;
+          best = c;
+        }
+      });
+      if (!best) return;
+      const toast = document.getElementById('vote-toast');
+      toast.textContent = 'LOCKED: "' + best.getAttribute('data-title') + '" (' + maxVotes + ' VOTES) ASSIGNED TO DAN BROOKS!';
+      toast.removeAttribute('hidden');
+      const lockBtn = document.getElementById('lock-winner-btn');
+      lockBtn.disabled = true;
+      lockBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      lockBtn.querySelector('span').textContent = 'WINNER LOCKED';
+    }
+  </script>
+
+
+</body></html>

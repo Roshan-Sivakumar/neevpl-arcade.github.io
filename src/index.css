@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-indigo: #140c24;
+  --color-royal-purple: #2a174d;
+  --color-cobalt-blue: #1b2a6b;
+  --color-electric-blue: #2979ff;
+  --color-crimson-red: #ff2a4b;
+  --color-vibrant-violet: #9d4edd;
+  --color-arcade-gold: #ffd60a;
+  --color-pixel-white: #f8f9fa;
+
+  --color-dark-surface: #140c24;
+  --color-dark-on-surface: #f8f9fa;
+  --color-dark-on-surface-variant: #CEC1E2;
+  --color-dark-surface-container-low: #1F1730;
+  --color-dark-surface-container: #2a174d;
+  --color-dark-surface-container-high: #1b2a6b;
+  --color-dark-primary: #2979ff;
+  --color-dark-on-primary: #00153B;
+  --color-dark-primary-container: #00429B;
+  --color-dark-on-primary-container: #EDF0FF;
+  --color-dark-secondary: #9d4edd;
+  --color-dark-on-secondary: #07000D;
+  --color-dark-secondary-container: #4C007D;
+  --color-dark-on-secondary-container: #FAECFF;
+  --color-dark-tertiary: #ffd60a;
+  --color-dark-on-tertiary: #221B00;
+  --color-dark-tertiary-container: #554600;
+  --color-dark-on-tertiary-container: #FFF0C4;
+  --color-dark-error: #ff2a4b;
+  --color-dark-on-error: #400009;
+  --color-dark-error-container: #920021;
+  --color-dark-on-error-container: #FFEDEC;
+  --color-dark-outline: #7D7290;
+  --color-dark-outline-variant: #4B425D;
+
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-full: 0px;
+
+  --spacing-px-1: 4px;
+  --spacing-px-2: 8px;
+  --spacing-px-3: 12px;
+  --spacing-px-4: 16px;
+  --spacing-px-5: 20px;
+  --spacing-px-6: 24px;
+  --spacing-px-8: 32px;
+  --spacing-section: 40px;
+
+  --font-display: "Press Start 2P", monospace, sans-serif;
+  --font-headline: "Press Start 2P", monospace, sans-serif;
+  --font-title: "Silkscreen", monospace, sans-serif;
+  --font-label: "Press Start 2P", monospace, sans-serif;
+  --font-body: "VT323", monospace, sans-serif;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: 1px;
+    font-weight: 400;
+  }
+  .text-headline-lg {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+  .text-headline-md {
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+  .text-title-md {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  .text-title-sm {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+  .text-label-md {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  .text-label-sm {
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+  .text-body-lg {
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: 0.2px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 18px;
+    line-height: 22px;
+    letter-spacing: 0.2px;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 640px) {
+  .text-headline-lg {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.pixel-grid-bg {
+  background-color: #140c24;
+  background-image:
+    linear-gradient(to right, rgba(41, 121, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 121, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.05) 3px,
+    rgba(0, 0, 0, 0.05) 4px
+  );
+}
+
+.pixel-shadow {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.pixel-shadow-lg {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.pixel-bevel {
+  box-shadow: inset -3px -3px 0px rgba(0, 0, 0, 0.35), 4px 4px 0px #000000;
+  transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), background-color 120ms ease, border-color 120ms ease;
+}
+
+.pixel-bevel:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.45), 2px 2px 0px #000000;
+}
+
+@keyframes arcade-border-blink {
+  0%, 49% {
+    border-color: #f8f9fa;
+  }
+  50%, 100% {
+    border-color: #ff2a4b;
+  }
+}
+
+.animate-arcade-blink {
+  animation: arcade-border-blink 900ms steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arcade-blink {
+    animation: none;
+    border-color: #ff2a4b;
+  }
+  .pixel-bevel:active:not(:disabled) {
+    transform: none;
+  }
+}
