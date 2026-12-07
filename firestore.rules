@@ -13,14 +13,16 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn();
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        request.auth.token.email == 'roshansivak10@gmail.com'
-      );
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'roshansivak10@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
     }
 
     function isValidId(id) {
@@ -160,7 +162,10 @@ service cloud.firestore {
           && isValidLeagueId(leagueId)
           && isValidId(userId)
           && (request.auth.uid == userId || isAdmin());
-        allow list: if isAdmin() && isValidLeagueId(leagueId) && resource.data.leagueId == leagueId;
+        allow list: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isLeagueMember(leagueId)
+          && resource.data.leagueId == leagueId;
         allow create: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isValidId(userId)
@@ -187,7 +192,7 @@ service cloud.firestore {
           && isValidLeagueId(leagueId)
           && isValidId(forfeitId)
           && isLeagueMember(leagueId)
-          && resource.data.leagueId == leagueId;
+          && (resource == null || resource.data.leagueId == leagueId);
         allow list: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isLeagueMember(leagueId)
@@ -241,7 +246,7 @@ service cloud.firestore {
           && isValidLeagueId(leagueId)
           && isValidId(ballotId)
           && isLeagueMember(leagueId)
-          && resource.data.leagueId == leagueId;
+          && (resource == null || resource.data.leagueId == leagueId);
         allow list: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isLeagueMember(leagueId)
