@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T13:37:47.669Z",
+  "updated_at": "2026-12-07T21:29:49.108Z",
   "current_gw": 14,
   "gw_meta": {
     "name": "Gameweek 14",
@@ -216,10 +216,17 @@
   ],
   "news": [
     {
-      "title": "Who are the nine Man City officials in 'sham' funding 'circle of trust'?",
+      "title": "The unexpected and surprising details in the 958-page Man City document",
+      "link": "https://www.bbc.co.uk/sport/football/articles/ckvg241m46y5o?at_medium=RSS&at_campaign=rss",
+      "description": "The independent commission's report into Manchester City's financial breaches stretched over 958 pages - and hidden within it are some startling details.",
+      "pubDate": "Mon, 07 Dec 2026 18:37:10 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Who are the Man City officials in 'sham' funding 'circle of trust'?",
       "link": "https://www.bbc.co.uk/sport/football/articles/c6pv9x1yzwlzo?at_medium=RSS&at_campaign=rss",
       "description": "BBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.",
-      "pubDate": "Mon, 07 Dec 2026 13:02:52 GMT",
+      "pubDate": "Mon, 07 Dec 2026 13:57:30 GMT",
       "source": "BBC Sport"
     },
     {
@@ -230,10 +237,17 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Man Utd blame Premier League for Yoro injury",
+      "title": "Pochettino criticises Premier League over Yoro injury",
       "link": "https://www.bbc.co.uk/sport/football/articles/cw5y1vjy4r52o?at_medium=RSS&at_campaign=rss",
       "description": "Manchester United believe the Premier League's refusal to allow them more time to warm-up before the delayed clash with Coventry was to blame for the muscle injury suffered by Leny Yoro.",
-      "pubDate": "Mon, 07 Dec 2026 12:55:40 GMT",
+      "pubDate": "Mon, 07 Dec 2026 15:56:57 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Maresca 'did not speak' about Man City charges when joining",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c39w9qx4ydpzo?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester City manager Enzo Maresca says he \"did not speak\" to the club about its financial charges when he replaced Pep Guardiola and \"fully trusts\" those in charge.",
+      "pubDate": "Mon, 07 Dec 2026 15:07:05 GMT",
       "source": "BBC Sport"
     },
     {
@@ -269,20 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/cwq6ej2d6qmno?at_medium=RSS&at_campaign=rss",
       "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
       "pubDate": "Sun, 06 Dec 2026 22:06:07 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Man City spent £420m on players after learning of charges verdict",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cxlyldv7dmj7o?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester City completed the signing of five players worth £420m in the summer after being sent a draft verdict of the Premier League charges against them, new documents show.",
-      "pubDate": "Sun, 06 Dec 2026 19:23:54 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c893reykwez5o?at_medium=RSS&at_campaign=rss",
-      "description": "How Tottenham and Arsenal's players rated in their 1-1 Premier League draw.",
-      "pubDate": "Sun, 06 Dec 2026 18:29:57 GMT",
       "source": "BBC Sport"
     }
   ]
