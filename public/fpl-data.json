@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07T07:49:19.891Z",
+  "updated_at": "2026-12-07T13:37:47.669Z",
   "current_gw": 14,
   "gw_meta": {
     "name": "Gameweek 14",
-    "finished": false,
+    "finished": true,
     "deadline_time": "2026-12-05T11:00:00Z",
-    "average_entry_score": 45,
+    "average_entry_score": 48,
     "highest_score": 122
   },
   "league": {
@@ -126,13 +126,24 @@
       "total": 178
     },
     {
+      "id": 11302746,
+      "entry": 11302746,
+      "entry_name": "beru",
+      "player_name": "Aryan Choudhary",
+      "rank": 11,
+      "last_rank": 4,
+      "rank_sort": 11,
+      "event_total": 27,
+      "total": 176
+    },
+    {
       "id": 11298366,
       "entry": 11298366,
       "entry_name": "Sreesh's team",
       "player_name": "Sreesh Srikanth",
-      "rank": 11,
+      "rank": 12,
       "last_rank": 14,
-      "rank_sort": 11,
+      "rank_sort": 12,
       "event_total": 57,
       "total": 176
     },
@@ -141,22 +152,11 @@
       "entry": 11049055,
       "entry_name": "AFC",
       "player_name": "Adish Das",
-      "rank": 12,
+      "rank": 13,
       "last_rank": 12,
-      "rank_sort": 12,
+      "rank_sort": 13,
       "event_total": 37,
       "total": 168
-    },
-    {
-      "id": 11302746,
-      "entry": 11302746,
-      "entry_name": "beru",
-      "player_name": "Aryan Choudhary",
-      "rank": 13,
-      "last_rank": 4,
-      "rank_sort": 13,
-      "event_total": 18,
-      "total": 167
     },
     {
       "id": 11300892,
@@ -210,11 +210,32 @@
       "rank": 18,
       "last_rank": 19,
       "rank_sort": 18,
-      "event_total": 31,
-      "total": 92
+      "event_total": 41,
+      "total": 102
     }
   ],
   "news": [
+    {
+      "title": "Who are the nine Man City officials in 'sham' funding 'circle of trust'?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6pv9x1yzwlzo?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.",
+      "pubDate": "Mon, 07 Dec 2026 13:02:52 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Bezos consortium wins approval to buy Liverpool stake",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cmy0e1yrx3n5o?at_medium=RSS&at_campaign=rss",
+      "description": "A consortium including Amazon founder Jeff Bezos and Facebook co-founder Eduardo Saverin wins approval from regulators to buy a stake in Liverpool.",
+      "pubDate": "Mon, 07 Dec 2026 11:09:03 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man Utd blame Premier League for Yoro injury",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cw5y1vjy4r52o?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United believe the Premier League's refusal to allow them more time to warm-up before the delayed clash with Coventry was to blame for the muscle injury suffered by Leny Yoro.",
+      "pubDate": "Mon, 07 Dec 2026 12:55:40 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "The powerful figures and detail behind Man City deception - over 958 pages",
       "link": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
@@ -262,27 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/c893reykwez5o?at_medium=RSS&at_campaign=rss",
       "description": "How Tottenham and Arsenal's players rated in their 1-1 Premier League draw.",
       "pubDate": "Sun, 06 Dec 2026 18:29:57 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Glazer 'doesn't blame' fans for frustration, but what next for Man Utd?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cky86l6qynnno?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester United co-chair Avi Glazer speaks about the protests that caused Saturday's Premier League clash with Coventry to be delayed by 95 minutes.",
-      "pubDate": "Sun, 06 Dec 2026 11:59:19 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Palmer criticism 'ridiculous' says team-mate Rogers",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cj62pd236rk9o?at_medium=RSS&at_campaign=rss",
-      "description": "Morgan Rogers says critics of his Chelsea team-mate Cole Palmer \"don't know what they're talking about\".",
-      "pubDate": "Sun, 06 Dec 2026 17:00:14 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Late Gabriel header rescues point for Arsenal against Spurs",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c32l5g5n952eo?at_medium=RSS&at_campaign=rss",
-      "description": "Gabriel's 74th-minute header from a superb Declan Rice delivery earns Arsenal a draw in the north London derby at Tottenham.",
-      "pubDate": "Sun, 06 Dec 2026 20:00:11 GMT",
       "source": "BBC Sport"
     }
   ]
