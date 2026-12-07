@@ -80,18 +80,23 @@ service cloud.firestore {
       );
     }
 
+    function isValidSeason(val) {
+      return val is string && val.size() >= 4 && val.size() <= 16 && val.matches('^[0-9]{4}/[0-9]{2,4}$');
+    }
+
     function isValidForfeit(data, leagueId) {
       return data.keys().hasAll([
           'leagueId', 'managerName', 'teamName', 'gw', 'spice',
           'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'leagueId', 'managerName', 'teamName', 'gw', 'spice',
+          'leagueId', 'managerName', 'teamName', 'season', 'gw', 'spice',
           'description', 'status', 'proofUrl', 'createdBy', 'createdAt', 'updatedAt'
         ])
         && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
         && data.managerName is string && data.managerName.size() >= 1 && data.managerName.size() <= 80
         && data.teamName is string && data.teamName.size() <= 80
+        && (!('season' in data) || isValidSeason(data.season))
         && data.gw is int && data.gw >= 1 && data.gw <= 38
         && isValidSpice(data.spice)
         && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
@@ -219,11 +224,11 @@ service cloud.firestore {
               && ('proofUrl' in incoming()) && incoming().proofUrl != ''
               && incoming().diff(existing()).affectedKeys().hasOnly(['proofUrl', 'updatedAt'])
             ) ||
-            // Action: Admin Full Moderation Override (edit, toggle status, update proofUrl)
+            // Action: Admin Full Moderation Override (edit, toggle status, update season & proofUrl)
             (
               isAdmin()
               && incoming().diff(existing()).affectedKeys().hasOnly([
-                'managerName', 'teamName', 'status', 'description', 'gw', 'spice', 'proofUrl', 'updatedAt'
+                'managerName', 'teamName', 'status', 'description', 'season', 'gw', 'spice', 'proofUrl', 'updatedAt'
               ])
             )
           );
