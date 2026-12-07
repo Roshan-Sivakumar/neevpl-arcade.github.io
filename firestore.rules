@@ -13,11 +13,12 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn();
+      return isSignedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
 
     function isAdmin() {
-      return isSignedIn()
+      return isVerifiedUser()
         && request.auth.token.email_verified == true
         && (
           request.auth.token.email == 'roshansivak10@gmail.com' ||
@@ -141,7 +142,7 @@ service cloud.firestore {
 
     // --- Leagues Root ---
     match /leagues/{leagueId} {
-      allow get: if isVerifiedUser() && isValidLeagueId(leagueId);
+      allow get: if isSignedIn() && isValidLeagueId(leagueId);
       allow list: if false;
       allow create: if isVerifiedUser()
         && isValidLeagueId(leagueId)
@@ -158,13 +159,12 @@ service cloud.firestore {
 
       // --- League Members (Master Gate Source of Truth) ---
       match /members/{userId} {
-        allow get: if isVerifiedUser()
+        allow get: if isSignedIn()
           && isValidLeagueId(leagueId)
           && isValidId(userId)
           && (request.auth.uid == userId || isAdmin());
-        allow list: if isVerifiedUser()
+        allow list: if isSignedIn()
           && isValidLeagueId(leagueId)
-          && isLeagueMember(leagueId)
           && resource.data.leagueId == leagueId;
         allow create: if isVerifiedUser()
           && isValidLeagueId(leagueId)
@@ -188,14 +188,12 @@ service cloud.firestore {
 
       // --- Hall of Shame Forfeits ---
       match /forfeits/{forfeitId} {
-        allow get: if isVerifiedUser()
+        allow get: if isSignedIn()
           && isValidLeagueId(leagueId)
           && isValidId(forfeitId)
-          && isLeagueMember(leagueId)
           && (resource == null || resource.data.leagueId == leagueId);
-        allow list: if isVerifiedUser()
+        allow list: if isSignedIn()
           && isValidLeagueId(leagueId)
-          && isLeagueMember(leagueId)
           && resource.data.leagueId == leagueId;
         // Creating forfeits (manual log additions or locking winners) is Admin-only
         allow create: if isAdmin()
@@ -242,14 +240,12 @@ service cloud.firestore {
 
       // --- Forfeit Voting Ballots ---
       match /ballots/{ballotId} {
-        allow get: if isVerifiedUser()
+        allow get: if isSignedIn()
           && isValidLeagueId(leagueId)
           && isValidId(ballotId)
-          && isLeagueMember(leagueId)
           && (resource == null || resource.data.leagueId == leagueId);
-        allow list: if isVerifiedUser()
+        allow list: if isSignedIn()
           && isValidLeagueId(leagueId)
-          && isLeagueMember(leagueId)
           && resource.data.leagueId == leagueId;
         allow create: if isVerifiedUser()
           && isValidLeagueId(leagueId)

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FPF: Forfeits for FPL</title>
-  <meta name="description" content="FPF: Forfeits for FPL (League ID: 2497227) — 8-bit retro arcade Fantasy Premier League standings, live Premier League news, Hall of Shame forfeit tracker with Reel/Shorts proof, and interactive forfeit voting." />
-  <meta property="og:title" content="FPF: Forfeits for FPL" />
-  <meta property="og:description" content="Live Fantasy Premier League standings, Premier League news, Hall of Shame forfeit log with video proof, and 8-bit forfeit voting for League 2497227." />
+  <title>3F: Forfeits for FPL</title>
+  <meta name="description" content="3F: Forfeits for FPL (Neev PL) — 8-bit retro arcade Fantasy Premier League standings, live Premier League news, Hall of Shame forfeit tracker with Reel/Shorts proof, and interactive forfeit voting." />
+  <meta property="og:title" content="3F: Forfeits for FPL" />
+  <meta property="og:description" content="Live Fantasy Premier League standings, Premier League news, Hall of Shame forfeit log with video proof, and 8-bit forfeit voting for Neev PL." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -256,15 +256,22 @@
     }
 
     .logo-crest {
-      width: 34px;
+      min-width: 36px;
       height: 34px;
+      padding: 0 6px;
       background: var(--bg-cobalt);
       border: 3px solid var(--gold);
+      border-top-color: var(--red-crimson);
       box-shadow: 2px 2px 0 #000000;
       flex-shrink: 0;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: 0.5px;
     }
 
     .logo-wordmark-wrap {
@@ -1384,6 +1391,204 @@
       margin-right: 8px;
     }
 
+    /* Google Auth Prompt Toast (for anonymous visitors trying to vote/submit) */
+    .auth-prompt-toast {
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background: var(--bg-cobalt);
+      border: 4px solid var(--gold);
+      color: var(--white);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .auth-prompt-text {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      line-height: 1.55;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .auth-prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Top Header How-To Button & Standings Meta Row */
+    .howto-header-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 9px;
+      white-space: nowrap;
+    }
+
+    .standings-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Collapsible HOW FPF WORKS // RULES Card */
+    .howto-card {
+      background: var(--bg-royal);
+      border: 4px solid var(--blue-primary);
+      overflow: hidden;
+    }
+
+    .howto-toggle-btn {
+      width: 100%;
+      appearance: none;
+      background: var(--bg-cobalt);
+      color: var(--gold);
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.4px;
+    }
+
+    .howto-toggle-btn:hover {
+      background: var(--bg-royal);
+    }
+
+    .howto-toggle-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: -3px;
+    }
+
+    .howto-toggle-indicator {
+      color: var(--white);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .howto-card-body {
+      padding: 16px;
+      border-top: 3px solid var(--outline);
+    }
+
+    .howto-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .howto-step {
+      background: var(--bg-deep);
+      border: 3px solid var(--outline);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .howto-step-num {
+      flex-shrink: 0;
+      padding: 4px 7px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      border: 2px solid var(--white);
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .howto-step-title {
+      margin: 0 0 4px;
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      line-height: 1.5;
+      color: var(--gold);
+    }
+
+    .howto-step-desc {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.22;
+      color: var(--white);
+    }
+
+    /* Arcade How-To Modal (root-level overlay above drawer & chrome) */
+    .arcade-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(10, 5, 22, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .arcade-modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-royal);
+      border: 4px solid var(--gold);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .arcade-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 4px solid var(--outline);
+    }
+
+    .arcade-modal-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: clamp(11px, 2.4vw, 14px);
+      line-height: 1.5;
+      color: var(--gold);
+    }
+
+    .arcade-modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 3px solid var(--outline);
+    }
+
+    @media (max-width: 720px) {
+      .howto-steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .howto-header-btn {
+        font-size: 8px;
+        padding: 6px 8px;
+      }
+    }
+
     .dev-credit {
       margin: 0;
       font-family: var(--font-pixel);
@@ -1630,26 +1835,25 @@
           </svg>
         </button>
 
-        <button id="top-logo-btn" type="button" class="top-logo-btn" aria-label="FPF: Forfeits for FPL home">
-          <span class="logo-crest" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
-              <rect x="2" y="1" width="12" height="10" fill="#2979ff"></rect>
-              <rect x="4" y="11" width="8" height="2" fill="#2979ff"></rect>
-              <rect x="6" y="13" width="4" height="2" fill="#2979ff"></rect>
-              <rect x="4" y="3" width="8" height="2" fill="#ffd60a"></rect>
-              <rect x="4" y="5" width="2" height="6" fill="#ffd60a"></rect>
-              <rect x="6" y="6" width="5" height="2" fill="#ffd60a"></rect>
-              <rect x="2" y="1" width="12" height="1" fill="#ff2a4b"></rect>
-            </svg>
-          </span>
+        <button id="top-logo-btn" type="button" class="top-logo-btn" aria-label="3F: Forfeits for FPL home">
+          <span class="logo-crest" aria-hidden="true">3F</span>
           <span class="logo-wordmark-wrap">
-            <span id="league-title" class="logo-wordmark">FPF: FORFEITS FOR FPL</span>
-            <span class="logo-sub">LEAGUE ID • 2497227</span>
+            <span id="league-title" class="logo-wordmark">3F: FORFEITS FOR FPL</span>
+            <span id="league-sub-name" class="logo-sub">NEEV PL</span>
           </span>
         </button>
       </div>
 
       <div class="top-bar-right">
+        <button
+          id="how-to-play-btn"
+          type="button"
+          class="btn-arcade btn-cobalt btn-sm howto-header-btn"
+          aria-haspopup="dialog"
+          aria-controls="howto-modal"
+        >
+          ? HOW TO PLAY
+        </button>
         <div class="meta-box pixel-shadow">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="#ffd60a" shape-rendering="crispEdges" aria-hidden="true">
             <rect x="5" y="2" width="6" height="2"></rect>
@@ -1668,18 +1872,8 @@
         <div>
           <div class="drawer-mobile-head">
             <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
-              <span class="logo-crest" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                  <rect x="2" y="1" width="12" height="10" fill="#2979ff"></rect>
-                  <rect x="4" y="11" width="8" height="2" fill="#2979ff"></rect>
-                  <rect x="6" y="13" width="4" height="2" fill="#2979ff"></rect>
-                  <rect x="4" y="3" width="8" height="2" fill="#ffd60a"></rect>
-                  <rect x="4" y="5" width="2" height="6" fill="#ffd60a"></rect>
-                  <rect x="6" y="6" width="5" height="2" fill="#ffd60a"></rect>
-                  <rect x="2" y="1" width="12" height="1" fill="#ff2a4b"></rect>
-                </svg>
-              </span>
-              <span class="logo-wordmark">FPF: FORFEITS FOR FPL</span>
+              <span class="logo-crest" aria-hidden="true">3F</span>
+              <span class="logo-wordmark">3F: FORFEITS FOR FPL</span>
             </div>
             <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close navigation menu">
               X
@@ -1699,11 +1893,30 @@
                 data-tab="main"
               >
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="7" y="1" width="2" height="2"></rect>
+                  <rect x="5" y="3" width="6" height="2"></rect>
+                  <rect x="3" y="5" width="10" height="2"></rect>
+                  <rect x="4" y="7" width="8" height="7"></rect>
+                  <rect x="7" y="10" width="2" height="4" fill="#140c24"></rect>
+                </svg>
+                <span>HOME / NEWS</span>
+              </button>
+
+              <button
+                role="tab"
+                id="tab-standings"
+                type="button"
+                aria-selected="false"
+                aria-controls="panel-standings"
+                class="btn-arcade btn-cobalt tab-btn"
+                data-tab="standings"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
                   <rect x="2" y="2" width="12" height="3"></rect>
                   <rect x="2" y="7" width="12" height="2"></rect>
                   <rect x="2" y="11" width="12" height="3"></rect>
                 </svg>
-                <span>STANDINGS &amp; NEWS</span>
+                <span>STANDINGS</span>
               </button>
 
               <button
@@ -1768,7 +1981,7 @@
         </div>
 
         <div class="side-drawer-footer">
-          <p id="drawer-league-meta" class="drawer-league-meta">FPF: Forfeits for FPL • League ID 2497227</p>
+          <p id="drawer-league-meta" class="drawer-league-meta">3F: Forfeits for FPL • Neev PL</p>
           <p class="dev-credit drawer-dev-credit">Developed by Roshan Sivakumar</p>
           <button id="auth-btn" type="button" class="btn-arcade btn-cobalt btn-sm" style="width: 100%;">
             <span id="auth-btn-label">ADMIN / GOOGLE LOGIN</span>
@@ -1780,8 +1993,19 @@
       <main class="main-workspace">
         <datalist id="league-managers-datalist"></datalist>
         <div id="cloud-error-banner" role="alert" class="cloud-error-banner pixel-shadow-lg hidden"></div>
+        <div id="auth-prompt-toast" role="status" class="auth-prompt-toast pixel-shadow-lg hidden">
+          <p id="auth-prompt-msg" class="auth-prompt-text">SIGN IN WITH GOOGLE TO VOTE &amp; SUBMIT FORFEITS</p>
+          <div class="auth-prompt-actions">
+            <button id="auth-prompt-google-btn" type="button" class="btn-arcade btn-gold btn-sm">
+              SIGN IN WITH GOOGLE
+            </button>
+            <button id="auth-prompt-dismiss-btn" type="button" class="btn-arcade btn-cobalt btn-sm" aria-label="Dismiss sign-in prompt">
+              X
+            </button>
+          </div>
+        </div>
 
-        <!-- PANEL 1: MAIN TAB (1. DANGER ZONE BANNER -> 2. LEAGUE STANDINGS -> 3. PREMIER LEAGUE NEWS) -->
+        <!-- PANEL 1: HOME / NEWS TAB (DANGER ZONE BANNER -> HOW IT WORKS -> PREMIER LEAGUE NEWS) -->
         <section id="panel-main" role="tabpanel" aria-labelledby="tab-main" class="section-stack">
           <!-- 1. GAMEWEEK DANGER ZONE BANNER -->
           <section aria-label="Gameweek Danger Zone Alert" class="danger-banner pixel-shadow-lg">
@@ -1819,14 +2043,80 @@
             </div>
           </section>
 
-          <!-- 2. LEAGUE STANDINGS FIRST -->
+          <!-- COMPACT COLLAPSIBLE HOW 3F WORKS // RULES INFO CARD -->
+          <section aria-label="How 3F Works Rules" class="howto-card pixel-shadow-lg">
+            <button
+              id="howto-collapse-btn"
+              type="button"
+              class="howto-toggle-btn"
+              aria-expanded="false"
+              aria-controls="howto-collapse-body"
+            >
+              <span>? HOW 3F WORKS // RULES</span>
+              <span id="howto-collapse-indicator" class="howto-toggle-indicator">[+ EXPAND]</span>
+            </button>
+            <div id="howto-collapse-body" class="howto-card-body hidden">
+              <ol class="howto-steps-grid">
+                <li class="howto-step">
+                  <span class="howto-step-num">01</span>
+                  <div>
+                    <h3 class="howto-step-title">LOWEST GW SCORE = DANGER ZONE</h3>
+                    <p class="howto-step-desc">Whoever finishes lowest in <span class="js-league-name">Neev PL</span> for the Gameweek gets targeted for a forfeit.</p>
+                  </div>
+                </li>
+                <li class="howto-step">
+                  <span class="howto-step-num">02</span>
+                  <div>
+                    <h3 class="howto-step-title">SIGN IN &amp; VOTE</h3>
+                    <p class="howto-step-desc">League members sign in with Google, pitch forfeit ideas (MILD, SPICY, BRUTAL), and vote in real time on the Vote Meter.</p>
+                  </div>
+                </li>
+                <li class="howto-step">
+                  <span class="howto-step-num">03</span>
+                  <div>
+                    <h3 class="howto-step-title">LOCK &amp; EXECUTE</h3>
+                    <p class="howto-step-desc">At GW close, the top-voted forfeit is locked into the Hall of Shame (PENDING) and the ballot resets for the next Gameweek.</p>
+                  </div>
+                </li>
+                <li class="howto-step">
+                  <span class="howto-step-num">04</span>
+                  <div>
+                    <h3 class="howto-step-title">UPLOAD VIDEO PROOF</h3>
+                    <p class="howto-step-desc">Complete the forfeit and attach an Instagram Reel or YouTube Shorts link to move from PENDING to COMPLETED.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- PREMIER LEAGUE NEWS -->
+          <section aria-label="Premier League News Feed" class="section-block">
+            <div class="section-head section-head-gold">
+              <div>
+                <h2 class="section-title">PREMIER LEAGUE NEWS</h2>
+                <p id="news-sub" class="section-subtitle">Latest BBC Sport Premier League headlines</p>
+              </div>
+              <span id="news-source-tag" class="section-meta">LIVE BBC SPORT</span>
+            </div>
+
+            <div id="news-grid" class="news-grid"></div>
+          </section>
+        </section>
+
+        <!-- PANEL 1B: DEDICATED STANDINGS TAB -->
+        <section id="panel-standings" role="tabpanel" aria-labelledby="tab-standings" class="section-stack hidden">
           <section aria-label="League Standings" class="section-block">
             <div class="section-head">
               <div>
                 <h2 id="standings-heading" class="section-title">NEEV PL — LEAGUE STANDINGS</h2>
-                <p id="standings-sub" class="section-subtitle">Live Classic Table • League 2497227</p>
+                <p id="standings-sub" class="section-subtitle">Live Classic Table • Neev PL</p>
               </div>
-              <span id="standings-meta" class="section-meta">LIVE • ID 2497227</span>
+              <div class="standings-meta-row">
+                <span id="standings-meta" class="section-meta">LIVE • NEEV PL</span>
+                <button id="sync-live-fpl-btn" type="button" class="btn-arcade btn-cobalt btn-sm">
+                  SYNC LIVE FPL
+                </button>
+              </div>
             </div>
 
             <div class="table-frame pixel-shadow-lg">
@@ -1854,19 +2144,6 @@
                 <tbody id="standings-tbody"></tbody>
               </table>
             </div>
-          </section>
-
-          <!-- 3. PREMIER LEAGUE NEWS -->
-          <section aria-label="Premier League News Feed" class="section-block">
-            <div class="section-head section-head-gold">
-              <div>
-                <h2 class="section-title">PREMIER LEAGUE NEWS</h2>
-                <p id="news-sub" class="section-subtitle">Latest BBC Sport Premier League headlines</p>
-              </div>
-              <span id="news-source-tag" class="section-meta">LIVE BBC SPORT</span>
-            </div>
-
-            <div id="news-grid" class="news-grid"></div>
           </section>
         </section>
 
@@ -1977,7 +2254,7 @@
               <h2 class="section-title">ADMIN PANEL — LEAGUE MODERATION</h2>
               <p class="section-subtitle">Ballot locking, Forfeit Log management, and signed-in league members.</p>
             </div>
-            <span class="meta-box pixel-shadow">ADMIN • LEAGUE 2497227</span>
+            <span id="admin-league-badge" class="meta-box pixel-shadow">ADMIN • NEEV PL</span>
           </div>
 
           <div id="admin-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
@@ -2114,10 +2391,60 @@
 
         <!-- GLOBAL FOOTER -->
         <footer class="sync-strip">
-          <span id="data-sync-status">Live FPL Sync • League 2497227</span>
+          <span id="data-sync-status">Live FPL Sync • Neev PL</span>
           <span id="storage-mode-status" class="sync-status-badge sync-status-connecting">Cloud Sync: Connecting...</span>
         </footer>
       </main>
+    </div>
+  </div>
+
+  <!-- ARCADE "HOW TO PLAY" MODAL -->
+  <div id="howto-modal-backdrop" class="arcade-modal-backdrop hidden" role="presentation">
+    <div id="howto-modal" class="arcade-modal pixel-shadow-lg" role="dialog" aria-modal="true" aria-labelledby="howto-modal-title">
+      <div class="arcade-modal-head">
+        <h2 id="howto-modal-title" class="arcade-modal-title">HOW 3F WORKS // ARCADE RULES</h2>
+        <button id="howto-modal-close-btn" type="button" class="drawer-close-btn" aria-label="Close How to Play modal">
+          X
+        </button>
+      </div>
+
+      <ol class="howto-steps-grid">
+        <li class="howto-step">
+          <span class="howto-step-num">01</span>
+          <div>
+            <h3 class="howto-step-title">LOWEST GW SCORE = DANGER ZONE</h3>
+            <p class="howto-step-desc">Whoever finishes lowest in <span class="js-league-name">Neev PL</span> for the Gameweek gets targeted for a forfeit.</p>
+          </div>
+        </li>
+        <li class="howto-step">
+          <span class="howto-step-num">02</span>
+          <div>
+            <h3 class="howto-step-title">SIGN IN &amp; VOTE</h3>
+            <p class="howto-step-desc">League members sign in with Google, pitch forfeit ideas (MILD, SPICY, BRUTAL), and vote in real time on the Vote Meter.</p>
+          </div>
+        </li>
+        <li class="howto-step">
+          <span class="howto-step-num">03</span>
+          <div>
+            <h3 class="howto-step-title">LOCK &amp; EXECUTE</h3>
+            <p class="howto-step-desc">At GW close, the top-voted forfeit is locked into the Hall of Shame (PENDING) and the ballot resets for the next Gameweek.</p>
+          </div>
+        </li>
+        <li class="howto-step">
+          <span class="howto-step-num">04</span>
+          <div>
+            <h3 class="howto-step-title">UPLOAD VIDEO PROOF</h3>
+            <p class="howto-step-desc">Complete the forfeit and attach an Instagram Reel or YouTube Shorts link to move from PENDING to COMPLETED.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="arcade-modal-footer">
+        <span id="howto-modal-meta" class="section-meta">3F: FORFEITS FOR FPL • NEEV PL</span>
+        <button id="howto-modal-done-btn" type="button" class="btn-arcade btn-gold btn-sm">
+          GOT IT — PLAY ON
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2190,7 +2517,7 @@
       updated_at: null,
       current_gw: null,
       gw_meta: {},
-      league: { id: 2497227, name: 'neev pl', type: 'classic' },
+      league: { id: 2497227, name: 'Neev PL', type: 'classic' },
       standings: [],
       news: [],
     };
@@ -2238,6 +2565,7 @@
       fplLoading: true,
       fplData: EMPTY_FPL_DATA,
       isLiveFplData: false,
+      fplLiveBrowserSynced: false,
       forfeits: [],
       ballots: [],
       members: [],
@@ -2336,6 +2664,30 @@
       renderStorageStatus();
     }
 
+    function isGoogleSignedIn(user = state.user) {
+      return Boolean(user && !user.isAnonymous);
+    }
+
+    function showAuthPrompt(message = 'SIGN IN WITH GOOGLE TO VOTE & SUBMIT FORFEITS') {
+      const toast = document.getElementById('auth-prompt-toast');
+      const msgEl = document.getElementById('auth-prompt-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideAuthPrompt() {
+      const toast = document.getElementById('auth-prompt-toast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function requireGoogleAuth(actionMsg = 'SIGN IN WITH GOOGLE TO VOTE & SUBMIT FORFEITS') {
+      if (isGoogleSignedIn()) return true;
+      showAuthPrompt(actionMsg);
+      return false;
+    }
+
     function ensureCloudReady() {
       if (state.firestoreReady && state.user && db) return true;
       const msg = state.liveSyncError || 'Connecting to Firebase Cloud Sync — please wait a moment and try again.';
@@ -2419,12 +2771,18 @@
           state.liveSyncError = '';
 
           try {
-            const adminFlag = await checkAdminStatus(user);
-            if (seq !== authSequence) return;
-            state.isAdmin = adminFlag;
+            if (isGoogleSignedIn(user)) {
+              hideAuthPrompt();
+              const adminFlag = await checkAdminStatus(user);
+              if (seq !== authSequence) return;
+              state.isAdmin = adminFlag;
 
-            await ensureLeagueMembership(user);
-            if (seq !== authSequence) return;
+              await ensureLeagueMembership(user);
+              if (seq !== authSequence) return;
+            } else {
+              // Anonymous visitor: strictly read-only real-time sync (no member doc writes)
+              state.isAdmin = false;
+            }
 
             state.firestoreReady = true;
             attachFirestoreListeners(seq);
@@ -2620,8 +2978,214 @@
     }
 
     // =========================================================================
-    // 4. LOAD LIVE DATA (LOCAL ./fpl-data.json WITH AUTOMATIC GITHUB PAGES FALLBACK)
+    // 4. LOAD LIVE DATA (./fpl-data.json + DIRECT LIVE BROWSER FPL CALCULATION)
     // =========================================================================
+    const FPL_API_BASE = 'https://fantasy.premierleague.com/api';
+    let preferredFplTransport = null;
+    let liveFplSyncInFlight = false;
+
+    const FPL_TRANSPORTS = [
+      { name: 'direct', build: (url) => url },
+      { name: 'corsproxy', build: (url) => `https://corsproxy.io/?url=${encodeURIComponent(url)}` },
+      { name: 'allorigins', build: (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}` },
+    ];
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 9000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchFplJson(endpointPath, timeoutMs = 9000) {
+      const targetUrl = `${FPL_API_BASE}${endpointPath}`;
+      const ordered = preferredFplTransport
+        ? [
+            ...FPL_TRANSPORTS.filter((t) => t.name === preferredFplTransport),
+            ...FPL_TRANSPORTS.filter((t) => t.name !== preferredFplTransport),
+          ]
+        : FPL_TRANSPORTS;
+
+      let lastErr = null;
+      for (const transport of ordered) {
+        try {
+          const data = await fetchJsonWithTimeout(transport.build(targetUrl), timeoutMs);
+          if (data && typeof data === 'object') {
+            preferredFplTransport = transport.name;
+            return data;
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error(`Failed to fetch ${endpointPath}`);
+    }
+
+    function updateSyncLiveButtonUI() {
+      const btn = document.getElementById('sync-live-fpl-btn');
+      if (!btn) return;
+      btn.disabled = liveFplSyncInFlight;
+      btn.textContent = liveFplSyncInFlight ? 'SYNCING FPL...' : 'SYNC LIVE FPL';
+    }
+
+    async function syncLiveFplStandings({ silent = true } = {}) {
+      if (liveFplSyncInFlight) return false;
+      liveFplSyncInFlight = true;
+      updateSyncLiveButtonUI();
+
+      try {
+        const [bootstrap, standingsRes] = await Promise.all([
+          fetchFplJson('/bootstrap-static/', 10000),
+          fetchFplJson(`/leagues-classic/${LEAGUE_ID}/standings/`, 10000),
+        ]);
+
+        const events = Array.isArray(bootstrap?.events) ? bootstrap.events : [];
+        const activeEvent =
+          events.find((e) => e.is_current) ||
+          events.find((e) => e.is_next) ||
+          events[events.length - 1];
+        const gwId = Number(activeEvent?.id || state.fplData.current_gw || 0);
+        const rawStandings = Array.isArray(standingsRes?.standings?.results)
+          ? standingsRes.standings.results
+          : [];
+
+        if (!gwId || rawStandings.length === 0) {
+          throw new Error('Incomplete FPL API response');
+        }
+
+        const liveEventData = await fetchFplJson(`/event/${gwId}/live/`, 10000);
+        const livePointsMap = new Map();
+        const liveElements = Array.isArray(liveEventData?.elements) ? liveEventData.elements : [];
+        liveElements.forEach((el) => {
+          livePointsMap.set(Number(el.id), Number(el.stats?.total_points ?? 0));
+        });
+
+        // Fetch manager picks in controlled batches of 6 to avoid proxy throttling
+        const picksByEntry = new Map();
+        const batchSize = 6;
+        for (let i = 0; i < rawStandings.length; i += batchSize) {
+          const chunk = rawStandings.slice(i, i + batchSize);
+          await Promise.all(
+            chunk.map(async (row) => {
+              try {
+                const picksJson = await fetchFplJson(`/entry/${row.entry}/event/${gwId}/picks/`, 9000);
+                if (picksJson && Array.isArray(picksJson.picks)) {
+                  picksByEntry.set(Number(row.entry), picksJson);
+                }
+              } catch {
+                // If an individual manager's picks fail, keep their official standings values
+              }
+            })
+          );
+        }
+
+        const calculatedStandings = rawStandings.map((row) => {
+          const entryId = Number(row.entry);
+          const apiEventTotal = Number(row.event_total ?? 0);
+          const apiTotal = Number(row.total ?? 0);
+          const picksData = picksByEntry.get(entryId);
+
+          let liveEventTotal = apiEventTotal;
+          let liveTotal = apiTotal;
+
+          if (picksData && Array.isArray(picksData.picks) && picksData.picks.length > 0) {
+            const activeChip = picksData.active_chip || null;
+            const transfersCost = Number(picksData.entry_history?.event_transfers_cost ?? 0);
+            let grossPts = 0;
+
+            for (const pick of picksData.picks) {
+              const pts = livePointsMap.get(Number(pick.element)) ?? 0;
+              const pos = Number(pick.position ?? 0);
+              const mult = Number(pick.multiplier ?? 0);
+
+              if (activeChip === 'bboost') {
+                grossPts += pts * (mult > 0 ? mult : 1);
+              } else if (pos >= 1 && pos <= 11) {
+                grossPts += pts * mult;
+              } else if (mult > 0) {
+                grossPts += pts * mult;
+              }
+            }
+
+            liveEventTotal = grossPts - transfersCost;
+            // Preserve mid-season league baseline (apiTotal - apiEventTotal) + true live GW score
+            liveTotal = apiTotal - apiEventTotal + liveEventTotal;
+          }
+
+          return {
+            id: row.id ?? entryId,
+            entry: entryId,
+            entry_name: row.entry_name || 'Unknown Team',
+            player_name: row.player_name || 'Manager',
+            rank: Number(row.rank || 0),
+            last_rank: Number(row.last_rank || row.rank || 0),
+            rank_sort: Number(row.rank_sort || row.rank || 0),
+            event_total: liveEventTotal,
+            total: liveTotal,
+          };
+        });
+
+        // Dynamically re-rank table by live total (descending), then live GW score (descending)
+        calculatedStandings.sort((a, b) => {
+          if (b.total !== a.total) return b.total - a.total;
+          if (b.event_total !== a.event_total) return b.event_total - a.event_total;
+          return a.rank_sort - b.rank_sort;
+        });
+
+        calculatedStandings.forEach((row, idx) => {
+          if (idx > 0 && row.total === calculatedStandings[idx - 1].total) {
+            row.rank = calculatedStandings[idx - 1].rank;
+          } else {
+            row.rank = idx + 1;
+          }
+          row.rank_sort = idx + 1;
+        });
+
+        const existingNews = Array.isArray(state.fplData.news) ? state.fplData.news : [];
+        state.fplData = {
+          updated_at: new Date().toISOString(),
+          current_gw: gwId,
+          gw_meta: {
+            name: activeEvent?.name || `Gameweek ${gwId}`,
+            finished: Boolean(activeEvent?.finished),
+            deadline_time: activeEvent?.deadline_time || null,
+            average_entry_score: activeEvent?.average_entry_score ?? null,
+            highest_score: activeEvent?.highest_score ?? null,
+          },
+          league: {
+            id: Number(standingsRes?.league?.id || LEAGUE_ID),
+            name: standingsRes?.league?.name || state.fplData.league?.name || 'neev pl',
+            type: 'classic',
+          },
+          standings: calculatedStandings,
+          news: existingNews,
+        };
+        state.fplLoading = false;
+        state.isLiveFplData = true;
+        state.fplLiveBrowserSynced = true;
+
+        const adminGwInput = document.getElementById('admin-forfeit-gw');
+        if (adminGwInput && gwId) {
+          adminGwInput.value = String(gwId);
+        }
+        renderAll();
+        return true;
+      } catch (err) {
+        if (!silent) {
+          console.warn('Live browser FPL API refresh unavailable; retaining ./fpl-data.json feed.', err);
+        }
+        return false;
+      } finally {
+        liveFplSyncInFlight = false;
+        updateSyncLiveButtonUI();
+      }
+    }
+
     async function loadLiveFplData() {
       state.fplLoading = true;
       let loaded = null;
@@ -2636,7 +3200,7 @@
               updated_at: json.updated_at || null,
               current_gw: Number(json.current_gw) || null,
               gw_meta: json.gw_meta || {},
-              league: json.league || { id: 2497227, name: 'neev pl', type: 'classic' },
+              league: json.league || { id: 2497227, name: 'Neev PL', type: 'classic' },
               standings: json.standings,
               news: Array.isArray(json.news) ? json.news : [],
             };
@@ -2661,6 +3225,9 @@
         adminGwInput.value = String(state.fplData.current_gw);
       }
       renderAll();
+
+      // Immediately refresh live scores directly from official FPL API (silently falls back to ./fpl-data.json)
+      syncLiveFplStandings({ silent: true });
     }
 
     // =========================================================================
@@ -2817,13 +3384,37 @@
       renderStorageStatus();
     }
 
+    function getLeagueDisplayName() {
+      return String(state.fplData.league?.name || '').trim() || 'Neev PL';
+    }
+
     function renderHeader() {
-      document.getElementById('league-title').textContent = 'FPF: FORFEITS FOR FPL';
+      const leagueName = getLeagueDisplayName();
+      const leagueUpper = leagueName.toUpperCase();
+
+      document.getElementById('league-title').textContent = '3F: FORFEITS FOR FPL';
+      const subNameEl = document.getElementById('league-sub-name');
+      if (subNameEl) subNameEl.textContent = leagueUpper;
       document.getElementById('gw-badge').textContent = `GW ${state.fplData.current_gw || '--'}`;
+
       const drawerMeta = document.getElementById('drawer-league-meta');
       if (drawerMeta) {
-        drawerMeta.textContent = `FPF: Forfeits for FPL • League ID ${LEAGUE_ID}`;
+        drawerMeta.textContent = `3F: Forfeits for FPL • ${leagueName}`;
       }
+
+      const howtoMeta = document.getElementById('howto-modal-meta');
+      if (howtoMeta) {
+        howtoMeta.textContent = `3F: FORFEITS FOR FPL • ${leagueUpper}`;
+      }
+
+      const adminBadge = document.getElementById('admin-league-badge');
+      if (adminBadge) {
+        adminBadge.textContent = `ADMIN • ${leagueUpper}`;
+      }
+
+      document.querySelectorAll('.js-league-name').forEach((el) => {
+        el.textContent = leagueName;
+      });
 
       const adminTabBtn = document.getElementById('tab-admin');
       if (adminTabBtn) {
@@ -2852,11 +3443,12 @@
     function renderStorageStatus() {
       const syncEl = document.getElementById('data-sync-status');
       const modeEl = document.getElementById('storage-mode-status');
+      const leagueName = getLeagueDisplayName();
 
       if (state.isLiveFplData && state.fplData.updated_at) {
-        syncEl.textContent = `Live FPL Sync • League ${LEAGUE_ID} • ${formatDateLabel(state.fplData.updated_at)}`;
+        syncEl.textContent = `Live FPL Sync • ${leagueName} • ${formatDateLabel(state.fplData.updated_at)}`;
       } else {
-        syncEl.textContent = `Live FPL Sync • League ${LEAGUE_ID}`;
+        syncEl.textContent = `Live FPL Sync • ${leagueName}`;
       }
 
       modeEl.classList.remove('sync-status-live', 'sync-status-connecting', 'sync-status-error');
@@ -2882,6 +3474,7 @@
     function renderDangerBanner() {
       const gw = state.fplData.current_gw;
       const lowest = getLowestGwManager();
+      const leagueUpper = getLeagueDisplayName().toUpperCase();
 
       if (!lowest) {
         document.getElementById('danger-kicker').textContent = state.fplLoading
@@ -2890,7 +3483,7 @@
         document.getElementById('danger-gw-label').textContent = 'GW PTS';
         document.getElementById('danger-pts-value').textContent = '-- PTS';
         document.getElementById('danger-text').textContent = state.fplLoading
-          ? 'FETCHING LIVE LEAGUE 2497227 STANDINGS AND LOWEST GAMEWEEK TARGET...'
+          ? `FETCHING LIVE ${leagueUpper} STANDINGS AND LOWEST GAMEWEEK TARGET...`
           : 'LIVE GAMEWEEK STANDINGS CURRENTLY UNAVAILABLE — RETRY SHORTLY.';
         return;
       }
@@ -2903,19 +3496,24 @@
     }
 
     function renderStandingsTable() {
-      const leagueName = (state.fplData.league?.name || 'neev pl').toUpperCase();
+      const leagueDisplay = getLeagueDisplayName();
+      const leagueName = leagueDisplay.toUpperCase();
       const gw = state.fplData.current_gw;
       const standings = [...(state.fplData.standings || [])];
       const lowest = getLowestGwManager();
 
       document.getElementById('standings-heading').textContent = `${leagueName} — LEAGUE STANDINGS`;
       document.getElementById('standings-sub').textContent = standings.length > 0
-        ? `Live Classic Table • GW ${gw || '--'} • ${standings.length} Managers`
+        ? `Live Classic Table • ${leagueDisplay} • GW ${gw || '--'} • ${standings.length} Managers`
         : state.fplLoading
-          ? 'Loading live Classic Table...'
-          : 'Live Classic Table • Refresh to reload standings';
-      document.getElementById('standings-meta').textContent =
-        state.isLiveFplData ? `LIVE • ID ${LEAGUE_ID}` : `LEAGUE • ID ${LEAGUE_ID}`;
+          ? `Loading live ${leagueDisplay} Classic Table...`
+          : `Live Classic Table • ${leagueDisplay}`;
+      document.getElementById('standings-meta').textContent = state.fplLiveBrowserSynced
+        ? `LIVE FPL • ${leagueName}`
+        : state.isLiveFplData
+          ? `LIVE • ${leagueName}`
+          : leagueName;
+      updateSyncLiveButtonUI();
 
       const dirMult = state.sortDir === 'asc' ? 1 : -1;
       standings.sort((a, b) => {
@@ -2959,7 +3557,7 @@
         const p = document.createElement('p');
         p.className = 'manager-name';
         p.textContent = state.fplLoading
-          ? 'Loading live League 2497227 standings...'
+          ? `Loading live ${leagueDisplay} standings...`
           : 'Unable to reach live standings feed right now. Refresh the page to try again.';
         td.append(p);
         tr.append(td);
@@ -3324,6 +3922,7 @@
         completeBtn.className = 'btn-arcade btn-red btn-sm';
         completeBtn.textContent = isCompleting ? 'CLOSE' : 'MARK COMPLETED';
         completeBtn.addEventListener('click', () => {
+          if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO MARK FORFEITS COMPLETED')) return;
           state.attachingProofId = null;
           state.completingForfeitId = isCompleting ? null : entry.id;
           renderShamePanel();
@@ -3335,6 +3934,7 @@
         addProofBtn.className = 'btn-arcade btn-cobalt btn-sm';
         addProofBtn.textContent = isAttachingProof ? 'CLOSE' : '+ ADD REEL PROOF';
         addProofBtn.addEventListener('click', () => {
+          if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO ATTACH REEL PROOF')) return;
           state.completingForfeitId = null;
           state.attachingProofId = isAttachingProof ? null : entry.id;
           renderShamePanel();
@@ -3462,7 +4062,7 @@
     function renderVotingPanel() {
       const gw = state.fplData.current_gw;
       const lowest = getLowestGwManager();
-      const actorId = state.user ? state.user.uid : '';
+      const actorId = isGoogleSignedIn() ? state.user.uid : '';
 
       document.getElementById('voting-heading').textContent = gw
         ? `GW ${gw} FORFEIT VOTING COUNTER`
@@ -3999,6 +4599,7 @@
         tab.tabIndex = active ? 0 : -1;
       });
       document.getElementById('panel-main').classList.toggle('hidden', safeTab !== 'main');
+      document.getElementById('panel-standings').classList.toggle('hidden', safeTab !== 'standings');
       document.getElementById('panel-shame').classList.toggle('hidden', safeTab !== 'shame');
       document.getElementById('panel-voting').classList.toggle('hidden', safeTab !== 'voting');
       document.getElementById('panel-admin').classList.toggle('hidden', safeTab !== 'admin' || !state.isAdmin);
@@ -4009,19 +4610,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function handleAuthClick() {
+    async function signInWithGoogleNow() {
       if (!auth) return;
-      if (state.user && !state.user.isAnonymous) {
-        try {
-          await signOut(auth);
-        } catch (err) {
-          surfaceFirebaseError(err, OperationType.WRITE, 'auth/signOut');
-        }
-        return;
-      }
       try {
         const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
+        hideAuthPrompt();
       } catch (err) {
         if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
           surfaceFirebaseError(err, OperationType.WRITE, 'auth/googleSignIn');
@@ -4029,7 +4623,21 @@
       }
     }
 
+    async function handleAuthClick() {
+      if (!auth) return;
+      if (isGoogleSignedIn()) {
+        try {
+          await signOut(auth);
+        } catch (err) {
+          surfaceFirebaseError(err, OperationType.WRITE, 'auth/signOut');
+        }
+        return;
+      }
+      await signInWithGoogleNow();
+    }
+
     async function handleMemberCompleteForfeit(entry, proofUrl) {
+      if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO MARK FORFEITS COMPLETED')) return;
       const check = validateProofUrl(proofUrl);
       if (!check.valid) return;
       if (!ensureCloudReady()) return;
@@ -4050,6 +4658,7 @@
     }
 
     async function handleMemberAttachProof(entry, proofUrl) {
+      if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO ATTACH REEL PROOF')) return;
       const check = validateProofUrl(proofUrl);
       if (!check.valid || !check.normalized) return;
       if (!ensureCloudReady()) return;
@@ -4069,6 +4678,8 @@
 
     async function handleAddBallot(e) {
       e.preventDefault();
+      if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO VOTE & SUBMIT FORFEITS')) return;
+
       const errEl = document.getElementById('ballot-form-error');
       const titleInput = document.getElementById('ballot-title-input');
       const descInput = document.getElementById('ballot-desc-input');
@@ -4128,6 +4739,7 @@
     }
 
     async function handleToggleVote(ballot) {
+      if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO VOTE & SUBMIT FORFEITS')) return;
       if (!ensureCloudReady()) return;
       if (state.votingInFlight.has(ballot.id)) return;
 
@@ -4390,10 +5002,53 @@
     document.getElementById('drawer-close-btn').addEventListener('click', closeSideMenu);
     document.getElementById('drawer-backdrop').addEventListener('click', closeSideMenu);
     document.getElementById('top-logo-btn').addEventListener('click', () => switchTab('main'));
+    function openHowToModal() {
+      const backdrop = document.getElementById('howto-modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.remove('hidden');
+      document.getElementById('howto-modal-close-btn')?.focus();
+    }
+
+    function closeHowToModal() {
+      const backdrop = document.getElementById('howto-modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('how-to-play-btn').addEventListener('click', openHowToModal);
+    document.getElementById('howto-modal-close-btn').addEventListener('click', closeHowToModal);
+    document.getElementById('howto-modal-done-btn').addEventListener('click', closeHowToModal);
+    document.getElementById('howto-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeHowToModal();
+    });
+
+    document.getElementById('howto-collapse-btn').addEventListener('click', () => {
+      const body = document.getElementById('howto-collapse-body');
+      const btn = document.getElementById('howto-collapse-btn');
+      const indicator = document.getElementById('howto-collapse-indicator');
+      const isNowHidden = body.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isNowHidden));
+      indicator.textContent = isNowHidden ? '[+ EXPAND]' : '[- HIDE]';
+    });
+
+    document.getElementById('auth-prompt-google-btn').addEventListener('click', signInWithGoogleNow);
+    document.getElementById('auth-prompt-dismiss-btn').addEventListener('click', hideAuthPrompt);
+    document.getElementById('sync-live-fpl-btn').addEventListener('click', () => {
+      syncLiveFplStandings({ silent: false });
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('side-menu').classList.contains('open')) {
-        closeSideMenu();
-        document.getElementById('menu-toggle-btn').focus();
+      if (e.key === 'Escape') {
+        const howtoBackdrop = document.getElementById('howto-modal-backdrop');
+        if (howtoBackdrop && !howtoBackdrop.classList.contains('hidden')) {
+          closeHowToModal();
+          document.getElementById('how-to-play-btn')?.focus();
+          return;
+        }
+        if (document.getElementById('side-menu').classList.contains('open')) {
+          closeSideMenu();
+          document.getElementById('menu-toggle-btn').focus();
+        }
       }
     });
     const desktopMq = window.matchMedia('(min-width: 960px)');
@@ -4430,6 +5085,7 @@
     });
 
     document.getElementById('toggle-ballot-form-btn').addEventListener('click', () => {
+      if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO VOTE & SUBMIT FORFEITS')) return;
       document.getElementById('add-ballot-form').classList.toggle('hidden');
     });
     document.getElementById('cancel-ballot-btn').addEventListener('click', () => {
