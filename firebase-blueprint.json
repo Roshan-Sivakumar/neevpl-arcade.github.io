@@ -240,6 +240,26 @@
         "updatedAt"
       ]
     },
+    "UserVote": {
+      "title": "UserVote",
+      "description": "Tracks the single active ballot option voted on by a signed-in Google user.",
+      "type": "object",
+      "properties": {
+        "ballotId": {
+          "type": "string",
+          "description": "Document ID of the currently voted ballot option.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user's vote was cast or switched."
+        }
+      },
+      "required": ["ballotId", "updatedAt"]
+    },
     "AdminRecord": {
       "title": "AdminRecord",
       "description": "Read-only admin registry entry keyed by UID.",
@@ -270,6 +290,10 @@
     "/leagues/{leagueId}/ballots/{ballotId}": {
       "schema": { "$ref": "#/entities/BallotOption" },
       "description": "Forfeit Voting Counter options, voterIds, and vote tallies."
+    },
+    "/leagues/{leagueId}/userVotes/{userId}": {
+      "schema": { "$ref": "#/entities/UserVote" },
+      "description": "Strictly one active vote record per Google account for the league ballot."
     },
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminRecord" },

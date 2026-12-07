@@ -134,6 +134,28 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidUserVote(data) {
+      return data.keys().hasAll(['ballotId', 'updatedAt'])
+        && data.keys().hasOnly(['ballotId', 'updatedAt'])
+        && data.ballotId is string && isValidId(data.ballotId)
+        && data.updatedAt is timestamp;
+    }
+
+    function userVoteDoc(leagueId, userId) {
+      return /databases/$(database)/documents/leagues/$(leagueId)/userVotes/$(userId);
+    }
+
+    function ballotDoc(leagueId, ballotId) {
+      return /databases/$(database)/documents/leagues/$(leagueId)/ballots/$(ballotId);
+    }
+
+    function prevBallotCleared(leagueId, prevBallotId, targetBallotId) {
+      return prevBallotId == targetBallotId
+        || !exists(ballotDoc(leagueId, prevBallotId))
+        || !existsAfter(ballotDoc(leagueId, prevBallotId))
+        || !(request.auth.uid in getAfter(ballotDoc(leagueId, prevBallotId)).data.voterIds);
+    }
+
     // --- Admin Registry (No client writes) ---
     match /admins/{userId} {
       allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
@@ -253,9 +275,8 @@ service cloud.firestore {
           && isValidBallot(incoming(), leagueId)
           && incoming().createdBy == request.auth.uid
           && incoming().status == 'OPEN'
-          && incoming().votes == 1
-          && incoming().voterIds.size() == 1
-          && incoming().voterIds[0] == request.auth.uid
+          && incoming().votes == 0
+          && incoming().voterIds.size() == 0
           && incoming().createdAt == request.time
           && incoming().updatedAt == request.time
           && isLeagueMember(leagueId);
@@ -269,7 +290,7 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && isLeagueMember(leagueId)
           && (
-            // Action: Cast +1 Vote (once per verified league member)
+            // Action: Cast +1 Vote (strictly 1 active vote per Google account across entire ballot)
             (
               existing().status == 'OPEN'
               && incoming().status == 'OPEN'
@@ -278,8 +299,14 @@ service cloud.firestore {
               && incoming().voterIds.size() == existing().voterIds.size() + 1
               && incoming().votes == existing().votes + 1
               && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voterIds', 'updatedAt'])
+              && existsAfter(userVoteDoc(leagueId, request.auth.uid))
+              && getAfter(userVoteDoc(leagueId, request.auth.uid)).data.ballotId == ballotId
+              && (
+                !exists(userVoteDoc(leagueId, request.auth.uid)) ||
+                prevBallotCleared(leagueId, get(userVoteDoc(leagueId, request.auth.uid)).data.ballotId, ballotId)
+              )
             ) ||
-            // Action: Unvote -1 (remove own vote)
+            // Action: Unvote -1 (remove own vote or atomically move to another ballot)
             (
               existing().status == 'OPEN'
               && incoming().status == 'OPEN'
@@ -288,6 +315,10 @@ service cloud.firestore {
               && incoming().voterIds.size() == existing().voterIds.size() - 1
               && incoming().votes == existing().votes - 1
               && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voterIds', 'updatedAt'])
+              && (
+                !existsAfter(userVoteDoc(leagueId, request.auth.uid)) ||
+                getAfter(userVoteDoc(leagueId, request.auth.uid)).data.ballotId != ballotId
+              )
             ) ||
             // Action: Admin Override (lock/reset)
             (
@@ -297,6 +328,50 @@ service cloud.firestore {
           );
         // Deleting individual ballot items or wiping/resetting the ballot is Admin-only
         allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(ballotId);
+      }
+
+      // --- Per-User Active Vote Tracker (Strictly 1 Vote Per Google Account) ---
+      match /userVotes/{userId} {
+        allow get: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && (request.auth.uid == userId || isAdmin());
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && request.auth.uid == userId
+          && isValidUserVote(incoming())
+          && incoming().updatedAt == request.time
+          && isLeagueMember(leagueId)
+          && existsAfter(ballotDoc(leagueId, incoming().ballotId))
+          && (request.auth.uid in getAfter(ballotDoc(leagueId, incoming().ballotId)).data.voterIds);
+        allow update: if isVerifiedUser()
+          && isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && request.auth.uid == userId
+          && isValidUserVote(incoming())
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['ballotId', 'updatedAt'])
+          && isLeagueMember(leagueId)
+          && existsAfter(ballotDoc(leagueId, incoming().ballotId))
+          && (request.auth.uid in getAfter(ballotDoc(leagueId, incoming().ballotId)).data.voterIds)
+          && prevBallotCleared(leagueId, existing().ballotId, incoming().ballotId);
+        allow delete: if isValidLeagueId(leagueId)
+          && isValidId(userId)
+          && (
+            (
+              isVerifiedUser()
+              && request.auth.uid == userId
+              && isLeagueMember(leagueId)
+              && (
+                !exists(ballotDoc(leagueId, existing().ballotId)) ||
+                !existsAfter(ballotDoc(leagueId, existing().ballotId)) ||
+                !(request.auth.uid in getAfter(ballotDoc(leagueId, existing().ballotId)).data.voterIds)
+              )
+            ) ||
+            isAdmin()
+          );
       }
     }
   }

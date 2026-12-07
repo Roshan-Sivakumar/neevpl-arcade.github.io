@@ -1294,6 +1294,41 @@
     .meter-seg.filled-SPICY { background: var(--violet); }
     .meter-seg.filled-MILD { background: var(--blue-primary); }
 
+    .vote-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 12px 16px;
+      background: var(--bg-cobalt);
+      border: 3px solid var(--blue-primary);
+    }
+
+    .vote-status-bar.has-vote {
+      background: #172752;
+      border-color: var(--gold);
+    }
+
+    .vote-status-text {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .vote-status-bar.has-vote .vote-status-text {
+      color: var(--gold);
+    }
+
+    .vote-status-hint {
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
     .toast-banner {
       background: var(--gold);
       color: var(--gold-ink);
@@ -2192,6 +2227,13 @@
             </div>
           </div>
 
+          <div id="vote-status-bar" class="vote-status-bar pixel-shadow" role="status" aria-live="polite">
+            <span id="vote-status-text" class="vote-status-text">YOUR VOTE: 1 REMAINING</span>
+            <span id="vote-status-hint" class="vote-status-hint">1 VOTE PER GOOGLE ACCOUNT</span>
+          </div>
+
+          <div id="vote-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
+
           <form id="add-ballot-form" class="arcade-form pixel-shadow-lg hidden" novalidate>
             <h3 class="form-title">SUBMIT NEW FORFEIT OPTION</h3>
             <div class="form-grid">
@@ -2244,7 +2286,6 @@
           </form>
 
           <div id="ballot-grid" class="ballot-grid"></div>
-          <div id="vote-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
         </section>
 
         <!-- PANEL 4: ADMIN PANEL (STRICTLY RESTRICTED TO ADMIN) -->
@@ -2468,14 +2509,12 @@
       updateDoc,
       deleteDoc,
       writeBatch,
+      runTransaction,
       onSnapshot,
       query,
       where,
       limit,
       serverTimestamp,
-      arrayUnion,
-      arrayRemove,
-      increment,
     } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
     // =========================================================================
@@ -2575,10 +2614,13 @@
       liveSyncConnected: false,
       liveSyncError: '',
       adminSeedChecked: false,
-      votingInFlight: new Set(),
+      activeUserVoteBallotId: null,
+      voteTxInFlight: false,
+      voteToastTimer: null,
       unsubForfeits: null,
       unsubBallots: null,
       unsubMembers: null,
+      unsubUserVote: null,
     };
 
     let firebaseApp = null;
@@ -2819,6 +2861,11 @@
         state.unsubMembers();
         state.unsubMembers = null;
       }
+      if (state.unsubUserVote) {
+        state.unsubUserVote();
+        state.unsubUserVote = null;
+      }
+      state.activeUserVoteBallotId = null;
     }
 
     async function ensureLeagueMembership(user) {
@@ -2975,6 +3022,26 @@
           surfaceFirebaseError(error, OperationType.LIST, membersPath);
         }
       );
+
+      if (isGoogleSignedIn(state.user)) {
+        const userVotePath = `leagues/${LEAGUE_ID}/userVotes/${state.user.uid}`;
+        const userVoteRef = doc(db, 'leagues', LEAGUE_ID, 'userVotes', state.user.uid);
+        state.unsubUserVote = onSnapshot(
+          userVoteRef,
+          (snapshot) => {
+            if (seq !== authSequence) return;
+            state.activeUserVoteBallotId = snapshot.exists() ? (snapshot.data()?.ballotId || null) : null;
+            markLiveSynced();
+            renderVotingPanel();
+          },
+          (error) => {
+            if (seq !== authSequence) return;
+            surfaceFirebaseError(error, OperationType.GET, userVotePath);
+          }
+        );
+      } else {
+        state.activeUserVoteBallotId = null;
+      }
     }
 
     // =========================================================================
@@ -4059,17 +4126,72 @@
       }
     }
 
+    function showVoteToast(msg, durationMs = 4500) {
+      if (state.voteToastTimer) {
+        clearTimeout(state.voteToastTimer);
+        state.voteToastTimer = null;
+      }
+      state.voteBannerMsg = msg || '';
+      const toastEl = document.getElementById('vote-toast');
+      if (toastEl) {
+        if (state.voteBannerMsg) {
+          toastEl.textContent = state.voteBannerMsg;
+          toastEl.classList.remove('hidden');
+        } else {
+          toastEl.classList.add('hidden');
+        }
+      }
+      if (state.voteBannerMsg && durationMs > 0) {
+        state.voteToastTimer = setTimeout(() => {
+          state.voteBannerMsg = '';
+          state.voteToastTimer = null;
+          const el = document.getElementById('vote-toast');
+          if (el) el.classList.add('hidden');
+        }, durationMs);
+      }
+    }
+
+    function getActiveUserVotedBallot(actorId) {
+      if (!actorId) return null;
+      if (state.activeUserVoteBallotId) {
+        const tracked = state.ballots.find(
+          (b) => b.id === state.activeUserVoteBallotId && Array.isArray(b.voterIds) && b.voterIds.includes(actorId)
+        );
+        if (tracked) return tracked;
+      }
+      return state.ballots.find((b) => Array.isArray(b.voterIds) && b.voterIds.includes(actorId)) || null;
+    }
+
     function renderVotingPanel() {
       const gw = state.fplData.current_gw;
       const lowest = getLowestGwManager();
       const actorId = isGoogleSignedIn() ? state.user.uid : '';
+      const activeVotedBallot = getActiveUserVotedBallot(actorId);
 
       document.getElementById('voting-heading').textContent = gw
         ? `GW ${gw} FORFEIT VOTING COUNTER`
         : 'FORFEIT VOTING COUNTER';
       document.getElementById('voting-subtitle').textContent = lowest
-        ? `Submit forfeit ideas and vote/unvote on ${lowest.player_name}'s GW ${gw || '--'} punishment via the Vote Meter.`
-        : 'Submit forfeit ideas (with optional Reel/Shorts link) and vote/unvote on the Vote Meter.';
+        ? `Submit forfeit ideas and cast your 1 vote on ${lowest.player_name}'s GW ${gw || '--'} punishment via the Vote Meter.`
+        : 'Submit forfeit ideas (with optional Reel/Shorts link) and cast your 1 unique vote on the Vote Meter.';
+
+      const statusBar = document.getElementById('vote-status-bar');
+      const statusText = document.getElementById('vote-status-text');
+      const statusHint = document.getElementById('vote-status-hint');
+      if (statusBar && statusText && statusHint) {
+        if (activeVotedBallot) {
+          const votedTitle = String(activeVotedBallot.title || 'FORFEIT OPTION').toUpperCase();
+          statusBar.classList.add('has-vote');
+          statusText.textContent = `YOUR VOTE: ${votedTitle}`;
+          statusHint.textContent = 'TAP ✓ VOTED TO REMOVE OR +1 VOTE ELSEWHERE TO MOVE';
+        } else {
+          statusBar.classList.remove('has-vote');
+          statusText.textContent = 'YOUR VOTE: 1 REMAINING';
+          statusHint.textContent = isGoogleSignedIn()
+            ? '1 VOTE PER GOOGLE ACCOUNT'
+            : 'SIGN IN WITH GOOGLE TO CAST YOUR 1 VOTE';
+        }
+      }
 
       const toastEl = document.getElementById('vote-toast');
       const grid = document.getElementById('ballot-grid');
@@ -4141,7 +4263,7 @@
 
           const meterLabel = document.createElement('span');
           meterLabel.className = 'meter-label';
-          meterLabel.textContent = hasVoted ? 'VOTE METER (VOTED)' : 'VOTE METER';
+          meterLabel.textContent = hasVoted ? 'VOTE METER • YOUR VOTE' : 'VOTE METER';
 
           const countEl = document.createElement('span');
           countEl.className = 'vote-count';
@@ -4164,7 +4286,8 @@
           voteBtn.setAttribute('aria-pressed', String(hasVoted));
           voteBtn.className = `btn-arcade ${hasVoted ? 'btn-voted' : 'btn-blue'}`;
           voteBtn.style.width = '100%';
-          voteBtn.textContent = hasVoted ? 'UNVOTE (-1)' : '+1 VOTE';
+          voteBtn.disabled = state.voteTxInFlight;
+          voteBtn.textContent = hasVoted ? '✓ VOTED' : '+1 VOTE';
           voteBtn.addEventListener('click', () => handleToggleVote(ballot));
 
           meterWrap.append(meterHeader, meterBar, voteBtn);
@@ -4720,8 +4843,8 @@
           description,
           spice,
           proofUrl: proofCheck.normalized,
-          votes: 1,
-          voterIds: [state.user.uid],
+          votes: 0,
+          voterIds: [],
           status: 'OPEN',
           createdBy: state.user.uid,
           createdAt: serverTimestamp(),
@@ -4731,6 +4854,7 @@
         descInput.value = '';
         proofInput.value = '';
         document.getElementById('add-ballot-form').classList.add('hidden');
+        showVoteToast(`ADDED "${title}" — CAST YOUR 1 VOTE!`, 4000);
       } catch (err) {
         surfaceFirebaseError(err, OperationType.CREATE, docPath);
         errEl.textContent = err instanceof Error ? err.message : String(err);
@@ -4741,26 +4865,135 @@
     async function handleToggleVote(ballot) {
       if (!requireGoogleAuth('SIGN IN WITH GOOGLE TO VOTE & SUBMIT FORFEITS')) return;
       if (!ensureCloudReady()) return;
-      if (state.votingInFlight.has(ballot.id)) return;
+      if (state.voteTxInFlight) return;
 
       const actorId = state.user.uid;
-      const currentVoters = Array.isArray(ballot.voterIds) ? ballot.voterIds : [];
-      const hasVoted = currentVoters.includes(actorId);
+      state.voteTxInFlight = true;
+      renderVotingPanel();
 
-      if (!hasVoted && currentVoters.length >= 50) return;
+      const targetRef = doc(db, 'leagues', LEAGUE_ID, 'ballots', ballot.id);
+      const userVoteRef = doc(db, 'leagues', LEAGUE_ID, 'userVotes', actorId);
+      const txPath = `leagues/${LEAGUE_ID}/ballots/${ballot.id}`;
 
-      state.votingInFlight.add(ballot.id);
-      const docPath = `leagues/${LEAGUE_ID}/ballots/${ballot.id}`;
+      const legacyOtherIds = state.ballots
+        .filter((b) => b.id !== ballot.id && Array.isArray(b.voterIds) && b.voterIds.includes(actorId))
+        .map((b) => b.id);
+
       try {
-        await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', ballot.id), {
-          voterIds: hasVoted ? arrayRemove(actorId) : arrayUnion(actorId),
-          votes: increment(hasVoted ? -1 : 1),
-          updatedAt: serverTimestamp(),
+        const outcome = await runTransaction(db, async (tx) => {
+          // 1. All Firestore reads must precede all writes
+          const userVoteSnap = await tx.get(userVoteRef);
+          const targetSnap = await tx.get(targetRef);
+
+          if (!targetSnap.exists()) {
+            return { action: 'missing' };
+          }
+
+          const targetData = targetSnap.data();
+          if (targetData.status !== 'OPEN') {
+            return { action: 'locked' };
+          }
+
+          const trackedPrevId = userVoteSnap.exists() ? (userVoteSnap.data()?.ballotId || null) : null;
+          const prevIdsToInspect = new Set(legacyOtherIds);
+          if (trackedPrevId && trackedPrevId !== ballot.id) {
+            prevIdsToInspect.add(trackedPrevId);
+          }
+
+          const prevBallotSnaps = [];
+          for (const prevId of prevIdsToInspect) {
+            const pRef = doc(db, 'leagues', LEAGUE_ID, 'ballots', prevId);
+            const pSnap = await tx.get(pRef);
+            if (pSnap.exists()) {
+              prevBallotSnaps.push({ id: prevId, ref: pRef, data: pSnap.data() });
+            }
+          }
+
+          const targetVoters = Array.isArray(targetData.voterIds) ? targetData.voterIds : [];
+          const alreadyVotedTarget = targetVoters.includes(actorId);
+          const targetTitle = String(targetData.title || ballot.title || 'FORFEIT OPTION').toUpperCase();
+
+          // 2. All Firestore writes after reads
+          if (alreadyVotedTarget) {
+            // Toggle OFF: remove vote from already-voted option and clear userVotes/{userId}
+            const nextVoters = targetVoters.filter((id) => id !== actorId);
+            tx.update(targetRef, {
+              voterIds: nextVoters,
+              votes: nextVoters.length,
+              updatedAt: serverTimestamp(),
+            });
+            for (const prev of prevBallotSnaps) {
+              const pVoters = Array.isArray(prev.data.voterIds) ? prev.data.voterIds : [];
+              if (prev.data.status === 'OPEN' && pVoters.includes(actorId)) {
+                const cleaned = pVoters.filter((id) => id !== actorId);
+                tx.update(prev.ref, {
+                  voterIds: cleaned,
+                  votes: cleaned.length,
+                  updatedAt: serverTimestamp(),
+                });
+              }
+            }
+            if (userVoteSnap.exists()) {
+              tx.delete(userVoteRef);
+            }
+            return { action: 'removed', title: targetTitle };
+          }
+
+          if (targetVoters.length >= 50) {
+            return { action: 'full' };
+          }
+
+          // Cast vote OR atomically move vote from Option A -> Option B
+          let movedFromTitle = '';
+          for (const prev of prevBallotSnaps) {
+            const pVoters = Array.isArray(prev.data.voterIds) ? prev.data.voterIds : [];
+            if (prev.data.status === 'OPEN' && pVoters.includes(actorId)) {
+              const cleaned = pVoters.filter((id) => id !== actorId);
+              tx.update(prev.ref, {
+                voterIds: cleaned,
+                votes: cleaned.length,
+                updatedAt: serverTimestamp(),
+              });
+              if (!movedFromTitle) {
+                movedFromTitle = String(prev.data.title || '').toUpperCase();
+              }
+            }
+          }
+
+          const nextTargetVoters = [...targetVoters, actorId];
+          tx.update(targetRef, {
+            voterIds: nextTargetVoters,
+            votes: nextTargetVoters.length,
+            updatedAt: serverTimestamp(),
+          });
+          tx.set(userVoteRef, {
+            ballotId: ballot.id,
+            updatedAt: serverTimestamp(),
+          });
+
+          return {
+            action: movedFromTitle ? 'moved' : 'cast',
+            title: targetTitle,
+            fromTitle: movedFromTitle,
+          };
         });
+
+        if (outcome?.action === 'moved') {
+          showVoteToast(`VOTE MOVED TO ${outcome.title}`, 4500);
+        } else if (outcome?.action === 'cast') {
+          showVoteToast(`VOTE CAST FOR ${outcome.title}`, 3500);
+        } else if (outcome?.action === 'removed') {
+          showVoteToast('VOTE REMOVED — 1 VOTE REMAINING', 3500);
+        } else if (outcome?.action === 'full') {
+          showVoteToast('THIS OPTION HAS REACHED THE 50-VOTE LIMIT.', 4000);
+        } else if (outcome?.action === 'locked') {
+          showVoteToast('THIS BALLOT OPTION IS LOCKED.', 4000);
+        }
       } catch (err) {
-        surfaceFirebaseError(err, OperationType.UPDATE, docPath);
+        surfaceFirebaseError(err, OperationType.UPDATE, txPath);
       } finally {
-        state.votingInFlight.delete(ballot.id);
+        state.voteTxInFlight = false;
+        renderVotingPanel();
       }
     }
 
@@ -4813,7 +5046,7 @@
           updatedAt: serverTimestamp(),
         });
         await clearAllBallotDocsInCloud();
-        state.voteBannerMsg = bannerMsg;
+        showVoteToast(bannerMsg, 0);
         state.adminBannerMsg = bannerMsg;
         renderVotingPanel();
         renderAdminPanel();
@@ -4828,7 +5061,7 @@
 
       try {
         await clearAllBallotDocsInCloud();
-        state.voteBannerMsg = 'BALLOT WIPED FOR NEXT GAMEWEEK BY ADMIN!';
+        showVoteToast('BALLOT WIPED FOR NEXT GAMEWEEK BY ADMIN!', 0);
         state.adminBannerMsg = 'ACTIVE BALLOT WIPED CLEAN FOR THE NEXT GAMEWEEK.';
         renderVotingPanel();
         renderAdminPanel();
