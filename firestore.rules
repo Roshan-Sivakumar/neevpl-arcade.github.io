@@ -40,7 +40,10 @@ service cloud.firestore {
     }
 
     function isLeagueMember(leagueId) {
-      return isVerifiedUser() && exists(/databases/$(database)/documents/leagues/$(leagueId)/members/$(request.auth.uid));
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/leagues/$(leagueId)/members/$(request.auth.uid)) ||
+        isAdmin()
+      );
     }
 
     // --- Validation Blueprints (Anti-Update-Gap) ---
@@ -67,6 +70,16 @@ service cloud.firestore {
       return val is string && (val == 'MILD' || val == 'SPICY' || val == 'BRUTAL');
     }
 
+    function isValidProofUrl(val) {
+      return val is string && (
+        val == '' ||
+        (
+          val.size() <= 300 &&
+          val.matches('^https://((www\\.|m\\.)?instagram\\.com/(reel|reels|p)/[a-zA-Z0-9_\\-/?=&%.]+|(www\\.|m\\.)?youtube\\.com/(shorts|watch)[a-zA-Z0-9_\\-/?=&%.]+|youtu\\.be/[a-zA-Z0-9_\\-/?=&%.]+)$')
+        )
+      );
+    }
+
     function isValidForfeit(data, leagueId) {
       return data.keys().hasAll([
           'leagueId', 'managerName', 'teamName', 'gw', 'spice',
@@ -74,7 +87,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'leagueId', 'managerName', 'teamName', 'gw', 'spice',
-          'description', 'status', 'createdBy', 'createdAt', 'updatedAt'
+          'description', 'status', 'proofUrl', 'createdBy', 'createdAt', 'updatedAt'
         ])
         && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
         && data.managerName is string && data.managerName.size() >= 1 && data.managerName.size() <= 80
@@ -83,6 +96,7 @@ service cloud.firestore {
         && isValidSpice(data.spice)
         && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
         && data.status is string && (data.status == 'PENDING' || data.status == 'COMPLETED')
+        && (!('proofUrl' in data) || isValidProofUrl(data.proofUrl))
         && data.createdBy is string && isValidId(data.createdBy)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -91,18 +105,22 @@ service cloud.firestore {
     function isValidBallot(data, leagueId) {
       return data.keys().hasAll([
           'leagueId', 'title', 'description', 'spice', 'votes',
-          'status', 'createdBy', 'createdAt', 'updatedAt'
+          'voterIds', 'status', 'createdBy', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
           'leagueId', 'title', 'description', 'spice', 'votes',
-          'status', 'createdBy', 'createdAt', 'updatedAt'
+          'voterIds', 'status', 'proofUrl', 'createdBy', 'createdAt', 'updatedAt'
         ])
         && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
         && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
         && isValidSpice(data.spice)
-        && data.votes is int && data.votes >= 0 && data.votes <= 10000
+        && data.voterIds is list && data.voterIds.size() <= 50
+        && (data.voterIds.size() == 0 || data.voterIds[0] is string)
+        && data.votes is int && data.votes >= 0 && data.votes <= 50
+        && data.votes == data.voterIds.size()
         && data.status is string && (data.status == 'OPEN' || data.status == 'LOCKED')
+        && (!('proofUrl' in data) || isValidProofUrl(data.proofUrl))
         && data.createdBy is string && isValidId(data.createdBy)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -137,7 +155,7 @@ service cloud.firestore {
           && isValidLeagueId(leagueId)
           && isValidId(userId)
           && (request.auth.uid == userId || isAdmin());
-        allow list: if isAdmin() && resource.data.leagueId == leagueId;
+        allow list: if isAdmin() && isValidLeagueId(leagueId) && resource.data.leagueId == leagueId;
         allow create: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isValidId(userId)
@@ -169,14 +187,14 @@ service cloud.firestore {
           && isValidLeagueId(leagueId)
           && isLeagueMember(leagueId)
           && resource.data.leagueId == leagueId;
-        allow create: if isVerifiedUser()
+        // Creating forfeits (manual log additions or locking winners) is Admin-only
+        allow create: if isAdmin()
           && isValidLeagueId(leagueId)
           && isValidId(forfeitId)
           && isValidForfeit(incoming(), leagueId)
           && incoming().createdBy == request.auth.uid
           && incoming().createdAt == request.time
-          && incoming().updatedAt == request.time
-          && isLeagueMember(leagueId);
+          && incoming().updatedAt == request.time;
         allow update: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isValidId(forfeitId)
@@ -187,16 +205,26 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && isLeagueMember(leagueId)
           && (
-            // Action: Mark Pending Forfeit as Completed (Terminal Transition)
+            // Action: Member marks Pending Forfeit as Completed (with optional Reel/Shorts proofUrl)
             (
               existing().status == 'PENDING'
               && incoming().status == 'COMPLETED'
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'proofUrl', 'updatedAt'])
             ) ||
-            // Action: Admin Override / Re-open
+            // Action: Member attaches first Reel/Shorts proofUrl to a Completed Forfeit without one
+            (
+              existing().status == 'COMPLETED'
+              && incoming().status == 'COMPLETED'
+              && (!('proofUrl' in existing()) || existing().proofUrl == '')
+              && ('proofUrl' in incoming()) && incoming().proofUrl != ''
+              && incoming().diff(existing()).affectedKeys().hasOnly(['proofUrl', 'updatedAt'])
+            ) ||
+            // Action: Admin Full Moderation Override (edit, toggle status, update proofUrl)
             (
               isAdmin()
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'description', 'spice', 'updatedAt'])
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'managerName', 'teamName', 'status', 'description', 'gw', 'spice', 'proofUrl', 'updatedAt'
+              ])
             )
           );
         allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(forfeitId);
@@ -220,6 +248,8 @@ service cloud.firestore {
           && incoming().createdBy == request.auth.uid
           && incoming().status == 'OPEN'
           && incoming().votes == 1
+          && incoming().voterIds.size() == 1
+          && incoming().voterIds[0] == request.auth.uid
           && incoming().createdAt == request.time
           && incoming().updatedAt == request.time
           && isLeagueMember(leagueId);
@@ -233,26 +263,33 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && isLeagueMember(leagueId)
           && (
-            // Action: Cast +1 Vote on an Open Ballot
+            // Action: Cast +1 Vote (once per verified league member)
             (
               existing().status == 'OPEN'
               && incoming().status == 'OPEN'
+              && !(request.auth.uid in existing().voterIds)
+              && (request.auth.uid in incoming().voterIds)
+              && incoming().voterIds.size() == existing().voterIds.size() + 1
               && incoming().votes == existing().votes + 1
-              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'updatedAt'])
+              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voterIds', 'updatedAt'])
             ) ||
-            // Action: Lock Ballot Winner (Terminal Transition)
+            // Action: Unvote -1 (remove own vote)
             (
               existing().status == 'OPEN'
-              && incoming().status == 'LOCKED'
-              && incoming().votes == existing().votes
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+              && incoming().status == 'OPEN'
+              && (request.auth.uid in existing().voterIds)
+              && !(request.auth.uid in incoming().voterIds)
+              && incoming().voterIds.size() == existing().voterIds.size() - 1
+              && incoming().votes == existing().votes - 1
+              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voterIds', 'updatedAt'])
             ) ||
-            // Action: Admin Reset Ballot
+            // Action: Admin Override (lock/reset)
             (
               isAdmin()
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'votes', 'updatedAt'])
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'votes', 'voterIds', 'updatedAt'])
             )
           );
+        // Deleting individual ballot items or wiping/resetting the ballot is Admin-only
         allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(ballotId);
       }
     }

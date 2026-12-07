@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>neev pl — FPL Arcade &amp; Forfeit Tracker</title>
-  <meta name="description" content="neev pl (League ID: 2497227) 8-bit retro arcade Fantasy Premier League standings, live Premier League news, Hall of Shame forfeit tracker, and interactive forfeit voting counter." />
-  <meta property="og:title" content="neev pl — FPL Arcade &amp; Forfeit Tracker" />
-  <meta property="og:description" content="Live Fantasy Premier League standings, Premier League news, Hall of Shame forfeit tracker, and 8-bit forfeit voting counter for neev pl (League 2497227)." />
+  <title>FPF: Forfeits for FPL</title>
+  <meta name="description" content="FPF: Forfeits for FPL (League ID: 2497227) — 8-bit retro arcade Fantasy Premier League standings, live Premier League news, Hall of Shame forfeit tracker with Reel/Shorts proof, and interactive forfeit voting." />
+  <meta property="og:title" content="FPF: Forfeits for FPL" />
+  <meta property="og:description" content="Live Fantasy Premier League standings, Premier League news, Hall of Shame forfeit log with video proof, and 8-bit forfeit voting for League 2497227." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1079,6 +1079,96 @@
     .status-pending { color: var(--red-ink); }
     .status-completed { color: var(--gold); }
 
+    .shame-subsection {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shame-subsection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--bg-surface-low);
+      border: 3px solid var(--outline);
+    }
+
+    .shame-subsection-head.pending {
+      border-left: 8px solid var(--red-crimson);
+    }
+
+    .shame-subsection-head.completed {
+      border-left: 8px solid var(--gold);
+    }
+
+    .shame-subsection-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--white);
+    }
+
+    .shame-subsection-head.pending .shame-subsection-title {
+      color: var(--red-ink);
+    }
+
+    .shame-subsection-head.completed .shame-subsection-title {
+      color: var(--gold);
+    }
+
+    .shame-subsection-count {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--white);
+      background: var(--bg-cobalt);
+      border: 2px solid var(--outline);
+      padding: 4px 8px;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inline-edit-box {
+      background: var(--bg-cobalt);
+      border: 3px solid var(--gold);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inline-edit-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .inline-edit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-voted {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--white);
+    }
+
+    .btn-voted:hover:not(:disabled) {
+      background: var(--red-crimson);
+      color: var(--white);
+    }
+
     /* Forfeit Voting Grid & Vote Meter */
     .ballot-grid {
       display: grid;
@@ -1192,12 +1282,127 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: 10px 16px;
+      margin-top: 24px;
+      padding: 12px 14px;
       background: var(--bg-surface-low);
       border: 3px solid var(--outline);
       font-family: var(--font-body);
       font-size: 18px;
+      color: var(--muted);
+    }
+
+    .dev-credit {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    /* Proof Video & Admin Panel Styles */
+    .proof-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .admin-card {
+      background: var(--bg-royal);
+      border: 4px solid var(--gold);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .admin-card-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--gold);
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-row {
+      background: var(--bg-cobalt);
+      border: 3px solid var(--outline);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .admin-row-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      line-height: 1.45;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .admin-row-sub {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.2;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .admin-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .member-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .member-table th {
+      background: var(--bg-surface-low);
+      color: var(--gold);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .member-table td {
+      padding: 10px 8px;
+      border-top: 2px solid var(--outline);
+      font-family: var(--font-body);
+      font-size: 19px;
+      color: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .member-uid {
+      font-family: monospace;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -1230,10 +1435,10 @@
         padding: 0 10px;
       }
       .logo-wordmark {
-        font-size: 11px;
+        font-size: 9px;
       }
       .logo-sub {
-        font-size: 14px;
+        font-size: 13px;
       }
       .danger-banner {
         padding: 12px;
@@ -1320,22 +1525,21 @@
           </svg>
         </button>
 
-        <button id="top-logo-btn" type="button" class="top-logo-btn" aria-label="neev pl home">
+        <button id="top-logo-btn" type="button" class="top-logo-btn" aria-label="FPF: Forfeits for FPL home">
           <span class="logo-crest" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="2" y="1" width="12" height="10" fill="#2979ff"></rect>
               <rect x="4" y="11" width="8" height="2" fill="#2979ff"></rect>
               <rect x="6" y="13" width="4" height="2" fill="#2979ff"></rect>
-              <rect x="4" y="3" width="2" height="7" fill="#ffd60a"></rect>
-              <rect x="6" y="4" width="2" height="2" fill="#ffd60a"></rect>
-              <rect x="8" y="6" width="2" height="2" fill="#ffd60a"></rect>
-              <rect x="10" y="3" width="2" height="7" fill="#ffd60a"></rect>
+              <rect x="4" y="3" width="8" height="2" fill="#ffd60a"></rect>
+              <rect x="4" y="5" width="2" height="6" fill="#ffd60a"></rect>
+              <rect x="6" y="6" width="5" height="2" fill="#ffd60a"></rect>
               <rect x="2" y="1" width="12" height="1" fill="#ff2a4b"></rect>
             </svg>
           </span>
           <span class="logo-wordmark-wrap">
-            <span id="league-title" class="logo-wordmark">NEEV PL</span>
-            <span class="logo-sub">FPL ARCADE • 2497227</span>
+            <span id="league-title" class="logo-wordmark">FPF: FORFEITS FOR FPL</span>
+            <span class="logo-sub">LEAGUE ID • 2497227</span>
           </span>
         </button>
       </div>
@@ -1367,14 +1571,13 @@
                   <rect x="2" y="1" width="12" height="10" fill="#2979ff"></rect>
                   <rect x="4" y="11" width="8" height="2" fill="#2979ff"></rect>
                   <rect x="6" y="13" width="4" height="2" fill="#2979ff"></rect>
-                  <rect x="4" y="3" width="2" height="7" fill="#ffd60a"></rect>
-                  <rect x="6" y="4" width="2" height="2" fill="#ffd60a"></rect>
-                  <rect x="8" y="6" width="2" height="2" fill="#ffd60a"></rect>
-                  <rect x="10" y="3" width="2" height="7" fill="#ffd60a"></rect>
+                  <rect x="4" y="3" width="8" height="2" fill="#ffd60a"></rect>
+                  <rect x="4" y="5" width="2" height="6" fill="#ffd60a"></rect>
+                  <rect x="6" y="6" width="5" height="2" fill="#ffd60a"></rect>
                   <rect x="2" y="1" width="12" height="1" fill="#ff2a4b"></rect>
                 </svg>
               </span>
-              <span class="logo-wordmark">NEEV PL</span>
+              <span class="logo-wordmark">FPF: FORFEITS FOR FPL</span>
             </div>
             <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close navigation menu">
               X
@@ -1439,12 +1642,31 @@
                 </svg>
                 <span>FORFEIT VOTING</span>
               </button>
+
+              <button
+                role="tab"
+                id="tab-admin"
+                type="button"
+                aria-selected="false"
+                aria-controls="panel-admin"
+                class="btn-arcade btn-gold tab-btn hidden"
+                data-tab="admin"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="6" y="2" width="4" height="2"></rect>
+                  <rect x="3" y="4" width="10" height="6"></rect>
+                  <rect x="5" y="10" width="6" height="2"></rect>
+                  <rect x="7" y="12" width="2" height="2"></rect>
+                  <rect x="7" y="6" width="2" height="2" fill="#221b00"></rect>
+                </svg>
+                <span>ADMIN PANEL</span>
+              </button>
             </div>
           </nav>
         </div>
 
         <div class="side-drawer-footer">
-          <p id="drawer-league-meta" class="drawer-league-meta">neev pl • League ID 2497227</p>
+          <p id="drawer-league-meta" class="drawer-league-meta">FPF: Forfeits for FPL • League ID 2497227</p>
           <button id="auth-btn" type="button" class="btn-arcade btn-cobalt btn-sm" style="width: 100%;">
             <span id="auth-btn-label">CLOUD SYNC LOGIN</span>
           </button>
@@ -1453,6 +1675,8 @@
 
       <!-- MAIN PANELS -->
       <main class="main-workspace">
+        <datalist id="league-managers-datalist"></datalist>
+
         <!-- PANEL 1: MAIN TAB (1. DANGER ZONE BANNER -> 2. LEAGUE STANDINGS -> 3. PREMIER LEAGUE NEWS) -->
         <section id="panel-main" role="tabpanel" aria-labelledby="tab-main" class="section-stack">
           <!-- 1. GAMEWEEK DANGER ZONE BANNER -->
@@ -1492,13 +1716,13 @@
           </section>
 
           <!-- 2. LEAGUE STANDINGS FIRST -->
-          <section aria-label="neev pl League Standings" class="section-block">
+          <section aria-label="League Standings" class="section-block">
             <div class="section-head">
               <div>
                 <h2 id="standings-heading" class="section-title">NEEV PL — LEAGUE STANDINGS</h2>
-                <p id="standings-sub" class="section-subtitle">Live Classic Table • Sorted by Rank</p>
+                <p id="standings-sub" class="section-subtitle">Live Classic Table • League 2497227</p>
               </div>
-              <span id="standings-meta" class="section-meta">LEAGUE 2497227</span>
+              <span id="standings-meta" class="section-meta">LIVE • ID 2497227</span>
             </div>
 
             <div class="table-frame pixel-shadow-lg">
@@ -1522,100 +1746,38 @@
             </div>
           </section>
 
-          <!-- 3. PREMIER LEAGUE NEWS (REPLACES H2H STANDINGS) -->
+          <!-- 3. PREMIER LEAGUE NEWS -->
           <section aria-label="Premier League News Feed" class="section-block">
             <div class="section-head section-head-gold">
               <div>
                 <h2 class="section-title">PREMIER LEAGUE NEWS</h2>
                 <p id="news-sub" class="section-subtitle">Latest BBC Sport Premier League headlines</p>
               </div>
-              <span id="news-source-tag" class="section-meta">BBC SPORT RSS</span>
+              <span id="news-source-tag" class="section-meta">LIVE BBC SPORT</span>
             </div>
 
             <div id="news-grid" class="news-grid"></div>
           </section>
-
-          <div class="sync-strip">
-            <span id="data-sync-status">Reading ./fpl-data.json...</span>
-            <span id="storage-mode-status">Persistence: Local Arcade Storage</span>
-          </div>
         </section>
 
-        <!-- PANEL 2: HALL OF SHAME (FORFEIT TRACKER) -->
+        <!-- PANEL 2: HALL OF SHAME (FORFEIT LOG) -->
         <section id="panel-shame" role="tabpanel" aria-labelledby="tab-shame" class="section-stack hidden">
           <div class="section-head section-head-red">
             <div>
-              <h2 class="section-title">HALL OF SHAME — FORFEIT TRACKER</h2>
-              <p class="section-subtitle">Assigned weekly punishments for lowest-scoring managers.</p>
+              <h2 class="section-title">HALL OF SHAME — FORFEIT LOG</h2>
+              <p class="section-subtitle">Track pending vs. completed forfeits and attach Instagram Reel or YouTube Shorts proof.</p>
             </div>
             <div class="controls-row">
               <div class="filter-group" role="group" aria-label="Filter forfeits">
                 <button type="button" class="filter-btn active" data-shame-filter="ALL">ALL</button>
-                <button type="button" class="filter-btn" data-shame-filter="PENDING">PENDING</button>
+                <button type="button" class="filter-btn" data-shame-filter="PENDING">NOT COMPLETED</button>
                 <button type="button" class="filter-btn" data-shame-filter="COMPLETED">COMPLETED</button>
               </div>
-              <button id="toggle-assign-form-btn" type="button" class="btn-arcade btn-violet btn-sm">
-                + ASSIGN FORFEIT
-              </button>
               <span id="shame-summary" class="meta-box pixel-shadow">0 PENDING / 0 COMPLETED</span>
             </div>
           </div>
 
-          <form id="assign-forfeit-form" class="arcade-form pixel-shadow-lg hidden" novalidate>
-            <h3 class="form-title">ASSIGN NEW FORFEIT</h3>
-            <div class="form-grid">
-              <div class="field col-span-4">
-                <label for="shame-manager-input">MANAGER NAME</label>
-                <input
-                  id="shame-manager-input"
-                  class="arcade-input"
-                  list="league-managers-datalist"
-                  maxlength="80"
-                  placeholder="Select or type manager..."
-                  required
-                />
-                <datalist id="league-managers-datalist"></datalist>
-              </div>
-              <div class="field col-span-2">
-                <label for="shame-gw-input">GAMEWEEK</label>
-                <input
-                  id="shame-gw-input"
-                  class="arcade-input"
-                  type="number"
-                  min="1"
-                  max="38"
-                  value="15"
-                  required
-                />
-              </div>
-              <div class="field col-span-2">
-                <label for="shame-spice-select">SPICE LEVEL</label>
-                <select id="shame-spice-select" class="arcade-select">
-                  <option value="MILD">MILD</option>
-                  <option value="SPICY" selected>SPICY</option>
-                  <option value="BRUTAL">BRUTAL</option>
-                </select>
-              </div>
-              <div class="field col-span-4">
-                <label for="shame-desc-input">FORFEIT DESCRIPTION</label>
-                <input
-                  id="shame-desc-input"
-                  class="arcade-input"
-                  type="text"
-                  maxlength="400"
-                  placeholder="Punishment details..."
-                  required
-                />
-              </div>
-              <div class="field col-span-12" style="flex-direction: row; justify-content: flex-end; gap: 10px;">
-                <button id="cancel-assign-btn" type="button" class="btn-arcade btn-cobalt btn-sm">CANCEL</button>
-                <button type="submit" class="btn-arcade btn-gold btn-sm">ASSIGN FORFEIT</button>
-              </div>
-            </div>
-            <p id="assign-form-error" class="form-error hidden"></p>
-          </form>
-
-          <div id="shame-grid" class="shame-grid"></div>
+          <div id="shame-sections" class="section-stack"></div>
         </section>
 
         <!-- PANEL 3: FORFEIT VOTING COUNTER -->
@@ -1623,17 +1785,14 @@
           <div class="section-head section-head-gold">
             <div>
               <h2 id="voting-heading" class="section-title">FORFEIT VOTING COUNTER</h2>
-              <p id="voting-subtitle" class="section-subtitle">Vote on this week's punishment. Highest Vote Meter wins when locked.</p>
+              <p id="voting-subtitle" class="section-subtitle">Submit forfeit ideas and vote/unvote on the Vote Meter.</p>
             </div>
             <div class="controls-row">
               <button id="toggle-ballot-form-btn" type="button" class="btn-arcade btn-violet btn-sm">
                 + ADD FORFEIT
               </button>
-              <button id="lock-winner-btn" type="button" class="btn-arcade btn-gold btn-sm">
-                LOCK WINNER &amp; ASSIGN
-              </button>
-              <button id="reset-ballot-btn" type="button" class="btn-arcade btn-cobalt btn-sm hidden">
-                NEW BALLOT
+              <button id="voting-admin-jump-btn" type="button" class="btn-arcade btn-gold btn-sm hidden">
+                ADMIN CONTROLS &gt;&gt;
               </button>
             </div>
           </div>
@@ -1671,6 +1830,16 @@
                   <option value="BRUTAL">BRUTAL</option>
                 </select>
               </div>
+              <div class="field col-span-12">
+                <label for="ballot-proof-input">INSTAGRAM REEL / YOUTUBE SHORTS LINK (OPTIONAL)</label>
+                <input
+                  id="ballot-proof-input"
+                  class="arcade-input"
+                  type="url"
+                  maxlength="300"
+                  placeholder="https://www.instagram.com/reel/... or https://youtube.com/shorts/..."
+                />
+              </div>
               <div class="field col-span-12" style="flex-direction: row; justify-content: flex-end; gap: 10px;">
                 <button id="cancel-ballot-btn" type="button" class="btn-arcade btn-cobalt btn-sm">CANCEL</button>
                 <button type="submit" class="btn-arcade btn-gold btn-sm">ADD OPTION</button>
@@ -1682,6 +1851,143 @@
           <div id="ballot-grid" class="ballot-grid"></div>
           <div id="vote-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
         </section>
+
+        <!-- PANEL 4: ADMIN PANEL (STRICTLY RESTRICTED TO ADMIN) -->
+        <section id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" class="section-stack hidden">
+          <div class="section-head section-head-gold">
+            <div>
+              <h2 class="section-title">ADMIN PANEL — LEAGUE MODERATION</h2>
+              <p class="section-subtitle">Ballot locking, Forfeit Log management, and signed-in league members.</p>
+            </div>
+            <span class="meta-box pixel-shadow">ADMIN • LEAGUE 2497227</span>
+          </div>
+
+          <div id="admin-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
+
+          <!-- A. BALLOT & GAMEWEEK CONTROLS -->
+          <div class="admin-card pixel-shadow-lg">
+            <h3 class="admin-card-title">1. BALLOT &amp; GAMEWEEK CONTROLS</h3>
+            <p id="admin-ballot-summary" class="section-subtitle">Loading active ballot status...</p>
+            <div class="form-grid">
+              <div class="field col-span-6">
+                <label for="admin-lock-manager-select">ASSIGN WINNING FORFEIT TO MANAGER</label>
+                <select id="admin-lock-manager-select" class="arcade-select"></select>
+              </div>
+              <div class="field col-span-6" style="flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 10px;">
+                <button id="admin-lock-winner-btn" type="button" class="btn-arcade btn-gold btn-sm">
+                  LOCK WINNER &amp; ASSIGN
+                </button>
+                <button id="admin-reset-ballot-btn" type="button" class="btn-arcade btn-red btn-sm">
+                  RESET BALLOT
+                </button>
+              </div>
+            </div>
+            <div id="admin-ballot-list" class="admin-list"></div>
+          </div>
+
+          <!-- B. FORFEIT LOG MANAGER (PENDING & COMPLETED) -->
+          <div class="admin-card pixel-shadow-lg">
+            <h3 class="admin-card-title">2. FORFEIT LOG MANAGER</h3>
+
+            <form id="admin-add-forfeit-form" class="arcade-form" novalidate>
+              <h4 class="form-title">ADD NEW FORFEIT RECORD</h4>
+              <div class="form-grid">
+                <div class="field col-span-4">
+                  <label for="admin-forfeit-manager">MANAGER NAME</label>
+                  <input
+                    id="admin-forfeit-manager"
+                    class="arcade-input"
+                    list="league-managers-datalist"
+                    maxlength="80"
+                    placeholder="Select or type manager..."
+                    required
+                  />
+                </div>
+                <div class="field col-span-2">
+                  <label for="admin-forfeit-gw">GAMEWEEK</label>
+                  <input
+                    id="admin-forfeit-gw"
+                    class="arcade-input"
+                    type="number"
+                    min="1"
+                    max="38"
+                    value="15"
+                    required
+                  />
+                </div>
+                <div class="field col-span-3">
+                  <label for="admin-forfeit-spice">SPICE LEVEL</label>
+                  <select id="admin-forfeit-spice" class="arcade-select">
+                    <option value="MILD">MILD</option>
+                    <option value="SPICY" selected>SPICY</option>
+                    <option value="BRUTAL">BRUTAL</option>
+                  </select>
+                </div>
+                <div class="field col-span-3">
+                  <label for="admin-forfeit-status">STATUS</label>
+                  <select id="admin-forfeit-status" class="arcade-select">
+                    <option value="PENDING" selected>PENDING</option>
+                    <option value="COMPLETED">COMPLETED</option>
+                  </select>
+                </div>
+                <div class="field col-span-6">
+                  <label for="admin-forfeit-desc">FORFEIT DESCRIPTION</label>
+                  <input
+                    id="admin-forfeit-desc"
+                    class="arcade-input"
+                    type="text"
+                    maxlength="400"
+                    placeholder="Punishment details..."
+                    required
+                  />
+                </div>
+                <div class="field col-span-6">
+                  <label for="admin-forfeit-proof">REEL / SHORTS PROOF URL (OPTIONAL)</label>
+                  <input
+                    id="admin-forfeit-proof"
+                    class="arcade-input"
+                    type="url"
+                    maxlength="300"
+                    placeholder="https://www.instagram.com/reel/... or https://youtube.com/shorts/..."
+                  />
+                </div>
+                <div class="field col-span-12" style="flex-direction: row; justify-content: flex-end;">
+                  <button type="submit" class="btn-arcade btn-gold btn-sm">+ ADD FORFEIT RECORD</button>
+                </div>
+              </div>
+              <p id="admin-forfeit-form-error" class="form-error hidden"></p>
+            </form>
+
+            <div id="admin-forfeit-list" class="admin-list"></div>
+          </div>
+
+          <!-- C. LEAGUE MEMBERS LIST -->
+          <div class="admin-card pixel-shadow-lg">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+              <h3 class="admin-card-title">3. SIGNED-IN LEAGUE MEMBERS</h3>
+              <span id="admin-members-count" class="shame-subsection-count">0 MEMBERS</span>
+            </div>
+            <div class="table-frame">
+              <table class="member-table">
+                <thead>
+                  <tr>
+                    <th scope="col">MEMBER</th>
+                    <th scope="col">ROLE</th>
+                    <th scope="col">JOINED</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-members-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- GLOBAL FOOTER -->
+        <footer class="sync-strip">
+          <span id="data-sync-status">Live FPL Sync • League 2497227</span>
+          <span id="storage-mode-status">Cloud Sync: Sign in via menu</span>
+          <span class="dev-credit">Developed by Roshan Sivakumar</span>
+        </footer>
       </main>
     </div>
   </div>
@@ -1703,19 +2009,26 @@
       getDocFromServer,
       setDoc,
       updateDoc,
+      deleteDoc,
+      writeBatch,
       onSnapshot,
       query,
       where,
       limit,
       serverTimestamp,
-      increment,
     } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
     // =========================================================================
-    // 1. REAL PROVISIONED FIREBASE CONFIGURATION (neev pl, League ID 2497227)
+    // 1. REAL PROVISIONED FIREBASE CONFIGURATION (FPF: Forfeits for FPL, ID 2497227)
     // =========================================================================
     const LEAGUE_ID = '2497227';
     const ADMIN_EMAIL = 'roshansivak10@gmail.com';
+    const LIVE_FPL_URLS = [
+      './fpl-data.json',
+      'https://roshan-sivakumar.github.io/neevpl-arcade.github.io/fpl-data.json',
+    ];
+    const PROOF_URL_REGEX = /^https:\/\/((www\.|m\.)?instagram\.com\/(reel|reels|p)\/[a-zA-Z0-9_\-/?=&%.]+|(www\.|m\.)?youtube\.com\/(shorts|watch)[a-zA-Z0-9_\-/?=&%.]+|youtu\.be\/[a-zA-Z0-9_\-/?=&%.]+)$/;
+
     const FIREBASE_CONFIG = {
       projectId: 'gen-lang-client-0017240534',
       appId: '1:1017111927118:web:76013a2b81f45f187ea61f',
@@ -1727,9 +2040,9 @@
     };
 
     const STORAGE_KEYS = {
-      forfeits: 'neevpl_2497227_forfeits_v2',
-      ballots: 'neevpl_2497227_ballots_v2',
-      lockedWinner: 'neevpl_2497227_locked_v2',
+      forfeits: 'neevpl_2497227_forfeits_v3',
+      ballots: 'neevpl_2497227_ballots_v3',
+      cloudSeeded: 'neevpl_2497227_cloud_seeded_v1',
     };
 
     const OperationType = {
@@ -1742,120 +2055,41 @@
     };
 
     // =========================================================================
-    // 2. FALLBACK DATA (Used automatically before fpl-data.json is generated)
+    // 2. CLEAN INITIAL STATE & REAL LEAGUE RECORDS (NO SAMPLE/DUMMY DATA)
     // =========================================================================
-    const FALLBACK_FPL_DATA = {
+    const EMPTY_FPL_DATA = {
       updated_at: null,
-      current_gw: 15,
-      gw_meta: { name: 'Gameweek 15', finished: false, average_entry_score: 57, highest_score: 94 },
+      current_gw: null,
+      gw_meta: {},
       league: { id: 2497227, name: 'neev pl', type: 'classic' },
-      standings: [
-        { entry: 101, rank: 1, last_rank: 1, entry_name: "Klopp's Kopites", player_name: 'Alex Mercer', event_total: 78, total: 984 },
-        { entry: 102, rank: 2, last_rank: 3, entry_name: 'Saka Punch', player_name: 'Maya Lin', event_total: 71, total: 961 },
-        { entry: 103, rank: 3, last_rank: 2, entry_name: 'Sonny Side Up', player_name: 'Tariq Vance', event_total: 66, total: 928 },
-        { entry: 104, rank: 4, last_rank: 4, entry_name: 'Watkins Express', player_name: 'Chloe Grant', event_total: 66, total: 905 },
-        { entry: 105, rank: 5, last_rank: 6, entry_name: 'Isak Newtons', player_name: 'Priya Nair', event_total: 52, total: 874 },
-        { entry: 106, rank: 6, last_rank: 5, entry_name: "Varane's Villains", player_name: 'Samir Patel', event_total: 64, total: 849 },
-        { entry: 107, rank: 7, last_rank: 7, entry_name: "Palmer's Cold XI", player_name: 'Leo Rossi', event_total: 59, total: 812 },
-        { entry: 108, rank: 8, last_rank: 8, entry_name: 'Benchwarmers Utd', player_name: 'Dan Brooks', event_total: 29, total: 743 },
-      ],
-      news: [
-        {
-          title: 'Premier League title race tightens as top four all face tricky away fixtures',
-          description: 'Managers across the league weigh late fitness calls and captaincy swings ahead of the weekend deadline.',
-          link: 'https://www.bbc.com/sport/football/premier-league',
-          pubDate: 'Sample Headline • Sync Action pending',
-          source: 'BBC Sport',
-        },
-        {
-          title: 'Injury latest: Key midfielders return to full training before double fixture run',
-          description: 'Clubs issue updates on hamstring recoveries and yellow-card suspension tightropes across the top flight.',
-          link: 'https://www.bbc.com/sport/football/premier-league',
-          pubDate: 'Sample Headline • Sync Action pending',
-          source: 'BBC Sport',
-        },
-        {
-          title: 'Form guide: Which budget forwards are outperforming expected goals this month?',
-          description: 'A look at the clinical finishers climbing the Premier League scoring charts and shaking up mini-leagues.',
-          link: 'https://www.bbc.com/sport/football/premier-league',
-          pubDate: 'Sample Headline • Sync Action pending',
-          source: 'BBC Sport',
-        },
-        {
-          title: 'Manager press conferences: Rotation warnings ahead of busy winter schedule',
-          description: 'Bosses hint at tactical tweaks and minutes management with three matchdays packed into ten days.',
-          link: 'https://www.bbc.com/sport/football/premier-league',
-          pubDate: 'Sample Headline • Sync Action pending',
-          source: 'BBC Sport',
-        },
-      ],
+      standings: [],
+      news: [],
     };
 
-    const INITIAL_LOCAL_FORFEITS = [
+    const INITIAL_LEAGUE_FORFEITS = [
       {
-        id: 'forfeit-gw14',
-        managerName: 'Dan Brooks',
-        teamName: 'Benchwarmers Utd',
-        gw: 14,
+        id: 'forfeit_rishabh_p',
+        managerName: 'Rishabh P',
+        teamName: 'Sunrisers Manchester',
+        gw: 15,
         spice: 'BRUTAL',
-        description: 'Perform a 90-second karaoke rendition of a rival club anthem at the next matchday meetup.',
+        description: 'Pending neev pl forfeit — awaiting completion & Reel/Shorts proof.',
         status: 'PENDING',
+        proofUrl: '',
       },
       {
-        id: 'forfeit-gw13',
-        managerName: 'Leo Rossi',
-        teamName: "Palmer's Cold XI",
-        gw: 13,
+        id: 'forfeit_rishon_rejish',
+        managerName: 'rishon rejish',
+        teamName: 'unactivated_liver',
+        gw: 14,
         spice: 'SPICY',
-        description: 'Rename FPL squad to "Pep\'s Bald Fraud Academy" for two full gameweeks and bring match snacks.',
-        status: 'PENDING',
-      },
-      {
-        id: 'forfeit-gw12',
-        managerName: 'Samir Patel',
-        teamName: "Varane's Villains",
-        gw: 12,
-        spice: 'MILD',
-        description: 'Post a 60-second tactical apology video in the league group chat explaining your captain choice.',
+        description: 'Completed weekly neev pl league forfeit.',
         status: 'COMPLETED',
-      },
-      {
-        id: 'forfeit-gw11',
-        managerName: 'Priya Nair',
-        teamName: 'Isak Newtons',
-        gw: 11,
-        spice: 'SPICY',
-        description: 'Wear a retro full-kit shin-pad combo during Sunday watch party.',
-        status: 'COMPLETED',
+        proofUrl: '',
       },
     ];
 
-    const INITIAL_LOCAL_BALLOTS = [
-      {
-        id: 'ballot-wings',
-        title: 'GHOST PEPPER WINGS',
-        description: 'Eat 6 ghost-pepper wings on league livestream with zero milk allowed for 10 minutes.',
-        spice: 'BRUTAL',
-        votes: 9,
-        status: 'OPEN',
-      },
-      {
-        id: 'ballot-sign',
-        title: 'SHAME SIGN CHALLENGE',
-        description: 'Hold a cardboard sign reading "I CAPTAINED A BENCHWARMER" outside the pub for 30 mins.',
-        spice: 'SPICY',
-        votes: 6,
-        status: 'OPEN',
-      },
-      {
-        id: 'ballot-coffee',
-        title: 'ROUND OF ESPRESSOS',
-        description: 'Buy pre-match espressos for the top 3 managers in neev pl before next GW deadline.',
-        spice: 'MILD',
-        votes: 3,
-        status: 'OPEN',
-      },
-    ];
+    const INITIAL_LOCAL_BALLOTS = [];
 
     // =========================================================================
     // 3. APPLICATION STATE & FIREBASE INITIALIZATION
@@ -1864,15 +2098,24 @@
       activeTab: 'main',
       sortKey: 'rank',
       shameFilter: 'ALL',
-      fplData: FALLBACK_FPL_DATA,
+      completingForfeitId: null,
+      attachingProofId: null,
+      adminEditingForfeitId: null,
+      confirmDeleteForfeitId: null,
+      voteBannerMsg: '',
+      adminBannerMsg: '',
+      fplLoading: true,
+      fplData: EMPTY_FPL_DATA,
       isLiveFplData: false,
-      forfeits: loadLocalJson(STORAGE_KEYS.forfeits, INITIAL_LOCAL_FORFEITS),
+      forfeits: loadLocalJson(STORAGE_KEYS.forfeits, INITIAL_LEAGUE_FORFEITS),
       ballots: loadLocalJson(STORAGE_KEYS.ballots, INITIAL_LOCAL_BALLOTS),
-      lockedWinnerId: loadLocalJson(STORAGE_KEYS.lockedWinner, null),
+      members: [],
       user: null,
+      isAdmin: false,
       firestoreReady: false,
       unsubForfeits: null,
       unsubBallots: null,
+      unsubMembers: null,
     };
 
     let firebaseApp = null;
@@ -1893,10 +2136,26 @@
       try {
         localStorage.setItem(STORAGE_KEYS.forfeits, JSON.stringify(state.forfeits));
         localStorage.setItem(STORAGE_KEYS.ballots, JSON.stringify(state.ballots));
-        localStorage.setItem(STORAGE_KEYS.lockedWinner, JSON.stringify(state.lockedWinnerId));
       } catch {
         // Ignore storage quota issues
       }
+    }
+
+    function validateProofUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return { valid: true, normalized: '' };
+      let candidate = trimmed;
+      if (/^((www\.|m\.)?(instagram\.com|youtube\.com)|youtu\.be)\//i.test(candidate)) {
+        candidate = `https://${candidate}`;
+      }
+      if (candidate.length > 300 || !PROOF_URL_REGEX.test(candidate)) {
+        return {
+          valid: false,
+          normalized: '',
+          error: 'ENTER A VALID INSTAGRAM REEL OR YOUTUBE SHORTS LINK (HTTPS).',
+        };
+      }
+      return { valid: true, normalized: candidate };
     }
 
     function handleFirestoreError(error, operationType, path) {
@@ -1921,6 +2180,17 @@
       return errInfo;
     }
 
+    async function checkAdminStatus(user) {
+      if (!user || !user.emailVerified) return false;
+      if (String(user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase()) return true;
+      try {
+        const adminSnap = await getDoc(doc(db, 'admins', user.uid));
+        return adminSnap.exists();
+      } catch {
+        return false;
+      }
+    }
+
     async function initFirebase() {
       try {
         firebaseApp = initializeApp(FIREBASE_CONFIG);
@@ -1938,10 +2208,13 @@
 
         onAuthStateChanged(auth, async (user) => {
           state.user = user;
+          state.isAdmin = false;
+          state.members = [];
           cleanupListeners();
 
           if (user && user.emailVerified) {
             try {
+              state.isAdmin = await checkAdminStatus(user);
               await ensureLeagueMembership(user);
               state.firestoreReady = true;
               attachFirestoreListeners();
@@ -1951,11 +2224,13 @@
             }
           } else {
             state.firestoreReady = false;
-            state.forfeits = loadLocalJson(STORAGE_KEYS.forfeits, INITIAL_LOCAL_FORFEITS);
+            state.forfeits = loadLocalJson(STORAGE_KEYS.forfeits, INITIAL_LEAGUE_FORFEITS);
             state.ballots = loadLocalJson(STORAGE_KEYS.ballots, INITIAL_LOCAL_BALLOTS);
-            state.lockedWinnerId = loadLocalJson(STORAGE_KEYS.lockedWinner, null);
           }
 
+          if (!state.isAdmin && state.activeTab === 'admin') {
+            switchTab('main');
+          }
           renderAll();
         });
       } catch (err) {
@@ -1973,6 +2248,10 @@
       if (state.unsubBallots) {
         state.unsubBallots();
         state.unsubBallots = null;
+      }
+      if (state.unsubMembers) {
+        state.unsubMembers();
+        state.unsubMembers = null;
       }
     }
 
@@ -2000,11 +2279,56 @@
           joinedAt: serverTimestamp(),
         });
       }
+
+      // Only admins have create permission on forfeits; seed initial league records once on admin sign-in
+      if (state.isAdmin) {
+        await seedInitialLeagueForfeitsInCloud(user);
+      }
+    }
+
+    async function seedInitialLeagueForfeitsInCloud(user) {
+      let alreadyChecked = false;
+      try {
+        alreadyChecked = localStorage.getItem(STORAGE_KEYS.cloudSeeded) === 'true';
+      } catch {
+        alreadyChecked = false;
+      }
+      if (alreadyChecked) return;
+
+      try {
+        for (const seed of INITIAL_LEAGUE_FORFEITS) {
+          const ref = doc(db, 'leagues', LEAGUE_ID, 'forfeits', seed.id);
+          const snap = await getDoc(ref);
+          if (!snap.exists()) {
+            await setDoc(ref, {
+              leagueId: LEAGUE_ID,
+              managerName: seed.managerName,
+              teamName: seed.teamName,
+              gw: seed.gw,
+              spice: seed.spice,
+              description: seed.description,
+              status: seed.status,
+              proofUrl: seed.proofUrl || '',
+              createdBy: user.uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          }
+        }
+        try {
+          localStorage.setItem(STORAGE_KEYS.cloudSeeded, 'true');
+        } catch {
+          // Ignore storage error
+        }
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, `leagues/${LEAGUE_ID}/forfeits`);
+      }
     }
 
     function attachFirestoreListeners() {
       const forfeitsPath = `leagues/${LEAGUE_ID}/forfeits`;
       const ballotsPath = `leagues/${LEAGUE_ID}/ballots`;
+      const membersPath = `leagues/${LEAGUE_ID}/members`;
 
       const forfeitsQuery = query(
         collection(db, 'leagues', LEAGUE_ID, 'forfeits'),
@@ -2019,6 +2343,7 @@
           items.sort((a, b) => (b.gw || 0) - (a.gw || 0));
           state.forfeits = items;
           renderShamePanel();
+          if (state.isAdmin) renderAdminPanel();
           updateTabCounts();
         },
         (error) => {
@@ -2040,9 +2365,8 @@
           const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
           items.sort((a, b) => (b.votes || 0) - (a.votes || 0));
           state.ballots = items;
-          const lockedDoc = items.find((b) => b.status === 'LOCKED');
-          state.lockedWinnerId = lockedDoc ? lockedDoc.id : null;
           renderVotingPanel();
+          if (state.isAdmin) renderAdminPanel();
         },
         (error) => {
           handleFirestoreError(error, OperationType.LIST, ballotsPath);
@@ -2050,34 +2374,69 @@
           renderStorageStatus();
         }
       );
+
+      if (state.isAdmin) {
+        const membersQuery = query(
+          collection(db, 'leagues', LEAGUE_ID, 'members'),
+          where('leagueId', '==', LEAGUE_ID),
+          limit(50)
+        );
+        state.unsubMembers = onSnapshot(
+          membersQuery,
+          (snapshot) => {
+            const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            items.sort((a, b) => String(a.displayName || '').localeCompare(String(b.displayName || '')));
+            state.members = items;
+            renderAdminPanel();
+          },
+          (error) => {
+            handleFirestoreError(error, OperationType.LIST, membersPath);
+          }
+        );
+      }
     }
 
     // =========================================================================
-    // 4. LOAD LIVE DATA FROM ./fpl-data.json (ZERO CORS ERRORS ON GITHUB PAGES)
+    // 4. LOAD LIVE DATA (LOCAL ./fpl-data.json WITH AUTOMATIC GITHUB PAGES FALLBACK)
     // =========================================================================
     async function loadLiveFplData() {
-      try {
-        const res = await fetch('./fpl-data.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (json && Array.isArray(json.standings) && json.standings.length > 0) {
-          state.fplData = {
-            updated_at: json.updated_at || null,
-            current_gw: Number(json.current_gw) || 1,
-            gw_meta: json.gw_meta || {},
-            league: json.league || { id: 2497227, name: 'neev pl', type: 'classic' },
-            standings: json.standings,
-            news: Array.isArray(json.news) && json.news.length > 0 ? json.news : FALLBACK_FPL_DATA.news,
-          };
-          state.isLiveFplData = true;
+      state.fplLoading = true;
+      let loaded = null;
+
+      for (const url of LIVE_FPL_URLS) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && typeof json === 'object' && Array.isArray(json.standings)) {
+            loaded = {
+              updated_at: json.updated_at || null,
+              current_gw: Number(json.current_gw) || null,
+              gw_meta: json.gw_meta || {},
+              league: json.league || { id: 2497227, name: 'neev pl', type: 'classic' },
+              standings: json.standings,
+              news: Array.isArray(json.news) ? json.news : [],
+            };
+            if (loaded.standings.length > 0) break;
+          }
+        } catch {
+          // Try next live feed URL automatically
         }
-      } catch {
-        state.fplData = FALLBACK_FPL_DATA;
+      }
+
+      state.fplLoading = false;
+      if (loaded) {
+        state.fplData = loaded;
+        state.isLiveFplData = true;
+      } else {
+        state.fplData = EMPTY_FPL_DATA;
         state.isLiveFplData = false;
       }
 
-      const gwInput = document.getElementById('shame-gw-input');
-      if (gwInput) gwInput.value = String(state.fplData.current_gw || 15);
+      const adminGwInput = document.getElementById('admin-forfeit-gw');
+      if (adminGwInput && state.fplData.current_gw) {
+        adminGwInput.value = String(state.fplData.current_gw);
+      }
       renderAll();
     }
 
@@ -2086,9 +2445,7 @@
     // =========================================================================
     function getLowestGwManager() {
       const list = state.fplData.standings || [];
-      if (list.length === 0) {
-        return { entry: 0, entry_name: 'N/A', player_name: 'No Manager', event_total: 0, total: 0, rank: 0 };
-      }
+      if (list.length === 0) return null;
       return list.reduce((lowest, curr) => {
         const currPts = Number(curr.event_total ?? 0);
         const lowPts = Number(lowest.event_total ?? 0);
@@ -2192,17 +2549,29 @@
       renderManagerDatalist();
       renderShamePanel();
       renderVotingPanel();
+      if (state.isAdmin) {
+        renderAdminPanel();
+      }
       updateTabCounts();
       renderStorageStatus();
     }
 
     function renderHeader() {
-      const leagueName = (state.fplData.league?.name || 'neev pl').toUpperCase();
-      document.getElementById('league-title').textContent = leagueName;
+      document.getElementById('league-title').textContent = 'FPF: FORFEITS FOR FPL';
       document.getElementById('gw-badge').textContent = `GW ${state.fplData.current_gw || '--'}`;
       const drawerMeta = document.getElementById('drawer-league-meta');
       if (drawerMeta) {
-        drawerMeta.textContent = `${state.fplData.league?.name || 'neev pl'} • League ID ${LEAGUE_ID}`;
+        drawerMeta.textContent = `FPF: Forfeits for FPL • League ID ${LEAGUE_ID}`;
+      }
+
+      const adminTabBtn = document.getElementById('tab-admin');
+      if (adminTabBtn) {
+        adminTabBtn.classList.toggle('hidden', !state.isAdmin);
+      }
+
+      const adminJumpBtn = document.getElementById('voting-admin-jump-btn');
+      if (adminJumpBtn) {
+        adminJumpBtn.classList.toggle('hidden', !state.isAdmin);
       }
 
       const authBtn = document.getElementById('auth-btn');
@@ -2211,7 +2580,7 @@
         authBtn.classList.remove('btn-cobalt');
         authBtn.classList.add('btn-gold');
         const shortName = (state.user.displayName || 'SIGNED IN').split(' ')[0].toUpperCase().slice(0, 12);
-        authLabel.textContent = `${shortName} (LOGOUT)`;
+        authLabel.textContent = state.isAdmin ? `${shortName} ★ (LOGOUT)` : `${shortName} (LOGOUT)`;
       } else {
         authBtn.classList.remove('btn-gold');
         authBtn.classList.add('btn-cobalt');
@@ -2224,15 +2593,16 @@
       const modeEl = document.getElementById('storage-mode-status');
 
       if (state.isLiveFplData && state.fplData.updated_at) {
-        syncEl.textContent = `Live fpl-data.json synced: ${formatDateLabel(state.fplData.updated_at)}`;
+        syncEl.textContent = `Live FPL Sync • League ${LEAGUE_ID} • ${formatDateLabel(state.fplData.updated_at)}`;
       } else {
-        syncEl.textContent = 'Using fallback preview data until GitHub Action generates fpl-data.json';
+        syncEl.textContent = `Live FPL Sync • League ${LEAGUE_ID}`;
       }
 
       if (state.firestoreReady && state.user) {
-        modeEl.textContent = `Persistence: Firebase Firestore Live (${state.user.displayName || 'Signed In'})`;
+        const roleTag = state.isAdmin ? ' (Admin)' : '';
+        modeEl.textContent = `Cloud Sync: ${state.user.displayName || 'Signed In'}${roleTag}`;
       } else {
-        modeEl.textContent = 'Persistence: Local Storage Fallback (Sign in for Cloud Sync)';
+        modeEl.textContent = 'Cloud Sync: Local Mode (Sign in via menu)';
       }
     }
 
@@ -2244,27 +2614,42 @@
     }
 
     function renderDangerBanner() {
-      const gw = state.fplData.current_gw || 15;
+      const gw = state.fplData.current_gw;
       const lowest = getLowestGwManager();
 
-      document.getElementById('danger-kicker').textContent = `GW ${gw} LOWEST LIVE SCORE`;
-      document.getElementById('danger-gw-label').textContent = `GW ${gw} PTS`;
+      if (!lowest) {
+        document.getElementById('danger-kicker').textContent = state.fplLoading
+          ? 'LOADING LIVE GW SCORES'
+          : 'GAMEWEEK DANGER ZONE';
+        document.getElementById('danger-gw-label').textContent = 'GW PTS';
+        document.getElementById('danger-pts-value').textContent = '-- PTS';
+        document.getElementById('danger-text').textContent = state.fplLoading
+          ? 'FETCHING LIVE LEAGUE 2497227 STANDINGS AND LOWEST GAMEWEEK TARGET...'
+          : 'LIVE GAMEWEEK STANDINGS CURRENTLY UNAVAILABLE — RETRY SHORTLY.';
+        return;
+      }
+
+      document.getElementById('danger-kicker').textContent = `GW ${gw || '--'} LOWEST LIVE SCORE`;
+      document.getElementById('danger-gw-label').textContent = `GW ${gw || '--'} PTS`;
       document.getElementById('danger-pts-value').textContent = `${Number(lowest.event_total ?? 0)} PTS`;
       document.getElementById('danger-text').textContent =
-        `${String(lowest.player_name).toUpperCase()} ("${String(lowest.entry_name).toUpperCase()}") HAS THE LOWEST GW ${gw} SCORE — FORFEIT TARGET!`;
+        `${String(lowest.player_name).toUpperCase()} ("${String(lowest.entry_name).toUpperCase()}") HAS THE LOWEST GW ${gw || '--'} SCORE — FORFEIT TARGET!`;
     }
 
     function renderStandingsTable() {
       const leagueName = (state.fplData.league?.name || 'neev pl').toUpperCase();
-      const gw = state.fplData.current_gw || 15;
+      const gw = state.fplData.current_gw;
       const standings = [...(state.fplData.standings || [])];
       const lowest = getLowestGwManager();
 
       document.getElementById('standings-heading').textContent = `${leagueName} — LEAGUE STANDINGS`;
-      document.getElementById('standings-sub').textContent =
-        `Live Classic Table • GW ${gw} • ${standings.length} Managers`;
+      document.getElementById('standings-sub').textContent = standings.length > 0
+        ? `Live Classic Table • GW ${gw || '--'} • ${standings.length} Managers`
+        : state.fplLoading
+          ? 'Loading live Classic Table...'
+          : 'Live Classic Table • Refresh to reload standings';
       document.getElementById('standings-meta').textContent =
-        state.isLiveFplData ? `LIVE • ID ${LEAGUE_ID}` : `PREVIEW • ID ${LEAGUE_ID}`;
+        state.isLiveFplData ? `LIVE • ID ${LEAGUE_ID}` : `LEAGUE • ID ${LEAGUE_ID}`;
 
       standings.sort((a, b) => {
         if (state.sortKey === 'gw') {
@@ -2283,10 +2668,27 @@
       const tbody = document.getElementById('standings-tbody');
       tbody.replaceChildren();
 
+      if (standings.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 4;
+        td.style.textAlign = 'center';
+        td.style.padding = '24px 12px';
+        const p = document.createElement('p');
+        p.className = 'manager-name';
+        p.textContent = state.fplLoading
+          ? 'Loading live League 2497227 standings...'
+          : 'Unable to reach live standings feed right now. Refresh the page to try again.';
+        td.append(p);
+        tr.append(td);
+        tbody.append(tr);
+        return;
+      }
+
       standings.forEach((row) => {
         const tr = document.createElement('tr');
         const isLeader = Number(row.rank) === 1;
-        const isLowestGw = Number(row.entry) === Number(lowest.entry);
+        const isLowestGw = Boolean(lowest && Number(row.entry) === Number(lowest.entry));
 
         if (isLeader) tr.classList.add('row-leader');
         if (isLowestGw) tr.classList.add('row-danger');
@@ -2352,12 +2754,29 @@
     function renderNewsFeed() {
       const grid = document.getElementById('news-grid');
       grid.replaceChildren();
-      const articles = state.fplData.news && state.fplData.news.length > 0
-        ? state.fplData.news
-        : FALLBACK_FPL_DATA.news;
+      const articles = Array.isArray(state.fplData.news) ? state.fplData.news : [];
 
-      document.getElementById('news-source-tag').textContent =
-        state.isLiveFplData ? 'LIVE BBC SPORT' : 'SAMPLE FEED';
+      document.getElementById('news-source-tag').textContent = 'LIVE BBC SPORT';
+
+      if (articles.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-panel pixel-shadow-lg';
+        empty.style.gridColumn = '1 / -1';
+
+        const title = document.createElement('p');
+        title.className = 'section-title';
+        title.textContent = state.fplLoading ? 'LOADING PREMIER LEAGUE NEWS...' : 'NO HEADLINES AVAILABLE';
+
+        const sub = document.createElement('p');
+        sub.className = 'section-subtitle';
+        sub.textContent = state.fplLoading
+          ? 'Fetching latest BBC Sport Premier League stories.'
+          : 'No Premier League headlines were returned in the latest live feed.';
+
+        empty.append(title, sub);
+        grid.append(empty);
+        return;
+      }
 
       articles.forEach((item, index) => {
         const card = document.createElement('article');
@@ -2398,139 +2817,340 @@
       });
     }
 
+    function getLeagueRoster() {
+      const roster = [];
+      const seen = new Set();
+      const add = (playerName, entryName, eventTotal = null) => {
+        const cleanName = String(playerName || '').trim();
+        const key = cleanName.toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        roster.push({
+          playerName: cleanName,
+          teamName: String(entryName || 'neev pl').trim() || 'neev pl',
+          eventTotal,
+        });
+      };
+      (state.fplData.standings || []).forEach((row) =>
+        add(row.player_name, row.entry_name, Number(row.event_total ?? 0))
+      );
+      INITIAL_LEAGUE_FORFEITS.forEach((f) => add(f.managerName, f.teamName, null));
+      return roster;
+    }
+
     function renderManagerDatalist() {
       const dl = document.getElementById('league-managers-datalist');
       dl.replaceChildren();
-      (state.fplData.standings || []).forEach((row) => {
+      getLeagueRoster().forEach((m) => {
         const opt = document.createElement('option');
-        opt.value = row.player_name;
-        opt.label = `${row.player_name} (${row.entry_name})`;
+        opt.value = m.playerName;
+        opt.label = `${m.playerName} (${m.teamName})`;
         dl.append(opt);
       });
     }
 
+    function buildReelLinkButton(rawUrl, labelText) {
+      const check = validateProofUrl(rawUrl);
+      if (!check.valid || !check.normalized) return null;
+      const a = document.createElement('a');
+      a.className = 'btn-arcade btn-violet btn-sm';
+      a.href = check.normalized;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = labelText;
+      return a;
+    }
+
+    function buildForfeitCard(entry) {
+      const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(entry.spice) ? entry.spice : 'SPICY';
+      const isDone = entry.status === 'COMPLETED';
+      const proofCheck = validateProofUrl(entry.proofUrl);
+      const hasValidProof = proofCheck.valid && Boolean(proofCheck.normalized);
+      const isCompleting = state.completingForfeitId === entry.id;
+      const isAttachingProof = state.attachingProofId === entry.id;
+
+      const card = document.createElement('article');
+      card.className = `shame-card spice-${spice} pixel-shadow-lg`;
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+
+      const avatarRow = document.createElement('div');
+      avatarRow.className = 'avatar-row';
+
+      const avatarBox = document.createElement('div');
+      avatarBox.className = 'avatar-box';
+      avatarBox.append(buildAvatarSvg(entry.managerName));
+
+      const info = document.createElement('div');
+      const mgrEl = document.createElement('p');
+      mgrEl.className = 'shame-manager';
+      mgrEl.textContent = String(entry.managerName || 'MANAGER').toUpperCase();
+      const subEl = document.createElement('p');
+      subEl.className = 'shame-sub';
+      subEl.textContent = `${entry.teamName || 'neev pl'} • GW ${entry.gw || state.fplData.current_gw || 15}`;
+      info.append(mgrEl, subEl);
+
+      avatarRow.append(avatarBox, info);
+
+      const spiceTag = document.createElement('span');
+      spiceTag.className = `spice-tag ${spice}`;
+      spiceTag.textContent = spice;
+
+      top.append(avatarRow, spiceTag);
+      card.append(top);
+
+      const desc = document.createElement('p');
+      desc.className = 'shame-desc';
+      desc.textContent = entry.description || '';
+      card.append(desc);
+
+      if (hasValidProof) {
+        const proofBar = document.createElement('div');
+        proofBar.className = 'proof-bar';
+        const watchBtn = buildReelLinkButton(proofCheck.normalized, 'WATCH REEL PROOF >>');
+        if (watchBtn) proofBar.append(watchBtn);
+        card.append(proofBar);
+      }
+
+      // Inline completion box with optional Reel/Shorts proof URL
+      if (!isDone && isCompleting) {
+        const completeForm = document.createElement('form');
+        completeForm.className = 'inline-edit-box';
+        completeForm.noValidate = true;
+
+        const field = document.createElement('div');
+        field.className = 'field';
+        const lbl = document.createElement('label');
+        lbl.textContent = 'INSTAGRAM REEL / YOUTUBE SHORTS PROOF LINK (OPTIONAL)';
+        const inp = document.createElement('input');
+        inp.className = 'arcade-input';
+        inp.type = 'url';
+        inp.maxLength = 300;
+        inp.value = hasValidProof ? proofCheck.normalized : '';
+        inp.placeholder = 'https://www.instagram.com/reel/... or https://youtube.com/shorts/...';
+        field.append(lbl, inp);
+
+        const errP = document.createElement('p');
+        errP.className = 'form-error hidden';
+
+        const actions = document.createElement('div');
+        actions.className = 'inline-edit-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'btn-arcade btn-cobalt btn-sm';
+        cancelBtn.textContent = 'CANCEL';
+        cancelBtn.addEventListener('click', () => {
+          state.completingForfeitId = null;
+          renderShamePanel();
+        });
+
+        const confirmBtn = document.createElement('button');
+        confirmBtn.type = 'submit';
+        confirmBtn.className = 'btn-arcade btn-gold btn-sm';
+        confirmBtn.textContent = 'CONFIRM COMPLETED';
+
+        actions.append(cancelBtn, confirmBtn);
+        completeForm.append(field, errP, actions);
+
+        completeForm.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const check = validateProofUrl(inp.value);
+          if (!check.valid) {
+            errP.textContent = check.error;
+            errP.classList.remove('hidden');
+            return;
+          }
+          errP.classList.add('hidden');
+          await handleMemberCompleteForfeit(entry, check.normalized);
+        });
+
+        card.append(completeForm);
+      }
+
+      // Inline proof attachment box for completed forfeits without a proof link yet
+      if (isDone && !hasValidProof && isAttachingProof) {
+        const proofForm = document.createElement('form');
+        proofForm.className = 'inline-edit-box';
+        proofForm.noValidate = true;
+
+        const field = document.createElement('div');
+        field.className = 'field';
+        const lbl = document.createElement('label');
+        lbl.textContent = 'ATTACH INSTAGRAM REEL / YOUTUBE SHORTS PROOF LINK';
+        const inp = document.createElement('input');
+        inp.className = 'arcade-input';
+        inp.type = 'url';
+        inp.maxLength = 300;
+        inp.placeholder = 'https://www.instagram.com/reel/... or https://youtube.com/shorts/...';
+        inp.required = true;
+        field.append(lbl, inp);
+
+        const errP = document.createElement('p');
+        errP.className = 'form-error hidden';
+
+        const actions = document.createElement('div');
+        actions.className = 'inline-edit-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'btn-arcade btn-cobalt btn-sm';
+        cancelBtn.textContent = 'CANCEL';
+        cancelBtn.addEventListener('click', () => {
+          state.attachingProofId = null;
+          renderShamePanel();
+        });
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'submit';
+        saveBtn.className = 'btn-arcade btn-gold btn-sm';
+        saveBtn.textContent = 'SAVE PROOF LINK';
+
+        actions.append(cancelBtn, saveBtn);
+        proofForm.append(field, errP, actions);
+
+        proofForm.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const raw = inp.value.trim();
+          const check = validateProofUrl(raw);
+          if (!raw || !check.valid) {
+            errP.textContent = check.error || 'ENTER A VALID INSTAGRAM REEL OR YOUTUBE SHORTS LINK (HTTPS).';
+            errP.classList.remove('hidden');
+            return;
+          }
+          errP.classList.add('hidden');
+          await handleMemberAttachProof(entry, check.normalized);
+        });
+
+        card.append(proofForm);
+      }
+
+      const footer = document.createElement('footer');
+      footer.className = 'card-footer';
+
+      const statusLabel = document.createElement('span');
+      statusLabel.className = `status-label ${isDone ? 'status-completed' : 'status-pending'}`;
+      statusLabel.textContent = isDone ? '[COMPLETED]' : '[NOT COMPLETED]';
+
+      const footerActions = document.createElement('div');
+      footerActions.className = 'card-footer-actions';
+
+      if (!isDone) {
+        const completeBtn = document.createElement('button');
+        completeBtn.type = 'button';
+        completeBtn.className = 'btn-arcade btn-red btn-sm';
+        completeBtn.textContent = isCompleting ? 'CLOSE' : 'MARK COMPLETED';
+        completeBtn.addEventListener('click', () => {
+          state.attachingProofId = null;
+          state.completingForfeitId = isCompleting ? null : entry.id;
+          renderShamePanel();
+        });
+        footerActions.append(completeBtn);
+      } else if (!hasValidProof) {
+        const addProofBtn = document.createElement('button');
+        addProofBtn.type = 'button';
+        addProofBtn.className = 'btn-arcade btn-cobalt btn-sm';
+        addProofBtn.textContent = isAttachingProof ? 'CLOSE' : '+ ADD REEL PROOF';
+        addProofBtn.addEventListener('click', () => {
+          state.completingForfeitId = null;
+          state.attachingProofId = isAttachingProof ? null : entry.id;
+          renderShamePanel();
+        });
+        footerActions.append(addProofBtn);
+      } else {
+        const donePill = document.createElement('span');
+        donePill.className = 'meta-box';
+        donePill.textContent = 'VERIFIED ✓';
+        footerActions.append(donePill);
+      }
+
+      footer.append(statusLabel, footerActions);
+      card.append(footer);
+      return card;
+    }
+
+    function renderShameSubsection(container, { variant, heading, emptyText, items }) {
+      const section = document.createElement('div');
+      section.className = 'shame-subsection';
+
+      const head = document.createElement('div');
+      head.className = `shame-subsection-head ${variant}`;
+
+      const h3 = document.createElement('h3');
+      h3.className = 'shame-subsection-title';
+      h3.textContent = heading;
+
+      const countBadge = document.createElement('span');
+      countBadge.className = 'shame-subsection-count';
+      countBadge.textContent = `${items.length} ${items.length === 1 ? 'RECORD' : 'RECORDS'}`;
+
+      head.append(h3, countBadge);
+      section.append(head);
+
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-panel pixel-shadow-lg';
+        const sub = document.createElement('p');
+        sub.className = 'section-subtitle';
+        sub.textContent = emptyText;
+        empty.append(sub);
+        section.append(empty);
+      } else {
+        const grid = document.createElement('div');
+        grid.className = 'shame-grid';
+        items.forEach((entry) => grid.append(buildForfeitCard(entry)));
+        section.append(grid);
+      }
+
+      container.append(section);
+    }
+
     function renderShamePanel() {
-      const pending = state.forfeits.filter((f) => f.status !== 'COMPLETED').length;
-      const completed = state.forfeits.filter((f) => f.status === 'COMPLETED').length;
-      document.getElementById('shame-summary').textContent = `${pending} PENDING / ${completed} COMPLETED`;
+      const pendingItems = state.forfeits.filter((f) => f.status !== 'COMPLETED');
+      const completedItems = state.forfeits.filter((f) => f.status === 'COMPLETED');
+      document.getElementById('shame-summary').textContent =
+        `${pendingItems.length} PENDING / ${completedItems.length} COMPLETED`;
 
       document.querySelectorAll('[data-shame-filter]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.shameFilter === state.shameFilter);
       });
 
-      const visible = state.forfeits.filter((item) => {
-        if (state.shameFilter === 'PENDING') return item.status !== 'COMPLETED';
-        if (state.shameFilter === 'COMPLETED') return item.status === 'COMPLETED';
-        return true;
-      });
+      const container = document.getElementById('shame-sections');
+      container.replaceChildren();
 
-      const grid = document.getElementById('shame-grid');
-      grid.replaceChildren();
-
-      if (visible.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-panel pixel-shadow-lg';
-        empty.style.gridColumn = '1 / -1';
-
-        const title = document.createElement('p');
-        title.className = 'section-title';
-        title.textContent = `NO ${state.shameFilter} FORFEITS LOGGED`;
-
-        const sub = document.createElement('p');
-        sub.className = 'section-subtitle';
-        sub.textContent = 'Assign a punishment above or lock a winner in the Forfeit Voting tab.';
-
-        empty.append(title, sub);
-        grid.append(empty);
-        return;
+      if (state.shameFilter === 'ALL' || state.shameFilter === 'PENDING') {
+        renderShameSubsection(container, {
+          variant: 'pending',
+          heading: 'NOT COMPLETED (PENDING)',
+          emptyText: 'Everyone is clear! No pending forfeits right now.',
+          items: pendingItems,
+        });
       }
 
-      const isAdminUser = Boolean(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
-
-      visible.forEach((entry) => {
-        const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(entry.spice) ? entry.spice : 'SPICY';
-        const isDone = entry.status === 'COMPLETED';
-
-        const card = document.createElement('article');
-        card.className = `shame-card spice-${spice} pixel-shadow-lg`;
-
-        const top = document.createElement('div');
-        top.className = 'card-top';
-
-        const avatarRow = document.createElement('div');
-        avatarRow.className = 'avatar-row';
-
-        const avatarBox = document.createElement('div');
-        avatarBox.className = 'avatar-box';
-        avatarBox.append(buildAvatarSvg(entry.managerName));
-
-        const info = document.createElement('div');
-        const mgrEl = document.createElement('p');
-        mgrEl.className = 'shame-manager';
-        mgrEl.textContent = String(entry.managerName || 'MANAGER').toUpperCase();
-        const subEl = document.createElement('p');
-        subEl.className = 'shame-sub';
-        subEl.textContent = `${entry.teamName || 'neev pl'} • GW ${entry.gw || state.fplData.current_gw}`;
-        info.append(mgrEl, subEl);
-
-        avatarRow.append(avatarBox, info);
-
-        const spiceTag = document.createElement('span');
-        spiceTag.className = `spice-tag ${spice}`;
-        spiceTag.textContent = spice;
-
-        top.append(avatarRow, spiceTag);
-
-        const desc = document.createElement('p');
-        desc.className = 'shame-desc';
-        desc.textContent = entry.description || '';
-
-        const footer = document.createElement('footer');
-        footer.className = 'card-footer';
-
-        const statusLabel = document.createElement('span');
-        statusLabel.className = `status-label ${isDone ? 'status-completed' : 'status-pending'}`;
-        statusLabel.textContent = isDone ? '[COMPLETED]' : '[PENDING]';
-
-        const toggleBtn = document.createElement('button');
-        toggleBtn.type = 'button';
-        toggleBtn.setAttribute('aria-pressed', String(isDone));
-        toggleBtn.className = `btn-arcade btn-sm ${isDone ? 'btn-gold' : 'btn-cobalt'}`;
-        toggleBtn.textContent = isDone ? 'COMPLETED ✓' : 'MARK COMPLETED';
-        // In Firestore mode, COMPLETED is terminal for non-admins; admins or local mode can toggle both ways
-        if (state.firestoreReady && isDone && !isAdminUser) {
-          toggleBtn.disabled = true;
-          toggleBtn.title = 'Completed forfeits are locked in cloud mode (admin override only)';
-        }
-        toggleBtn.addEventListener('click', () => handleToggleForfeitStatus(entry));
-
-        footer.append(statusLabel, toggleBtn);
-        card.append(top, desc, footer);
-        grid.append(card);
-      });
+      if (state.shameFilter === 'ALL' || state.shameFilter === 'COMPLETED') {
+        renderShameSubsection(container, {
+          variant: 'completed',
+          heading: 'COMPLETED (DONE)',
+          emptyText: 'No completed forfeits logged yet.',
+          items: completedItems,
+        });
+      }
     }
 
     function renderVotingPanel() {
-      const gw = state.fplData.current_gw || 15;
+      const gw = state.fplData.current_gw;
       const lowest = getLowestGwManager();
-      const locked = Boolean(state.lockedWinnerId);
+      const actorId = state.user ? state.user.uid : 'local-player';
 
-      document.getElementById('voting-heading').textContent = `GW ${gw} FORFEIT VOTING COUNTER`;
-      document.getElementById('voting-subtitle').textContent =
-        `Vote on ${lowest.player_name}'s GW ${gw} punishment. Highest Vote Meter wins when locked.`;
+      document.getElementById('voting-heading').textContent = gw
+        ? `GW ${gw} FORFEIT VOTING COUNTER`
+        : 'FORFEIT VOTING COUNTER';
+      document.getElementById('voting-subtitle').textContent = lowest
+        ? `Submit forfeit ideas and vote/unvote on ${lowest.player_name}'s GW ${gw || '--'} punishment via the Vote Meter.`
+        : 'Submit forfeit ideas (with optional Reel/Shorts link) and vote/unvote on the Vote Meter.';
 
-      const addBtn = document.getElementById('toggle-ballot-form-btn');
-      const lockBtn = document.getElementById('lock-winner-btn');
-      const resetBtn = document.getElementById('reset-ballot-btn');
       const toastEl = document.getElementById('vote-toast');
-
-      addBtn.disabled = locked;
-      lockBtn.disabled = locked || state.ballots.length === 0;
-      lockBtn.textContent = locked ? 'WINNER LOCKED' : 'LOCK WINNER & ASSIGN';
-
-      const isAdminUser = Boolean(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
-      resetBtn.classList.toggle('hidden', !locked || (state.firestoreReady && !isAdminUser));
-
       const grid = document.getElementById('ballot-grid');
       grid.replaceChildren();
 
@@ -2541,34 +3161,29 @@
 
         const p1 = document.createElement('p');
         p1.className = 'section-title';
-        p1.textContent = 'BALLOT BOX IS EMPTY';
+        p1.textContent = 'NO FORFEITS ON BALLOT YET';
 
         const p2 = document.createElement('p');
         p2.className = 'section-subtitle';
-        p2.textContent = 'Add a custom forfeit option or load the 3 starter arcade punishments.';
+        p2.textContent = 'Tap + ADD FORFEIT above to submit your own punishment idea for league friends to vote on.';
 
-        const seedBtn = document.createElement('button');
-        seedBtn.type = 'button';
-        seedBtn.className = 'btn-arcade btn-gold btn-sm';
-        seedBtn.textContent = 'LOAD STARTER BALLOTS';
-        seedBtn.addEventListener('click', handleSeedStarterBallots);
-
-        empty.append(p1, p2, seedBtn);
+        empty.append(p1, p2);
         grid.append(empty);
       } else {
         const maxVotes = Math.max(10, ...state.ballots.map((b) => Number(b.votes || 0)));
 
         state.ballots.forEach((ballot) => {
           const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(ballot.spice) ? ballot.spice : 'SPICY';
-          const votes = Number(ballot.votes || 0);
-          const isWinner = state.lockedWinnerId === ballot.id;
+          const voterIds = Array.isArray(ballot.voterIds) ? ballot.voterIds : [];
+          const votes = Number(ballot.votes ?? voterIds.length);
+          const hasVoted = voterIds.includes(actorId);
           const filledSegments =
             maxVotes <= 10
               ? Math.min(10, votes)
               : Math.min(10, Math.max(votes > 0 ? 1 : 0, Math.round((votes / maxVotes) * 10)));
 
           const card = document.createElement('article');
-          card.className = `ballot-card spice-${spice} pixel-shadow-lg ${isWinner ? 'winner-locked' : ''}`;
+          card.className = `ballot-card spice-${spice} pixel-shadow-lg`;
 
           const top = document.createElement('div');
           const header = document.createElement('header');
@@ -2589,6 +3204,14 @@
 
           top.append(header, desc);
 
+          const watchReelBtn = buildReelLinkButton(ballot.proofUrl, 'WATCH REEL >>');
+          if (watchReelBtn) {
+            const proofWrap = document.createElement('div');
+            proofWrap.className = 'proof-bar';
+            proofWrap.append(watchReelBtn);
+            top.append(proofWrap);
+          }
+
           const meterWrap = document.createElement('div');
           meterWrap.className = 'meter-section';
 
@@ -2597,7 +3220,7 @@
 
           const meterLabel = document.createElement('span');
           meterLabel.className = 'meter-label';
-          meterLabel.textContent = isWinner ? 'VOTE METER ★' : 'VOTE METER';
+          meterLabel.textContent = hasVoted ? 'VOTE METER (VOTED)' : 'VOTE METER';
 
           const countEl = document.createElement('span');
           countEl.className = 'vote-count';
@@ -2617,11 +3240,11 @@
 
           const voteBtn = document.createElement('button');
           voteBtn.type = 'button';
-          voteBtn.disabled = locked;
-          voteBtn.className = `btn-arcade ${locked ? 'btn-cobalt' : 'btn-blue'}`;
+          voteBtn.setAttribute('aria-pressed', String(hasVoted));
+          voteBtn.className = `btn-arcade ${hasVoted ? 'btn-voted' : 'btn-blue'}`;
           voteBtn.style.width = '100%';
-          voteBtn.textContent = isWinner ? 'WINNER ASSIGNED ★' : '+1 VOTE';
-          voteBtn.addEventListener('click', () => handleCastVote(ballot));
+          voteBtn.textContent = hasVoted ? 'UNVOTE (-1)' : '+1 VOTE';
+          voteBtn.addEventListener('click', () => handleToggleVote(ballot));
 
           meterWrap.append(meterHeader, meterBar, voteBtn);
           card.append(top, meterWrap);
@@ -2629,12 +3252,381 @@
         });
       }
 
-      const winnerObj = state.ballots.find((b) => b.id === state.lockedWinnerId);
-      if (winnerObj) {
-        toastEl.textContent = `LOCKED: "${winnerObj.title}" (${winnerObj.votes} VOTES) ASSIGNED TO ${String(lowest.player_name).toUpperCase()} IN HALL OF SHAME!`;
+      if (state.voteBannerMsg) {
+        toastEl.textContent = state.voteBannerMsg;
         toastEl.classList.remove('hidden');
       } else {
         toastEl.classList.add('hidden');
+      }
+    }
+
+    function renderAdminPanel() {
+      if (!state.isAdmin) return;
+
+      const adminToast = document.getElementById('admin-toast');
+      if (state.adminBannerMsg) {
+        adminToast.textContent = state.adminBannerMsg;
+        adminToast.classList.remove('hidden');
+      } else {
+        adminToast.classList.add('hidden');
+      }
+
+      // 1. Ballot & Gameweek Controls
+      const lowest = getLowestGwManager();
+      const gw = state.fplData.current_gw || 15;
+      const summaryEl = document.getElementById('admin-ballot-summary');
+      const selectEl = document.getElementById('admin-lock-manager-select');
+      const lockBtn = document.getElementById('admin-lock-winner-btn');
+      const resetBtn = document.getElementById('admin-reset-ballot-btn');
+      const ballotListEl = document.getElementById('admin-ballot-list');
+
+      const roster = getLeagueRoster();
+      const prevSelected = selectEl.value;
+      selectEl.replaceChildren();
+      roster.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = `${m.playerName}|||${m.teamName}`;
+        const isDanger = lowest && lowest.player_name.toLowerCase() === m.playerName.toLowerCase();
+        opt.textContent = isDanger
+          ? `${m.playerName} (${m.teamName}) — GW ${gw} Danger Zone (${m.eventTotal ?? 0} pts)`
+          : `${m.playerName} (${m.teamName})`;
+        selectEl.append(opt);
+      });
+
+      if (prevSelected && Array.from(selectEl.options).some((o) => o.value === prevSelected)) {
+        selectEl.value = prevSelected;
+      } else if (lowest) {
+        const dangerVal = `${lowest.player_name}|||${lowest.entry_name || 'neev pl'}`;
+        if (Array.from(selectEl.options).some((o) => o.value === dangerVal)) {
+          selectEl.value = dangerVal;
+        }
+      }
+
+      lockBtn.disabled = state.ballots.length === 0;
+      resetBtn.disabled = state.ballots.length === 0;
+
+      if (state.ballots.length === 0) {
+        summaryEl.textContent = `Active GW ${gw} Ballot: 0 options submitted.`;
+      } else {
+        const leader = state.ballots.reduce((best, curr) =>
+          Number(curr.votes || 0) > Number(best.votes || 0) ? curr : best
+        );
+        summaryEl.textContent = `Active GW ${gw} Ballot: ${state.ballots.length} option(s). Current leader: "${leader.title}" (${Number(leader.votes || 0)} votes).`;
+      }
+
+      ballotListEl.replaceChildren();
+      if (state.ballots.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'section-subtitle';
+        emptyMsg.textContent = 'No active ballot options right now.';
+        ballotListEl.append(emptyMsg);
+      } else {
+        state.ballots.forEach((b) => {
+          const row = document.createElement('div');
+          row.className = 'admin-row';
+
+          const info = document.createElement('div');
+          info.className = 'admin-row-info';
+
+          const title = document.createElement('p');
+          title.className = 'admin-row-title';
+          title.textContent = `${String(b.title || 'FORFEIT').toUpperCase()} • ${b.spice || 'SPICY'} • ${Number(b.votes || 0)} VOTES`;
+
+          const sub = document.createElement('p');
+          sub.className = 'admin-row-sub';
+          sub.textContent = b.description || '';
+
+          info.append(title, sub);
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-row-actions';
+
+          const watchBtn = buildReelLinkButton(b.proofUrl, 'WATCH REEL >>');
+          if (watchBtn) actions.append(watchBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-arcade btn-red btn-sm';
+          delBtn.textContent = 'DELETE';
+          delBtn.addEventListener('click', () => handleAdminDeleteBallot(b.id));
+          actions.append(delBtn);
+
+          row.append(info, actions);
+          ballotListEl.append(row);
+        });
+      }
+
+      // 2. Forfeit Log Manager
+      const forfeitListEl = document.getElementById('admin-forfeit-list');
+      forfeitListEl.replaceChildren();
+
+      if (state.forfeits.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'section-subtitle';
+        emptyMsg.textContent = 'No forfeit records in the log.';
+        forfeitListEl.append(emptyMsg);
+      } else {
+        state.forfeits.forEach((entry) => {
+          const isEditing = state.adminEditingForfeitId === entry.id;
+          const isConfirmDel = state.confirmDeleteForfeitId === entry.id;
+          const isDone = entry.status === 'COMPLETED';
+          const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(entry.spice) ? entry.spice : 'SPICY';
+
+          const wrap = document.createElement('div');
+          wrap.className = 'admin-row';
+          wrap.style.flexDirection = 'column';
+          wrap.style.alignItems = 'stretch';
+
+          const topLine = document.createElement('div');
+          topLine.style.display = 'flex';
+          topLine.style.flexWrap = 'wrap';
+          topLine.style.justifyContent = 'space-between';
+          topLine.style.alignItems = 'center';
+          topLine.style.gap = '10px';
+
+          const info = document.createElement('div');
+          info.className = 'admin-row-info';
+
+          const title = document.createElement('p');
+          title.className = 'admin-row-title';
+          title.textContent = `${String(entry.managerName || 'MANAGER').toUpperCase()} (${entry.teamName || 'neev pl'}) • GW ${entry.gw || '--'} • ${spice} • ${isDone ? '[COMPLETED]' : '[PENDING]'}`;
+
+          const sub = document.createElement('p');
+          sub.className = 'admin-row-sub';
+          sub.textContent = entry.description || '';
+
+          info.append(title, sub);
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-row-actions';
+
+          const watchBtn = buildReelLinkButton(entry.proofUrl, 'WATCH REEL PROOF >>');
+          if (watchBtn) actions.append(watchBtn);
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-arcade btn-cobalt btn-sm';
+          editBtn.textContent = isEditing ? 'CLOSE EDIT' : 'EDIT';
+          editBtn.addEventListener('click', () => {
+            state.confirmDeleteForfeitId = null;
+            state.adminEditingForfeitId = isEditing ? null : entry.id;
+            renderAdminPanel();
+          });
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = `btn-arcade btn-sm ${isDone ? 'btn-violet' : 'btn-gold'}`;
+          toggleBtn.textContent = isDone ? 'SET PENDING' : 'MARK COMPLETED';
+          toggleBtn.addEventListener('click', () => handleAdminToggleForfeitStatus(entry));
+
+          actions.append(editBtn, toggleBtn);
+
+          if (isConfirmDel) {
+            const confirmBtn = document.createElement('button');
+            confirmBtn.type = 'button';
+            confirmBtn.className = 'btn-arcade btn-red btn-sm';
+            confirmBtn.textContent = 'CONFIRM DELETE?';
+            confirmBtn.addEventListener('click', () => handleAdminDeleteForfeit(entry.id));
+
+            const cancelDelBtn = document.createElement('button');
+            cancelDelBtn.type = 'button';
+            cancelDelBtn.className = 'btn-arcade btn-cobalt btn-sm';
+            cancelDelBtn.textContent = 'CANCEL';
+            cancelDelBtn.addEventListener('click', () => {
+              state.confirmDeleteForfeitId = null;
+              renderAdminPanel();
+            });
+            actions.append(confirmBtn, cancelDelBtn);
+          } else {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-arcade btn-red btn-sm';
+            delBtn.textContent = 'DELETE';
+            delBtn.addEventListener('click', () => {
+              state.adminEditingForfeitId = null;
+              state.confirmDeleteForfeitId = entry.id;
+              renderAdminPanel();
+            });
+            actions.append(delBtn);
+          }
+
+          topLine.append(info, actions);
+          wrap.append(topLine);
+
+          if (isEditing) {
+            const editForm = document.createElement('form');
+            editForm.className = 'inline-edit-box';
+            editForm.noValidate = true;
+
+            const grid = document.createElement('div');
+            grid.className = 'form-grid';
+
+            const makeField = (spanClass, labelText, inputEl) => {
+              const f = document.createElement('div');
+              f.className = `field ${spanClass}`;
+              const l = document.createElement('label');
+              l.textContent = labelText;
+              f.append(l, inputEl);
+              return f;
+            };
+
+            const mgrInp = document.createElement('input');
+            mgrInp.className = 'arcade-input';
+            mgrInp.type = 'text';
+            mgrInp.maxLength = 80;
+            mgrInp.value = entry.managerName || '';
+            mgrInp.setAttribute('list', 'league-managers-datalist');
+
+            const teamInp = document.createElement('input');
+            teamInp.className = 'arcade-input';
+            teamInp.type = 'text';
+            teamInp.maxLength = 80;
+            teamInp.value = entry.teamName || 'neev pl';
+
+            const gwInp = document.createElement('input');
+            gwInp.className = 'arcade-input';
+            gwInp.type = 'number';
+            gwInp.min = '1';
+            gwInp.max = '38';
+            gwInp.value = String(entry.gw || gw);
+
+            const spiceSel = document.createElement('select');
+            spiceSel.className = 'arcade-select';
+            ['MILD', 'SPICY', 'BRUTAL'].forEach((lvl) => {
+              const o = document.createElement('option');
+              o.value = lvl;
+              o.textContent = lvl;
+              o.selected = lvl === spice;
+              spiceSel.append(o);
+            });
+
+            const statusSel = document.createElement('select');
+            statusSel.className = 'arcade-select';
+            ['PENDING', 'COMPLETED'].forEach((st) => {
+              const o = document.createElement('option');
+              o.value = st;
+              o.textContent = st;
+              o.selected = st === (isDone ? 'COMPLETED' : 'PENDING');
+              statusSel.append(o);
+            });
+
+            const descInp = document.createElement('input');
+            descInp.className = 'arcade-input';
+            descInp.type = 'text';
+            descInp.maxLength = 400;
+            descInp.value = entry.description || '';
+
+            const proofInp = document.createElement('input');
+            proofInp.className = 'arcade-input';
+            proofInp.type = 'url';
+            proofInp.maxLength = 300;
+            proofInp.value = entry.proofUrl || '';
+            proofInp.placeholder = 'https://www.instagram.com/reel/... or https://youtube.com/shorts/...';
+
+            grid.append(
+              makeField('col-span-4', 'MANAGER NAME', mgrInp),
+              makeField('col-span-4', 'TEAM NAME', teamInp),
+              makeField('col-span-2', 'GW', gwInp),
+              makeField('col-span-2', 'SPICE', spiceSel),
+              makeField('col-span-3', 'STATUS', statusSel),
+              makeField('col-span-9', 'FORFEIT DESCRIPTION', descInp),
+              makeField('col-span-12', 'REEL / SHORTS PROOF URL (OPTIONAL)', proofInp)
+            );
+
+            const errP = document.createElement('p');
+            errP.className = 'form-error hidden';
+
+            const editActions = document.createElement('div');
+            editActions.className = 'inline-edit-actions';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn-arcade btn-cobalt btn-sm';
+            cancelBtn.textContent = 'CANCEL';
+            cancelBtn.addEventListener('click', () => {
+              state.adminEditingForfeitId = null;
+              renderAdminPanel();
+            });
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'submit';
+            saveBtn.className = 'btn-arcade btn-gold btn-sm';
+            saveBtn.textContent = 'SAVE CHANGES';
+
+            editActions.append(cancelBtn, saveBtn);
+            editForm.append(grid, errP, editActions);
+
+            editForm.addEventListener('submit', async (ev) => {
+              ev.preventDefault();
+              const nextManager = mgrInp.value.trim().slice(0, 80);
+              const nextTeam = teamInp.value.trim().slice(0, 80) || 'neev pl';
+              const nextDesc = descInp.value.trim().slice(0, 400);
+              const nextGw = Math.min(38, Math.max(1, parseInt(gwInp.value, 10) || entry.gw || gw));
+              const nextSpice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSel.value) ? spiceSel.value : spice;
+              const nextStatus = statusSel.value === 'COMPLETED' ? 'COMPLETED' : 'PENDING';
+              const proofCheck = validateProofUrl(proofInp.value);
+
+              if (!nextManager || !nextDesc) {
+                errP.textContent = 'MANAGER NAME AND DESCRIPTION ARE REQUIRED.';
+                errP.classList.remove('hidden');
+                return;
+              }
+              if (!proofCheck.valid) {
+                errP.textContent = proofCheck.error;
+                errP.classList.remove('hidden');
+                return;
+              }
+              errP.classList.add('hidden');
+              await handleAdminSaveForfeitEdit(entry, {
+                managerName: nextManager,
+                teamName: nextTeam,
+                gw: nextGw,
+                spice: nextSpice,
+                status: nextStatus,
+                description: nextDesc,
+                proofUrl: proofCheck.normalized,
+              });
+            });
+
+            wrap.append(editForm);
+          }
+
+          forfeitListEl.append(wrap);
+        });
+      }
+
+      // 3. Signed-In League Members
+      const membersCountEl = document.getElementById('admin-members-count');
+      const membersTbody = document.getElementById('admin-members-tbody');
+      membersCountEl.textContent = `${state.members.length} ${state.members.length === 1 ? 'MEMBER' : 'MEMBERS'}`;
+      membersTbody.replaceChildren();
+
+      if (state.members.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = 'No signed-in members recorded yet.';
+        tr.append(td);
+        membersTbody.append(tr);
+      } else {
+        state.members.forEach((m) => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.textContent = m.displayName || 'League Manager';
+
+          const tdRole = document.createElement('td');
+          const isSelfAdmin = state.user && m.userId === state.user.uid && state.isAdmin;
+          tdRole.textContent = isSelfAdmin ? 'ADMIN' : String(m.role || 'member').toUpperCase();
+
+          const tdJoined = document.createElement('td');
+          const joinedDate = m.joinedAt && typeof m.joinedAt.toDate === 'function'
+            ? m.joinedAt.toDate().toISOString()
+            : m.joinedAt || '';
+          tdJoined.textContent = joinedDate ? formatDateLabel(joinedDate) : 'Active';
+
+          tr.append(tdName, tdRole, tdJoined);
+          membersTbody.append(tr);
+        });
       }
     }
 
@@ -2662,15 +3654,20 @@
     }
 
     function switchTab(tabId) {
-      state.activeTab = tabId;
+      const safeTab = tabId === 'admin' && !state.isAdmin ? 'main' : tabId;
+      state.activeTab = safeTab;
       document.querySelectorAll('[role="tab"]').forEach((tab) => {
-        const active = tab.dataset.tab === tabId;
+        const active = tab.dataset.tab === safeTab;
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
       });
-      document.getElementById('panel-main').classList.toggle('hidden', tabId !== 'main');
-      document.getElementById('panel-shame').classList.toggle('hidden', tabId !== 'shame');
-      document.getElementById('panel-voting').classList.toggle('hidden', tabId !== 'voting');
+      document.getElementById('panel-main').classList.toggle('hidden', safeTab !== 'main');
+      document.getElementById('panel-shame').classList.toggle('hidden', safeTab !== 'shame');
+      document.getElementById('panel-voting').classList.toggle('hidden', safeTab !== 'voting');
+      document.getElementById('panel-admin').classList.toggle('hidden', safeTab !== 'admin' || !state.isAdmin);
+      if (safeTab === 'admin' && state.isAdmin) {
+        renderAdminPanel();
+      }
       closeSideMenu();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2689,30 +3686,282 @@
       }
     }
 
-    async function handleAssignForfeit(e) {
-      e.preventDefault();
-      const errEl = document.getElementById('assign-form-error');
-      const mgrInput = document.getElementById('shame-manager-input');
-      const gwInput = document.getElementById('shame-gw-input');
-      const spiceSelect = document.getElementById('shame-spice-select');
-      const descInput = document.getElementById('shame-desc-input');
+    async function handleMemberCompleteForfeit(entry, proofUrl) {
+      const check = validateProofUrl(proofUrl);
+      if (!check.valid) return;
+      const finalProof = check.normalized || (validateProofUrl(entry.proofUrl).normalized || '');
+      state.completingForfeitId = null;
 
-      const managerName = mgrInput.value.trim().slice(0, 80);
-      const description = descInput.value.trim().slice(0, 400);
-      const gw = Math.min(38, Math.max(1, parseInt(gwInput.value, 10) || state.fplData.current_gw || 15));
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/forfeits/${entry.id}`;
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', entry.id), {
+            status: 'COMPLETED',
+            proofUrl: finalProof,
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, docPath);
+        }
+      } else {
+        state.forfeits = state.forfeits.map((item) =>
+          item.id === entry.id ? { ...item, status: 'COMPLETED', proofUrl: finalProof } : item
+        );
+        saveLocalState();
+        renderShamePanel();
+        updateTabCounts();
+      }
+    }
+
+    async function handleMemberAttachProof(entry, proofUrl) {
+      const check = validateProofUrl(proofUrl);
+      if (!check.valid || !check.normalized) return;
+      state.attachingProofId = null;
+
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/forfeits/${entry.id}`;
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', entry.id), {
+            proofUrl: check.normalized,
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, docPath);
+        }
+      } else {
+        state.forfeits = state.forfeits.map((item) =>
+          item.id === entry.id ? { ...item, proofUrl: check.normalized } : item
+        );
+        saveLocalState();
+        renderShamePanel();
+      }
+    }
+
+    async function handleAddBallot(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('ballot-form-error');
+      const titleInput = document.getElementById('ballot-title-input');
+      const descInput = document.getElementById('ballot-desc-input');
+      const spiceSelect = document.getElementById('ballot-spice-select');
+      const proofInput = document.getElementById('ballot-proof-input');
+
+      const title = titleInput.value.trim().toUpperCase().slice(0, 80);
+      const description =
+        descInput.value.trim().slice(0, 400) ||
+        'League-voted punishment to be completed before the next Gameweek deadline.';
       const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSelect.value) ? spiceSelect.value : 'SPICY';
+      const proofCheck = validateProofUrl(proofInput.value);
+
+      if (!title) {
+        errEl.textContent = 'ENTER A FORFEIT TITLE FIRST.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!proofCheck.valid) {
+        errEl.textContent = proofCheck.error;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      state.voteBannerMsg = '';
+
+      const newId = makeDocId('ballot');
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/ballots/${newId}`;
+        try {
+          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', newId), {
+            leagueId: LEAGUE_ID,
+            title,
+            description,
+            spice,
+            proofUrl: proofCheck.normalized,
+            votes: 1,
+            voterIds: [state.user.uid],
+            status: 'OPEN',
+            createdBy: state.user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, docPath);
+        }
+      } else {
+        state.ballots.push({
+          id: newId,
+          title,
+          description,
+          spice,
+          proofUrl: proofCheck.normalized,
+          votes: 1,
+          voterIds: ['local-player'],
+          status: 'OPEN',
+        });
+        saveLocalState();
+        renderVotingPanel();
+      }
+
+      titleInput.value = '';
+      descInput.value = '';
+      proofInput.value = '';
+      document.getElementById('add-ballot-form').classList.add('hidden');
+    }
+
+    async function handleToggleVote(ballot) {
+      const actorId = state.user ? state.user.uid : 'local-player';
+      const currentVoters = Array.isArray(ballot.voterIds) ? [...ballot.voterIds] : [];
+      const hasVoted = currentVoters.includes(actorId);
+
+      if (!hasVoted && currentVoters.length >= 50) return;
+
+      const nextVoterIds = hasVoted
+        ? currentVoters.filter((id) => id !== actorId)
+        : [...currentVoters, actorId];
+      const nextVotes = nextVoterIds.length;
+
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/ballots/${ballot.id}`;
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', ballot.id), {
+            voterIds: nextVoterIds,
+            votes: nextVotes,
+            updatedAt: serverTimestamp(),
+          });
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, docPath);
+        }
+      } else {
+        state.ballots = state.ballots.map((b) =>
+          b.id === ballot.id ? { ...b, voterIds: nextVoterIds, votes: nextVotes } : b
+        );
+        state.ballots.sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
+        saveLocalState();
+        renderVotingPanel();
+      }
+    }
+
+    // =========================================================================
+    // 7B. ADMIN-ONLY MODERATION HANDLERS
+    // =========================================================================
+    async function clearAllBallotDocsInCloud() {
+      if (!state.ballots.length) return;
+      const batch = writeBatch(db);
+      state.ballots.forEach((b) => {
+        batch.delete(doc(db, 'leagues', LEAGUE_ID, 'ballots', b.id));
+      });
+      await batch.commit();
+    }
+
+    async function handleAdminLockWinner() {
+      if (!state.isAdmin || state.ballots.length === 0) return;
+
+      const winner = state.ballots.reduce((best, curr) =>
+        Number(curr.votes || 0) > Number(best.votes || 0) ? curr : best
+      );
+      const selectEl = document.getElementById('admin-lock-manager-select');
+      const [selectedName, selectedTeam] = String(selectEl.value || '').split('|||');
+      const lowest = getLowestGwManager();
+      const targetName = (selectedName || lowest?.player_name || 'Lowest GW Scorer').slice(0, 80);
+      const targetTeam = (selectedTeam || lowest?.entry_name || 'neev pl').slice(0, 80);
+      const gw = state.fplData.current_gw || 15;
+      const forfeitDesc = `${winner.title}: ${winner.description}`.slice(0, 400);
+      const winnerProof = validateProofUrl(winner.proofUrl).normalized || '';
+      const newForfeitId = makeDocId(`forfeit_gw${gw}`);
+      const winnerVotes = Number(winner.votes || 0);
+
+      const bannerMsg =
+        `LOCKED: "${winner.title}" (${winnerVotes} ${winnerVotes === 1 ? 'VOTE' : 'VOTES'}) ASSIGNED TO ${targetName.toUpperCase()} IN HALL OF SHAME! BALLOT WIPED FOR NEXT GW.`;
+      state.voteBannerMsg = bannerMsg;
+      state.adminBannerMsg = bannerMsg;
+
+      if (state.firestoreReady && state.user) {
+        try {
+          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', newForfeitId), {
+            leagueId: LEAGUE_ID,
+            managerName: targetName,
+            teamName: targetTeam,
+            gw,
+            spice: ['MILD', 'SPICY', 'BRUTAL'].includes(winner.spice) ? winner.spice : 'SPICY',
+            description: forfeitDesc,
+            status: 'PENDING',
+            proofUrl: winnerProof,
+            createdBy: state.user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+          await clearAllBallotDocsInCloud();
+          renderVotingPanel();
+          renderAdminPanel();
+        } catch (err) {
+          handleFirestoreError(err, OperationType.WRITE, `leagues/${LEAGUE_ID}/forfeits/${newForfeitId}`);
+        }
+      }
+    }
+
+    async function handleAdminResetBallot() {
+      if (!state.isAdmin || state.ballots.length === 0) return;
+      state.voteBannerMsg = 'BALLOT WIPED FOR NEXT GAMEWEEK BY ADMIN!';
+      state.adminBannerMsg = 'ACTIVE BALLOT WIPED CLEAN FOR THE NEXT GAMEWEEK.';
+
+      if (state.firestoreReady && state.user) {
+        try {
+          await clearAllBallotDocsInCloud();
+          renderVotingPanel();
+          renderAdminPanel();
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, `leagues/${LEAGUE_ID}/ballots`);
+        }
+      }
+    }
+
+    async function handleAdminDeleteBallot(ballotId) {
+      if (!state.isAdmin || !ballotId) return;
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/ballots/${ballotId}`;
+        try {
+          await deleteDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', ballotId));
+          state.adminBannerMsg = 'REMOVED BALLOT OPTION.';
+          renderAdminPanel();
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, docPath);
+        }
+      }
+    }
+
+    async function handleAdminAddForfeit(e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const errEl = document.getElementById('admin-forfeit-form-error');
+      const mgrInp = document.getElementById('admin-forfeit-manager');
+      const gwInp = document.getElementById('admin-forfeit-gw');
+      const spiceSel = document.getElementById('admin-forfeit-spice');
+      const statusSel = document.getElementById('admin-forfeit-status');
+      const descInp = document.getElementById('admin-forfeit-desc');
+      const proofInp = document.getElementById('admin-forfeit-proof');
+
+      const managerName = mgrInp.value.trim().slice(0, 80);
+      const description = descInp.value.trim().slice(0, 400);
+      const gw = Math.min(38, Math.max(1, parseInt(gwInp.value, 10) || state.fplData.current_gw || 15));
+      const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSel.value) ? spiceSel.value : 'SPICY';
+      const status = statusSel.value === 'COMPLETED' ? 'COMPLETED' : 'PENDING';
+      const proofCheck = validateProofUrl(proofInp.value);
 
       if (!managerName || !description) {
         errEl.textContent = 'ENTER BOTH MANAGER NAME AND FORFEIT DESCRIPTION.';
         errEl.classList.remove('hidden');
         return;
       }
+      if (!proofCheck.valid) {
+        errEl.textContent = proofCheck.error;
+        errEl.classList.remove('hidden');
+        return;
+      }
       errEl.classList.add('hidden');
 
-      const matched = (state.fplData.standings || []).find(
-        (s) => s.player_name.toLowerCase() === managerName.toLowerCase()
+      const matched = getLeagueRoster().find(
+        (m) => m.playerName.toLowerCase() === managerName.toLowerCase()
       );
-      const teamName = (matched?.entry_name || 'neev pl').slice(0, 80);
+      const teamName = (matched?.teamName || 'neev pl').slice(0, 80);
       const newId = makeDocId('forfeit');
 
       if (state.firestoreReady && state.user) {
@@ -2725,27 +3974,51 @@
             gw,
             spice,
             description,
-            status: 'PENDING',
+            status,
+            proofUrl: proofCheck.normalized,
             createdBy: state.user.uid,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
           });
+          state.adminBannerMsg = `ADDED FORFEIT RECORD FOR ${managerName.toUpperCase()}.`;
+          renderAdminPanel();
         } catch (err) {
           handleFirestoreError(err, OperationType.CREATE, docPath);
         }
-      } else {
-        state.forfeits.unshift({ id: newId, managerName, teamName, gw, spice, description, status: 'PENDING' });
-        saveLocalState();
-        renderShamePanel();
-        updateTabCounts();
       }
 
-      mgrInput.value = '';
-      descInput.value = '';
-      document.getElementById('assign-forfeit-form').classList.add('hidden');
+      mgrInp.value = '';
+      descInp.value = '';
+      proofInp.value = '';
     }
 
-    async function handleToggleForfeitStatus(entry) {
+    async function handleAdminSaveForfeitEdit(entry, updates) {
+      if (!state.isAdmin) return;
+      state.adminEditingForfeitId = null;
+
+      if (state.firestoreReady && state.user) {
+        const docPath = `leagues/${LEAGUE_ID}/forfeits/${entry.id}`;
+        try {
+          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', entry.id), {
+            managerName: updates.managerName,
+            teamName: updates.teamName,
+            gw: updates.gw,
+            spice: updates.spice,
+            status: updates.status,
+            description: updates.description,
+            proofUrl: updates.proofUrl,
+            updatedAt: serverTimestamp(),
+          });
+          state.adminBannerMsg = `UPDATED FORFEIT RECORD FOR ${updates.managerName.toUpperCase()}.`;
+          renderAdminPanel();
+        } catch (err) {
+          handleFirestoreError(err, OperationType.UPDATE, docPath);
+        }
+      }
+    }
+
+    async function handleAdminToggleForfeitStatus(entry) {
+      if (!state.isAdmin) return;
       const nextStatus = entry.status === 'COMPLETED' ? 'PENDING' : 'COMPLETED';
       if (state.firestoreReady && state.user) {
         const docPath = `leagues/${LEAGUE_ID}/forfeits/${entry.id}`;
@@ -2754,189 +4027,26 @@
             status: nextStatus,
             updatedAt: serverTimestamp(),
           });
+          state.adminBannerMsg = `MARKED ${String(entry.managerName || 'MANAGER').toUpperCase()} AS ${nextStatus}.`;
+          renderAdminPanel();
         } catch (err) {
           handleFirestoreError(err, OperationType.UPDATE, docPath);
         }
-      } else {
-        state.forfeits = state.forfeits.map((item) =>
-          item.id === entry.id ? { ...item, status: nextStatus } : item
-        );
-        saveLocalState();
-        renderShamePanel();
-        updateTabCounts();
       }
     }
 
-    async function handleAddBallot(e) {
-      e.preventDefault();
-      const errEl = document.getElementById('ballot-form-error');
-      const titleInput = document.getElementById('ballot-title-input');
-      const descInput = document.getElementById('ballot-desc-input');
-      const spiceSelect = document.getElementById('ballot-spice-select');
-
-      const title = titleInput.value.trim().toUpperCase().slice(0, 80);
-      const description =
-        descInput.value.trim().slice(0, 400) ||
-        'League-voted punishment to be completed before the next Gameweek deadline.';
-      const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSelect.value) ? spiceSelect.value : 'SPICY';
-
-      if (!title) {
-        errEl.textContent = 'ENTER A FORFEIT TITLE FIRST.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-
-      const newId = makeDocId('ballot');
+    async function handleAdminDeleteForfeit(entryId) {
+      if (!state.isAdmin || !entryId) return;
+      state.confirmDeleteForfeitId = null;
       if (state.firestoreReady && state.user) {
-        const docPath = `leagues/${LEAGUE_ID}/ballots/${newId}`;
+        const docPath = `leagues/${LEAGUE_ID}/forfeits/${entryId}`;
         try {
-          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', newId), {
-            leagueId: LEAGUE_ID,
-            title,
-            description,
-            spice,
-            votes: 1,
-            status: 'OPEN',
-            createdBy: state.user.uid,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
+          await deleteDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', entryId));
+          state.adminBannerMsg = 'DELETED FORFEIT RECORD.';
+          renderAdminPanel();
         } catch (err) {
-          handleFirestoreError(err, OperationType.CREATE, docPath);
+          handleFirestoreError(err, OperationType.DELETE, docPath);
         }
-      } else {
-        state.ballots.push({ id: newId, title, description, spice, votes: 1, status: 'OPEN' });
-        saveLocalState();
-        renderVotingPanel();
-      }
-
-      titleInput.value = '';
-      descInput.value = '';
-      document.getElementById('add-ballot-form').classList.add('hidden');
-    }
-
-    async function handleSeedStarterBallots() {
-      if (state.firestoreReady && state.user) {
-        for (const seed of INITIAL_LOCAL_BALLOTS) {
-          const newId = makeDocId('ballot');
-          const docPath = `leagues/${LEAGUE_ID}/ballots/${newId}`;
-          try {
-            await setDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', newId), {
-              leagueId: LEAGUE_ID,
-              title: seed.title,
-              description: seed.description,
-              spice: seed.spice,
-              votes: 1,
-              status: 'OPEN',
-              createdBy: state.user.uid,
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            });
-          } catch (err) {
-            handleFirestoreError(err, OperationType.CREATE, docPath);
-          }
-        }
-      } else {
-        state.ballots = structuredClone(INITIAL_LOCAL_BALLOTS);
-        saveLocalState();
-        renderVotingPanel();
-      }
-    }
-
-    async function handleCastVote(ballot) {
-      if (state.lockedWinnerId) return;
-      if (state.firestoreReady && state.user) {
-        const docPath = `leagues/${LEAGUE_ID}/ballots/${ballot.id}`;
-        try {
-          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', ballot.id), {
-            votes: increment(1),
-            updatedAt: serverTimestamp(),
-          });
-        } catch (err) {
-          handleFirestoreError(err, OperationType.UPDATE, docPath);
-        }
-      } else {
-        state.ballots = state.ballots.map((b) =>
-          b.id === ballot.id ? { ...b, votes: Number(b.votes || 0) + 1 } : b
-        );
-        saveLocalState();
-        renderVotingPanel();
-      }
-    }
-
-    async function handleLockWinner() {
-      if (state.lockedWinnerId || state.ballots.length === 0) return;
-      const winner = state.ballots.reduce((best, curr) =>
-        Number(curr.votes || 0) > Number(best.votes || 0) ? curr : best
-      );
-      const lowest = getLowestGwManager();
-      const gw = state.fplData.current_gw || 15;
-      const forfeitDesc = `${winner.title}: ${winner.description}`.slice(0, 400);
-      const newForfeitId = makeDocId(`forfeit_gw${gw}`);
-
-      if (state.firestoreReady && state.user) {
-        try {
-          await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', winner.id), {
-            status: 'LOCKED',
-            updatedAt: serverTimestamp(),
-          });
-          await setDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', newForfeitId), {
-            leagueId: LEAGUE_ID,
-            managerName: String(lowest.player_name || 'Lowest Scorer').slice(0, 80),
-            teamName: String(lowest.entry_name || 'neev pl').slice(0, 80),
-            gw,
-            spice: winner.spice,
-            description: forfeitDesc,
-            status: 'PENDING',
-            createdBy: state.user.uid,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
-        } catch (err) {
-          handleFirestoreError(err, OperationType.WRITE, `leagues/${LEAGUE_ID}/ballots/${winner.id}`);
-        }
-      } else {
-        state.lockedWinnerId = winner.id;
-        state.ballots = state.ballots.map((b) =>
-          b.id === winner.id ? { ...b, status: 'LOCKED' } : b
-        );
-        state.forfeits.unshift({
-          id: newForfeitId,
-          managerName: lowest.player_name,
-          teamName: lowest.entry_name,
-          gw,
-          spice: winner.spice,
-          description: forfeitDesc,
-          status: 'PENDING',
-        });
-        saveLocalState();
-        renderVotingPanel();
-        renderShamePanel();
-        updateTabCounts();
-      }
-    }
-
-    async function handleResetBallot() {
-      if (state.firestoreReady && state.user) {
-        const lockedBallots = state.ballots.filter((b) => b.status === 'LOCKED');
-        for (const b of lockedBallots) {
-          const docPath = `leagues/${LEAGUE_ID}/ballots/${b.id}`;
-          try {
-            await updateDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', b.id), {
-              status: 'OPEN',
-              votes: 0,
-              updatedAt: serverTimestamp(),
-            });
-          } catch (err) {
-            handleFirestoreError(err, OperationType.UPDATE, docPath);
-          }
-        }
-      } else {
-        state.lockedWinnerId = null;
-        state.ballots = structuredClone(INITIAL_LOCAL_BALLOTS);
-        saveLocalState();
-        renderVotingPanel();
       }
     }
 
@@ -2979,14 +4089,6 @@
       });
     });
 
-    document.getElementById('toggle-assign-form-btn').addEventListener('click', () => {
-      document.getElementById('assign-forfeit-form').classList.toggle('hidden');
-    });
-    document.getElementById('cancel-assign-btn').addEventListener('click', () => {
-      document.getElementById('assign-forfeit-form').classList.add('hidden');
-    });
-    document.getElementById('assign-forfeit-form').addEventListener('submit', handleAssignForfeit);
-
     document.getElementById('toggle-ballot-form-btn').addEventListener('click', () => {
       document.getElementById('add-ballot-form').classList.toggle('hidden');
     });
@@ -2994,9 +4096,11 @@
       document.getElementById('add-ballot-form').classList.add('hidden');
     });
     document.getElementById('add-ballot-form').addEventListener('submit', handleAddBallot);
+    document.getElementById('voting-admin-jump-btn').addEventListener('click', () => switchTab('admin'));
 
-    document.getElementById('lock-winner-btn').addEventListener('click', handleLockWinner);
-    document.getElementById('reset-ballot-btn').addEventListener('click', handleResetBallot);
+    document.getElementById('admin-lock-winner-btn').addEventListener('click', handleAdminLockWinner);
+    document.getElementById('admin-reset-ballot-btn').addEventListener('click', handleAdminResetBallot);
+    document.getElementById('admin-add-forfeit-form').addEventListener('submit', handleAdminAddForfeit);
 
     renderAll();
     loadLiveFplData();

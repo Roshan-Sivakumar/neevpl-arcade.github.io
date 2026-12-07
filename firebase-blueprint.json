@@ -2,7 +2,7 @@
   "entities": {
     "League": {
       "title": "League",
-      "description": "An FPL league container (e.g., neev pl, ID 2497227).",
+      "description": "An FPL league container (neev pl, ID 2497227).",
       "type": "object",
       "properties": {
         "leagueId": {
@@ -35,7 +35,7 @@
     },
     "LeagueMember": {
       "title": "LeagueMember",
-      "description": "Membership record granting a verified user read/write access to league forfeits and ballots.",
+      "description": "Membership record granting any signed-in verified league member read/write access to league forfeits and ballots.",
       "type": "object",
       "properties": {
         "userId": {
@@ -73,7 +73,7 @@
     },
     "Forfeit": {
       "title": "Forfeit",
-      "description": "Assigned weekly Hall of Shame punishment for a league manager.",
+      "description": "Assigned weekly Hall of Shame punishment for a neev pl manager.",
       "type": "object",
       "properties": {
         "leagueId": {
@@ -115,6 +115,13 @@
           "enum": ["PENDING", "COMPLETED"],
           "description": "Completion state of the assigned forfeit."
         },
+        "proofUrl": {
+          "type": "string",
+          "description": "Optional Instagram Reel or YouTube Shorts proof link.",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^https://((www\\.|m\\.)?instagram\\.com/(reel|reels|p)/[a-zA-Z0-9_\\-/?=&%.]+|(www\\.|m\\.)?youtube\\.com/(shorts|watch)[a-zA-Z0-9_\\-/?=&%.]+|youtu\\.be/[a-zA-Z0-9_\\-/?=&%.]+)$"
+        },
         "createdBy": {
           "type": "string",
           "description": "UID of the user who logged the forfeit.",
@@ -148,7 +155,7 @@
     },
     "BallotOption": {
       "title": "BallotOption",
-      "description": "A candidate forfeit punishment in the interactive voting box.",
+      "description": "A friend-submitted forfeit option in the interactive voting box.",
       "type": "object",
       "properties": {
         "leagueId": {
@@ -177,12 +184,23 @@
         },
         "votes": {
           "type": "integer",
-          "description": "Current cumulative vote count."
+          "description": "Current cumulative vote count matching voterIds length."
+        },
+        "voterIds": {
+          "type": "array",
+          "description": "Bounded list (max 50) of member UIDs who have voted for this option."
         },
         "status": {
           "type": "string",
           "enum": ["OPEN", "LOCKED"],
           "description": "Voting state; LOCKED is terminal once winner is assigned."
+        },
+        "proofUrl": {
+          "type": "string",
+          "description": "Optional Instagram Reel or YouTube Shorts reference/proof link.",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^https://((www\\.|m\\.)?instagram\\.com/(reel|reels|p)/[a-zA-Z0-9_\\-/?=&%.]+|(www\\.|m\\.)?youtube\\.com/(shorts|watch)[a-zA-Z0-9_\\-/?=&%.]+|youtu\\.be/[a-zA-Z0-9_\\-/?=&%.]+)$"
         },
         "createdBy": {
           "type": "string",
@@ -208,6 +226,7 @@
         "description",
         "spice",
         "votes",
+        "voterIds",
         "status",
         "createdBy",
         "createdAt",
@@ -243,7 +262,7 @@
     },
     "/leagues/{leagueId}/ballots/{ballotId}": {
       "schema": { "$ref": "#/entities/BallotOption" },
-      "description": "Forfeit Voting Counter options and vote tallies."
+      "description": "Forfeit Voting Counter options, voterIds, and vote tallies."
     },
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminRecord" },
