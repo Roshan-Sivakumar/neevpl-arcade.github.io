@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T07:15:27.913Z",
+  "updated_at": "2026-12-08T19:41:28.933Z",
   "current_gw": 14,
   "gw_meta": {
     "name": "Gameweek 14",
@@ -216,10 +216,24 @@
   ],
   "news": [
     {
+      "title": "Manchester City say their defence is irrefutable - this is their argument",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c3ly7pge0e7go?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport looks at Manchester City's arguments as the club prepare to appeal against the Premier League's decision to charge them with breaking more than 100 financial rules.",
+      "pubDate": "Tue, 08 Dec 2026 16:11:05 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "The unexpected and surprising details in the 958-page Man City document",
       "link": "https://www.bbc.co.uk/sport/football/articles/ckvg241m46y5o?at_medium=RSS&at_campaign=rss",
       "description": "The independent commission's report into Manchester City's financial breaches stretched over 958 pages - and hidden within it are some startling details.",
       "pubDate": "Mon, 07 Dec 2026 18:37:10 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Speed merchant Mbaye only getting started at Villa",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c68x0711jdylo?at_medium=RSS&at_campaign=rss",
+      "description": "Ibrahim Mbaye has given Aston Villa a tantalising glimpse into the future, but will he be the difference against his former club Paris St-Germain in the Champions League on Tuesday?",
+      "pubDate": "Tue, 08 Dec 2026 08:22:28 GMT",
       "source": "BBC Sport"
     },
     {
@@ -269,20 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/crx20epv4p14o?at_medium=RSS&at_campaign=rss",
       "description": "An element of normality is returning to the Premier League after an extraordinary era of entertainment - but Arsenal's draw at Tottenham proves the Gunners remain the team to beat.",
       "pubDate": "Sun, 06 Dec 2026 21:31:26 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'Brainless and unprofessional' - Dedic sorry for 154 seconds of chaos",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c94gndrd8dmzo?at_medium=RSS&at_campaign=rss",
-      "description": "Amar Dedic endured a nightmare first Tyne-Wear derby after the Newcastle full-back came on as a substitute and conceded a penalty before being sent off.",
-      "pubDate": "Sun, 06 Dec 2026 19:26:15 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Who has made Troy's Premier League team of the week?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwq6ej2d6qmno?at_medium=RSS&at_campaign=rss",
-      "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
-      "pubDate": "Sun, 06 Dec 2026 22:06:07 GMT",
       "source": "BBC Sport"
     }
   ]
