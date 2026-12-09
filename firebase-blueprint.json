@@ -176,20 +176,29 @@
           "type": "string",
           "description": "Short uppercase forfeit option title.",
           "minLength": 1,
-          "maxLength": 80
+          "maxLength": 120
         },
         "description": {
           "type": "string",
           "description": "Detailed description of the proposed punishment.",
-          "minLength": 1,
-          "maxLength": 400
+          "minLength": 0,
+          "maxLength": 500
         },
         "spice": {
+          "type": "string",
+          "enum": ["MILD", "SPICY", "BRUTAL"],
+          "description": "Punishment severity level (legacy alias)."
+        },
+        "spiceLevel": {
           "type": "string",
           "enum": ["MILD", "SPICY", "BRUTAL"],
           "description": "Punishment severity level."
         },
         "votes": {
+          "type": "integer",
+          "description": "Cumulative vote count (legacy alias matching voterIds length)."
+        },
+        "voteCount": {
           "type": "integer",
           "description": "Current cumulative vote count matching voterIds length."
         },
@@ -216,6 +225,12 @@
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
+        "createdByName": {
+          "type": "string",
+          "description": "Display name of the manager who pitched the forfeit option.",
+          "minLength": 0,
+          "maxLength": 80
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -228,16 +243,9 @@
         }
       },
       "required": [
-        "leagueId",
         "title",
         "description",
-        "spice",
-        "votes",
-        "voterIds",
-        "status",
-        "createdBy",
-        "createdAt",
-        "updatedAt"
+        "createdBy"
       ]
     },
     "UserVote": {

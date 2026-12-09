@@ -1250,6 +1250,29 @@
       overflow-wrap: anywhere;
     }
 
+    .ballot-author {
+      margin: 8px 0 0;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      line-height: 1.45;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .btn-with-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-trash-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
     .meter-section {
       display: flex;
       flex-direction: column;
@@ -2207,6 +2230,7 @@
             </div>
           </div>
 
+          <div id="shame-toast" role="status" class="toast-banner pixel-shadow-lg hidden"></div>
           <div id="shame-sections" class="section-stack"></div>
         </section>
 
@@ -2243,7 +2267,7 @@
                   id="ballot-title-input"
                   class="arcade-input"
                   type="text"
-                  maxlength="80"
+                  maxlength="120"
                   placeholder="e.g. ICE BATH CHALLENGE"
                   required
                 />
@@ -2254,7 +2278,7 @@
                   id="ballot-desc-input"
                   class="arcade-input"
                   type="text"
-                  maxlength="400"
+                  maxlength="500"
                   placeholder="Short punishment details..."
                   required
                 />
@@ -2599,6 +2623,8 @@
       attachingProofId: null,
       adminEditingForfeitId: null,
       confirmDeleteForfeitId: null,
+      shameBannerMsg: '',
+      shameToastTimer: null,
       voteBannerMsg: '',
       adminBannerMsg: '',
       fplLoading: true,
@@ -2819,7 +2845,11 @@
               if (seq !== authSequence) return;
               state.isAdmin = adminFlag;
 
-              await ensureLeagueMembership(user);
+              try {
+                await ensureLeagueMembership(user);
+              } catch (memberErr) {
+                console.warn('Non-fatal league membership sync error:', memberErr);
+              }
               if (seq !== authSequence) return;
             } else {
               // Anonymous visitor: strictly read-only real-time sync (no member doc writes)
@@ -2871,7 +2901,8 @@
     async function ensureLeagueMembership(user) {
       const leagueRef = doc(db, 'leagues', LEAGUE_ID);
       const leagueSnap = await getDoc(leagueRef);
-      if (!leagueSnap.exists()) {
+      const isBrandNewLeague = !leagueSnap.exists();
+      if (isBrandNewLeague) {
         await setDoc(leagueRef, {
           leagueId: LEAGUE_ID,
           name: (state.fplData.league?.name || 'neev pl').slice(0, 80),
@@ -2899,8 +2930,8 @@
         });
       }
 
-      // Only admins have create permission on forfeits; seed initial league records once per admin session
-      if (state.isAdmin && !state.adminSeedChecked) {
+      // Seed initial forfeits ONLY on first-ever league initialization so deleted forfeits never resurrect
+      if (isBrandNewLeague && state.isAdmin && !state.adminSeedChecked) {
         state.adminSeedChecked = true;
         await seedInitialLeagueForfeitsInCloud(user);
       }
@@ -2988,7 +3019,7 @@
         (snapshot) => {
           if (seq !== authSequence) return;
           const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-          items.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+          items.sort((a, b) => getBallotVoteCount(b) - getBallotVoteCount(a));
           state.ballots = items;
           markLiveSynced();
           renderVotingPanel();
@@ -4014,9 +4045,116 @@
         footerActions.append(donePill);
       }
 
+      if (state.isAdmin) {
+        const isConfirmDel = state.confirmDeleteForfeitId === entry.id;
+        if (isConfirmDel) {
+          const confirmDelBtn = document.createElement('button');
+          confirmDelBtn.type = 'button';
+          confirmDelBtn.className = 'btn-arcade btn-red btn-sm';
+          confirmDelBtn.textContent = 'CONFIRM DELETE?';
+          confirmDelBtn.addEventListener('click', () => handleAdminDeleteForfeit(entry.id));
+
+          const cancelDelBtn = document.createElement('button');
+          cancelDelBtn.type = 'button';
+          cancelDelBtn.className = 'btn-arcade btn-cobalt btn-sm';
+          cancelDelBtn.textContent = 'CANCEL';
+          cancelDelBtn.addEventListener('click', () => {
+            state.confirmDeleteForfeitId = null;
+            renderShamePanel();
+            if (state.isAdmin) renderAdminPanel();
+          });
+
+          footerActions.append(confirmDelBtn, cancelDelBtn);
+        } else {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-arcade btn-red btn-sm btn-with-icon';
+          delBtn.setAttribute('aria-label', `Delete forfeit for ${entry.managerName || 'manager'}`);
+          delBtn.append(createTrashIconSvg(), document.createTextNode('DELETE'));
+          delBtn.addEventListener('click', () => {
+            state.completingForfeitId = null;
+            state.attachingProofId = null;
+            state.adminEditingForfeitId = null;
+            state.confirmDeleteForfeitId = entry.id;
+            renderShamePanel();
+          });
+          footerActions.append(delBtn);
+        }
+      }
+
       footer.append(statusLabel, footerActions);
       card.append(footer);
       return card;
+    }
+
+    function createTrashIconSvg() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'btn-trash-icon');
+      svg.setAttribute('fill', 'currentColor');
+
+      const rects = [
+        { x: '5', y: '1', width: '6', height: '2' },
+        { x: '2', y: '3', width: '12', height: '2' },
+        { x: '3', y: '6', width: '10', height: '9' },
+      ];
+      rects.forEach((attrs) => {
+        const r = document.createElementNS(svgNS, 'rect');
+        Object.entries(attrs).forEach(([k, v]) => r.setAttribute(k, v));
+        svg.appendChild(r);
+      });
+
+      const cutouts = [
+        { x: '5', y: '8', width: '2', height: '5' },
+        { x: '9', y: '8', width: '2', height: '5' },
+      ];
+      cutouts.forEach((attrs) => {
+        const r = document.createElementNS(svgNS, 'rect');
+        Object.entries(attrs).forEach(([k, v]) => r.setAttribute(k, v));
+        r.setAttribute('fill', '#14172b');
+        svg.appendChild(r);
+      });
+      return svg;
+    }
+
+    function getBallotVoteCount(ballot) {
+      if (!ballot) return 0;
+      const voterLen = Array.isArray(ballot.voterIds) ? ballot.voterIds.length : 0;
+      const raw = ballot.voteCount ?? ballot.votes;
+      const num = Number(raw);
+      return Number.isFinite(num) ? num : voterLen;
+    }
+
+    function getBallotSpice(ballot) {
+      const candidate = ballot?.spiceLevel || ballot?.spice;
+      return ['MILD', 'SPICY', 'BRUTAL'].includes(candidate) ? candidate : 'SPICY';
+    }
+
+    function showShameToast(msg, durationMs = 4000) {
+      if (state.shameToastTimer) {
+        clearTimeout(state.shameToastTimer);
+        state.shameToastTimer = null;
+      }
+      state.shameBannerMsg = msg || '';
+      const toastEl = document.getElementById('shame-toast');
+      if (toastEl) {
+        if (state.shameBannerMsg) {
+          toastEl.textContent = state.shameBannerMsg;
+          toastEl.classList.remove('hidden');
+        } else {
+          toastEl.classList.add('hidden');
+        }
+      }
+      if (state.shameBannerMsg && durationMs > 0) {
+        state.shameToastTimer = setTimeout(() => {
+          state.shameBannerMsg = '';
+          state.shameToastTimer = null;
+          const el = document.getElementById('shame-toast');
+          if (el) el.classList.add('hidden');
+        }, durationMs);
+      }
     }
 
     function renderShameSubsection(container, { variant, heading, emptyText, items }) {
@@ -4099,6 +4237,16 @@
       document.querySelectorAll('[data-shame-filter]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.shameFilter === state.shameFilter);
       });
+
+      const shameToastEl = document.getElementById('shame-toast');
+      if (shameToastEl) {
+        if (state.shameBannerMsg) {
+          shameToastEl.textContent = state.shameBannerMsg;
+          shameToastEl.classList.remove('hidden');
+        } else {
+          shameToastEl.classList.add('hidden');
+        }
+      }
 
       const container = document.getElementById('shame-sections');
       container.replaceChildren();
@@ -4213,12 +4361,12 @@
         empty.append(p1, p2);
         grid.append(empty);
       } else {
-        const maxVotes = Math.max(10, ...state.ballots.map((b) => Number(b.votes || 0)));
+        const maxVotes = Math.max(10, ...state.ballots.map((b) => getBallotVoteCount(b)));
 
         state.ballots.forEach((ballot) => {
-          const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(ballot.spice) ? ballot.spice : 'SPICY';
+          const spice = getBallotSpice(ballot);
           const voterIds = Array.isArray(ballot.voterIds) ? ballot.voterIds : [];
-          const votes = Number(ballot.votes ?? voterIds.length);
+          const votes = getBallotVoteCount(ballot);
           const hasVoted = Boolean(actorId && voterIds.includes(actorId));
           const filledSegments =
             maxVotes <= 10
@@ -4246,6 +4394,13 @@
           desc.textContent = ballot.description || '';
 
           top.append(header, desc);
+
+          if (ballot.createdByName) {
+            const author = document.createElement('p');
+            author.className = 'ballot-author';
+            author.textContent = `PITCHED BY ${String(ballot.createdByName).toUpperCase()}`;
+            top.append(author);
+          }
 
           const watchReelBtn = buildReelLinkButton(ballot.proofUrl, 'WATCH REEL >>');
           if (watchReelBtn) {
@@ -4353,9 +4508,9 @@
         summaryEl.textContent = `Active GW ${gw} Ballot: 0 options submitted.`;
       } else {
         const leader = state.ballots.reduce((best, curr) =>
-          Number(curr.votes || 0) > Number(best.votes || 0) ? curr : best
+          getBallotVoteCount(curr) > getBallotVoteCount(best) ? curr : best
         );
-        summaryEl.textContent = `Active GW ${gw} Ballot: ${state.ballots.length} option(s). Current leader: "${leader.title}" (${Number(leader.votes || 0)} votes).`;
+        summaryEl.textContent = `Active GW ${gw} Ballot: ${state.ballots.length} option(s). Current leader: "${leader.title}" (${getBallotVoteCount(leader)} votes).`;
       }
 
       ballotListEl.replaceChildren();
@@ -4374,7 +4529,7 @@
 
           const title = document.createElement('p');
           title.className = 'admin-row-title';
-          title.textContent = `${String(b.title || 'FORFEIT').toUpperCase()} • ${b.spice || 'SPICY'} • ${Number(b.votes || 0)} VOTES`;
+          title.textContent = `${String(b.title || 'FORFEIT').toUpperCase()} • ${getBallotSpice(b)} • ${getBallotVoteCount(b)} VOTES`;
 
           const sub = document.createElement('p');
           sub.className = 'admin-row-sub';
@@ -4485,8 +4640,8 @@
           } else {
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
-            delBtn.className = 'btn-arcade btn-red btn-sm';
-            delBtn.textContent = 'DELETE';
+            delBtn.className = 'btn-arcade btn-red btn-sm btn-with-icon';
+            delBtn.append(createTrashIconSvg(), document.createTextNode('DELETE'));
             delBtn.addEventListener('click', () => {
               state.adminEditingForfeitId = null;
               state.confirmDeleteForfeitId = entry.id;
@@ -4809,9 +4964,9 @@
       const spiceSelect = document.getElementById('ballot-spice-select');
       const proofInput = document.getElementById('ballot-proof-input');
 
-      const title = titleInput.value.trim().toUpperCase().slice(0, 80);
+      const title = titleInput.value.trim().toUpperCase().slice(0, 120);
       const description =
-        descInput.value.trim().slice(0, 400) ||
+        descInput.value.trim().slice(0, 500) ||
         'League-voted punishment to be completed before the next Gameweek deadline.';
       const spice = ['MILD', 'SPICY', 'BRUTAL'].includes(spiceSelect.value) ? spiceSelect.value : 'SPICY';
       const proofCheck = validateProofUrl(proofInput.value);
@@ -4827,8 +4982,10 @@
         return;
       }
       if (!ensureCloudReady()) {
-        errEl.textContent = state.liveSyncError || 'FIREBASE SYNC NOT CONNECTED YET.';
+        const msg = state.liveSyncError || 'FIREBASE SYNC NOT CONNECTED YET.';
+        errEl.textContent = msg;
         errEl.classList.remove('hidden');
+        showVoteToast(`SUBMIT FAILED: ${msg}`, 5000);
         return;
       }
       errEl.classList.add('hidden');
@@ -4836,17 +4993,21 @@
 
       const newId = makeDocId('ballot');
       const docPath = `leagues/${LEAGUE_ID}/ballots/${newId}`;
+      const createdByName = (state.user.displayName || 'Manager').trim().slice(0, 80) || 'Manager';
       try {
         await setDoc(doc(db, 'leagues', LEAGUE_ID, 'ballots', newId), {
           leagueId: LEAGUE_ID,
           title,
           description,
+          spiceLevel: spice,
           spice,
-          proofUrl: proofCheck.normalized,
+          proofUrl: proofCheck.normalized || '',
+          voteCount: 0,
           votes: 0,
           voterIds: [],
           status: 'OPEN',
           createdBy: state.user.uid,
+          createdByName,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
@@ -4857,8 +5018,10 @@
         showVoteToast(`ADDED "${title}" — CAST YOUR 1 VOTE!`, 4000);
       } catch (err) {
         surfaceFirebaseError(err, OperationType.CREATE, docPath);
-        errEl.textContent = err instanceof Error ? err.message : String(err);
+        const msg = err instanceof Error ? err.message : String(err);
+        errEl.textContent = `FAILED TO SUBMIT FORFEIT: ${msg}`;
         errEl.classList.remove('hidden');
+        showVoteToast(`SUBMIT FAILED: ${msg}`, 6000);
       }
     }
 
@@ -4890,7 +5053,7 @@
           }
 
           const targetData = targetSnap.data();
-          if (targetData.status !== 'OPEN') {
+          if (targetData.status && targetData.status !== 'OPEN') {
             return { action: 'locked' };
           }
 
@@ -4919,15 +5082,17 @@
             const nextVoters = targetVoters.filter((id) => id !== actorId);
             tx.update(targetRef, {
               voterIds: nextVoters,
+              voteCount: nextVoters.length,
               votes: nextVoters.length,
               updatedAt: serverTimestamp(),
             });
             for (const prev of prevBallotSnaps) {
               const pVoters = Array.isArray(prev.data.voterIds) ? prev.data.voterIds : [];
-              if (prev.data.status === 'OPEN' && pVoters.includes(actorId)) {
+              if ((!prev.data.status || prev.data.status === 'OPEN') && pVoters.includes(actorId)) {
                 const cleaned = pVoters.filter((id) => id !== actorId);
                 tx.update(prev.ref, {
                   voterIds: cleaned,
+                  voteCount: cleaned.length,
                   votes: cleaned.length,
                   updatedAt: serverTimestamp(),
                 });
@@ -4947,10 +5112,11 @@
           let movedFromTitle = '';
           for (const prev of prevBallotSnaps) {
             const pVoters = Array.isArray(prev.data.voterIds) ? prev.data.voterIds : [];
-            if (prev.data.status === 'OPEN' && pVoters.includes(actorId)) {
+            if ((!prev.data.status || prev.data.status === 'OPEN') && pVoters.includes(actorId)) {
               const cleaned = pVoters.filter((id) => id !== actorId);
               tx.update(prev.ref, {
                 voterIds: cleaned,
+                voteCount: cleaned.length,
                 votes: cleaned.length,
                 updatedAt: serverTimestamp(),
               });
@@ -4963,6 +5129,7 @@
           const nextTargetVoters = [...targetVoters, actorId];
           tx.update(targetRef, {
             voterIds: nextTargetVoters,
+            voteCount: nextTargetVoters.length,
             votes: nextTargetVoters.length,
             updatedAt: serverTimestamp(),
           });
@@ -4991,6 +5158,7 @@
         }
       } catch (err) {
         surfaceFirebaseError(err, OperationType.UPDATE, txPath);
+        showVoteToast(`VOTE FAILED: ${err instanceof Error ? err.message : String(err)}`, 6000);
       } finally {
         state.voteTxInFlight = false;
         renderVotingPanel();
@@ -5014,7 +5182,7 @@
       if (!ensureCloudReady()) return;
 
       const winner = state.ballots.reduce((best, curr) =>
-        Number(curr.votes || 0) > Number(best.votes || 0) ? curr : best
+        getBallotVoteCount(curr) > getBallotVoteCount(best) ? curr : best
       );
       const selectEl = document.getElementById('admin-lock-manager-select');
       const [selectedName, selectedTeam] = String(selectEl.value || '').split('|||');
@@ -5025,7 +5193,7 @@
       const forfeitDesc = `${winner.title}: ${winner.description}`.slice(0, 400);
       const winnerProof = validateProofUrl(winner.proofUrl).normalized || '';
       const newForfeitId = makeDocId(`forfeit_gw${gw}`);
-      const winnerVotes = Number(winner.votes || 0);
+      const winnerVotes = getBallotVoteCount(winner);
 
       const bannerMsg =
         `LOCKED: "${winner.title}" (${winnerVotes} ${winnerVotes === 1 ? 'VOTE' : 'VOTES'}) ASSIGNED TO ${targetName.toUpperCase()} IN HALL OF SHAME! BALLOT WIPED FOR NEXT GW.`;
@@ -5037,7 +5205,7 @@
           teamName: targetTeam,
           season: DEFAULT_SEASON,
           gw,
-          spice: ['MILD', 'SPICY', 'BRUTAL'].includes(winner.spice) ? winner.spice : 'SPICY',
+          spice: getBallotSpice(winner),
           description: forfeitDesc,
           status: 'PENDING',
           proofUrl: winnerProof,
@@ -5207,16 +5375,28 @@
 
     async function handleAdminDeleteForfeit(entryId) {
       if (!state.isAdmin || !entryId) return;
-      if (!ensureCloudReady()) return;
+      if (!ensureCloudReady()) {
+        showShameToast(`DELETE FAILED: ${state.liveSyncError || 'FIREBASE SYNC NOT CONNECTED YET.'}`, 5000);
+        return;
+      }
 
       state.confirmDeleteForfeitId = null;
       const docPath = `leagues/${LEAGUE_ID}/forfeits/${entryId}`;
       try {
         await deleteDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', entryId));
+        state.forfeits = state.forfeits.filter((f) => f.id !== entryId);
         state.adminBannerMsg = 'DELETED FORFEIT RECORD.';
+        showShameToast('DELETED FORFEIT RECORD.', 4000);
+        renderShamePanel();
         renderAdminPanel();
+        updateTabCounts();
       } catch (err) {
         surfaceFirebaseError(err, OperationType.DELETE, docPath);
+        const msg = err instanceof Error ? err.message : String(err);
+        state.adminBannerMsg = `DELETE FAILED: ${msg}`;
+        showShameToast(`DELETE FAILED: ${msg}`, 6000);
+        renderShamePanel();
+        renderAdminPanel();
       }
     }
 

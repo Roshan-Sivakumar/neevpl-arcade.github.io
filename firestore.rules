@@ -111,27 +111,30 @@ service cloud.firestore {
     }
 
     function isValidBallot(data, leagueId) {
-      return data.keys().hasAll([
-          'leagueId', 'title', 'description', 'spice', 'votes',
-          'voterIds', 'status', 'createdBy', 'createdAt', 'updatedAt'
-        ])
+      return data.keys().hasAll(['title', 'description', 'createdBy'])
         && data.keys().hasOnly([
-          'leagueId', 'title', 'description', 'spice', 'votes',
-          'voterIds', 'status', 'proofUrl', 'createdBy', 'createdAt', 'updatedAt'
+          'leagueId', 'title', 'description', 'spice', 'spiceLevel',
+          'votes', 'voteCount', 'voterIds', 'status', 'proofUrl',
+          'createdBy', 'createdByName', 'createdAt', 'updatedAt'
         ])
-        && data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)
-        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
-        && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
-        && isValidSpice(data.spice)
-        && data.voterIds is list && data.voterIds.size() <= 50
-        && (data.voterIds.size() == 0 || data.voterIds[0] is string)
-        && data.votes is int && data.votes >= 0 && data.votes <= 50
-        && data.votes == data.voterIds.size()
-        && data.status is string && (data.status == 'OPEN' || data.status == 'LOCKED')
+        && (!('leagueId' in data) || (data.leagueId is string && data.leagueId == leagueId && isValidLeagueId(data.leagueId)))
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.description is string && data.description.size() <= 500
+        && (!('spice' in data) || isValidSpice(data.spice))
+        && (!('spiceLevel' in data) || isValidSpice(data.spiceLevel))
+        && (!('voterIds' in data) || (
+          data.voterIds is list
+          && data.voterIds.size() <= 50
+          && (data.voterIds.size() == 0 || data.voterIds[0] is string)
+        ))
+        && (!('votes' in data) || (data.votes is int && data.votes >= 0 && data.votes <= 50))
+        && (!('voteCount' in data) || (data.voteCount is int && data.voteCount >= 0 && data.voteCount <= 50))
+        && (!('status' in data) || (data.status is string && (data.status == 'OPEN' || data.status == 'LOCKED')))
         && (!('proofUrl' in data) || isValidProofUrl(data.proofUrl))
         && data.createdBy is string && isValidId(data.createdBy)
-        && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
+        && (!('createdByName' in data) || (data.createdByName is string && data.createdByName.size() <= 80))
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
 
     function isValidUserVote(data) {
@@ -210,10 +213,12 @@ service cloud.firestore {
 
       // --- Hall of Shame Forfeits ---
       match /forfeits/{forfeitId} {
-        allow get: if isSignedIn()
+        allow get: if isAdmin() || (
+          isSignedIn()
           && isValidLeagueId(leagueId)
           && isValidId(forfeitId)
-          && (resource == null || resource.data.leagueId == leagueId);
+          && (resource == null || resource.data.leagueId == leagueId)
+        );
         allow list: if isSignedIn()
           && isValidLeagueId(leagueId)
           && resource.data.leagueId == leagueId;
@@ -233,15 +238,14 @@ service cloud.firestore {
           && incoming().createdBy == existing().createdBy
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && isLeagueMember(leagueId)
           && (
-            // Action: Member marks Pending Forfeit as Completed (with optional Reel/Shorts proofUrl)
+            // Action: Google-signed-in user marks Pending Forfeit as Completed (with optional Reel/Shorts proofUrl)
             (
               existing().status == 'PENDING'
               && incoming().status == 'COMPLETED'
               && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'proofUrl', 'updatedAt'])
             ) ||
-            // Action: Member attaches first Reel/Shorts proofUrl to a Completed Forfeit without one
+            // Action: Google-signed-in user attaches first Reel/Shorts proofUrl to a Completed Forfeit without one
             (
               existing().status == 'COMPLETED'
               && incoming().status == 'COMPLETED'
@@ -257,48 +261,51 @@ service cloud.firestore {
               ])
             )
           );
-        allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(forfeitId);
+        // Admin can delete any forfeit from Hall of Shame or Admin Panel
+        allow delete: if isAdmin();
       }
 
       // --- Forfeit Voting Ballots ---
       match /ballots/{ballotId} {
-        allow get: if isSignedIn()
+        allow get: if isAdmin() || (
+          isSignedIn()
           && isValidLeagueId(leagueId)
           && isValidId(ballotId)
-          && (resource == null || resource.data.leagueId == leagueId);
+          && (resource == null || resource.data.leagueId == leagueId)
+        );
         allow list: if isSignedIn()
           && isValidLeagueId(leagueId)
           && resource.data.leagueId == leagueId;
+        // Any non-anonymous Google-signed-in user (or Admin) can submit a new forfeit option
         allow create: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isValidId(ballotId)
           && isValidBallot(incoming(), leagueId)
           && incoming().createdBy == request.auth.uid
-          && incoming().status == 'OPEN'
-          && incoming().votes == 0
-          && incoming().voterIds.size() == 0
-          && incoming().createdAt == request.time
-          && incoming().updatedAt == request.time
-          && isLeagueMember(leagueId);
+          && (!('votes' in incoming()) || incoming().votes == 0)
+          && (!('voteCount' in incoming()) || incoming().voteCount == 0)
+          && (!('voterIds' in incoming()) || incoming().voterIds.size() == 0)
+          && (!('createdAt' in incoming()) || incoming().createdAt == request.time)
+          && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
         allow update: if isVerifiedUser()
           && isValidLeagueId(leagueId)
           && isValidId(ballotId)
           && isValidBallot(incoming(), leagueId)
-          && incoming().leagueId == existing().leagueId
           && incoming().createdBy == existing().createdBy
-          && incoming().createdAt == existing().createdAt
-          && incoming().updatedAt == request.time
-          && isLeagueMember(leagueId)
+          && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
           && (
             // Action: Cast +1 Vote (strictly 1 active vote per Google account across entire ballot)
             (
-              existing().status == 'OPEN'
-              && incoming().status == 'OPEN'
-              && !(request.auth.uid in existing().voterIds)
+              (!('status' in existing()) || existing().status == 'OPEN')
+              && (!('status' in incoming()) || incoming().status == 'OPEN')
+              && ('voterIds' in incoming())
+              && (!('voterIds' in existing()) || !(request.auth.uid in existing().voterIds))
               && (request.auth.uid in incoming().voterIds)
-              && incoming().voterIds.size() == existing().voterIds.size() + 1
-              && incoming().votes == existing().votes + 1
-              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voterIds', 'updatedAt'])
+              && incoming().voterIds.size() == (('voterIds' in existing()) ? existing().voterIds.size() + 1 : 1)
+              && (!('votes' in incoming()) || incoming().votes == incoming().voterIds.size())
+              && (!('voteCount' in incoming()) || incoming().voteCount == incoming().voterIds.size())
+              && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voteCount', 'voterIds', 'updatedAt'])
               && existsAfter(userVoteDoc(leagueId, request.auth.uid))
               && getAfter(userVoteDoc(leagueId, request.auth.uid)).data.ballotId == ballotId
               && (
@@ -308,26 +315,33 @@ service cloud.firestore {
             ) ||
             // Action: Unvote -1 (remove own vote or atomically move to another ballot)
             (
-              existing().status == 'OPEN'
-              && incoming().status == 'OPEN'
+              (!('status' in existing()) || existing().status == 'OPEN')
+              && (!('status' in incoming()) || incoming().status == 'OPEN')
+              && ('voterIds' in existing())
+              && ('voterIds' in incoming())
               && (request.auth.uid in existing().voterIds)
               && !(request.auth.uid in incoming().voterIds)
               && incoming().voterIds.size() == existing().voterIds.size() - 1
-              && incoming().votes == existing().votes - 1
-              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voterIds', 'updatedAt'])
+              && (!('votes' in incoming()) || incoming().votes == incoming().voterIds.size())
+              && (!('voteCount' in incoming()) || incoming().voteCount == incoming().voterIds.size())
+              && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['votes', 'voteCount', 'voterIds', 'updatedAt'])
               && (
                 !existsAfter(userVoteDoc(leagueId, request.auth.uid)) ||
                 getAfter(userVoteDoc(leagueId, request.auth.uid)).data.ballotId != ballotId
               )
             ) ||
-            // Action: Admin Override (lock/reset)
+            // Action: Admin Override (lock/reset/edit)
             (
               isAdmin()
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'votes', 'voterIds', 'updatedAt'])
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'title', 'description', 'spice', 'spiceLevel', 'proofUrl',
+                'status', 'votes', 'voteCount', 'voterIds', 'updatedAt'
+              ])
             )
           );
         // Deleting individual ballot items or wiping/resetting the ballot is Admin-only
-        allow delete: if isAdmin() && isValidLeagueId(leagueId) && isValidId(ballotId);
+        allow delete: if isAdmin();
       }
 
       // --- Per-User Active Vote Tracker (Strictly 1 Vote Per Google Account) ---
@@ -343,7 +357,6 @@ service cloud.firestore {
           && request.auth.uid == userId
           && isValidUserVote(incoming())
           && incoming().updatedAt == request.time
-          && isLeagueMember(leagueId)
           && existsAfter(ballotDoc(leagueId, incoming().ballotId))
           && (request.auth.uid in getAfter(ballotDoc(leagueId, incoming().ballotId)).data.voterIds);
         allow update: if isVerifiedUser()
@@ -353,7 +366,6 @@ service cloud.firestore {
           && isValidUserVote(incoming())
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly(['ballotId', 'updatedAt'])
-          && isLeagueMember(leagueId)
           && existsAfter(ballotDoc(leagueId, incoming().ballotId))
           && (request.auth.uid in getAfter(ballotDoc(leagueId, incoming().ballotId)).data.voterIds)
           && prevBallotCleared(leagueId, existing().ballotId, incoming().ballotId);
@@ -363,7 +375,6 @@ service cloud.firestore {
             (
               isVerifiedUser()
               && request.auth.uid == userId
-              && isLeagueMember(leagueId)
               && (
                 !exists(ballotDoc(leagueId, existing().ballotId)) ||
                 !existsAfter(ballotDoc(leagueId, existing().ballotId)) ||
