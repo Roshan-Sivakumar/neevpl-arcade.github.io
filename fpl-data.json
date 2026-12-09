@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T04:20:57.985Z",
+  "updated_at": "2026-12-09T18:17:09.876Z",
   "current_gw": 14,
   "gw_meta": {
     "name": "Gameweek 14",
@@ -216,6 +216,34 @@
   ],
   "news": [
     {
+      "title": "Concern or defiance? Man City fans' verdict on the club they love",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cm9d73e63ydxo?at_medium=RSS&at_campaign=rss",
+      "description": "How Manchester City fans view their club following the release of the full report into the 114 charges of financial irregularities.",
+      "pubDate": "Wed, 09 Dec 2026 13:36:11 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "What xG tells us about how well Premier League teams are playing",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c8wy521e9p62o?at_medium=RSS&at_campaign=rss",
+      "description": "Which teams are actually playing well and who is in relegation trouble? BBC Sport examines xG in the Premier League to find out.",
+      "pubDate": "Wed, 09 Dec 2026 08:24:05 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Arsenal equaliser v Man City among VAR errors - panel",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cwx2e13n83z7o?at_medium=RSS&at_campaign=rss",
+      "description": "Arsenal's late equaliser at home to Manchester City should have been ruled out for a foul on Gianluigi Donnarumma, the KMI Panel has ruled.",
+      "pubDate": "Wed, 09 Dec 2026 10:22:54 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Why Man City scandal has been met by wall of silence in Abu Dhabi",
+      "link": "https://www.bbc.co.uk/news/articles/c5rmgpnkwr4xo?at_medium=RSS&at_campaign=rss",
+      "description": "The scandal hasn't done Abu Dhabi's reputation in the UK any good, but whether that applies more broadly is up for debate.",
+      "pubDate": "Wed, 09 Dec 2026 14:44:10 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Manchester City say their defence is irrefutable - this is their argument",
       "link": "https://www.bbc.co.uk/sport/football/articles/c3ly7pge0e7go?at_medium=RSS&at_campaign=rss",
       "description": "BBC Sport looks at Manchester City's arguments as the club prepare to appeal against the Premier League's decision to charge them with breaking more than 100 financial rules.",
@@ -255,34 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/cw5y1vjy4r52o?at_medium=RSS&at_campaign=rss",
       "description": "Manchester United believe the Premier League's refusal to allow them more time to warm-up before the delayed clash with Coventry was to blame for the muscle injury suffered by Leny Yoro.",
       "pubDate": "Mon, 07 Dec 2026 15:56:57 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Maresca 'did not speak' about Man City charges when joining",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c39w9qx4ydpzo?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester City manager Enzo Maresca says he \"did not speak\" to the club about its financial charges when he replaced Pep Guardiola and \"fully trusts\" those in charge.",
-      "pubDate": "Mon, 07 Dec 2026 15:07:05 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The powerful figures and detail behind Man City deception - over 958 pages",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
-      "description": "BBC Sport looks at the key points from the 958-page judgement of an independent commission into Man City's financial breaches.",
-      "pubDate": "Sun, 06 Dec 2026 18:46:09 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'We know what they're capable of now' - can Spurs push for Champions League?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c9n70jpnvkyvo?at_medium=RSS&at_campaign=rss",
-      "description": "Match of the Day pundit Danny Murphy explains why Tottenham's performance in Sunday's draw with Arsenal was so encouraging for their players and fans.",
-      "pubDate": "Sun, 06 Dec 2026 23:27:20 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Extraordinary era is over - but Arsenal set pace in throwback season",
-      "link": "https://www.bbc.co.uk/sport/football/articles/crx20epv4p14o?at_medium=RSS&at_campaign=rss",
-      "description": "An element of normality is returning to the Premier League after an extraordinary era of entertainment - but Arsenal's draw at Tottenham proves the Gunners remain the team to beat.",
-      "pubDate": "Sun, 06 Dec 2026 21:31:26 GMT",
       "source": "BBC Sport"
     }
   ]
