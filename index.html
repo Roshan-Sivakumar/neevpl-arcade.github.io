@@ -2337,8 +2337,8 @@
                 <button id="admin-lock-winner-btn" type="button" class="btn-arcade btn-gold btn-sm">
                   LOCK WINNER &amp; ASSIGN
                 </button>
-                <button id="admin-reset-ballot-btn" type="button" class="btn-arcade btn-red btn-sm">
-                  RESET BALLOT
+                <button id="admin-reset-ballot-btn" type="button" class="btn-arcade btn-cobalt btn-sm">
+                  RESET VOTES
                 </button>
               </div>
             </div>
@@ -5168,12 +5168,36 @@
     // =========================================================================
     // 7B. ADMIN-ONLY MODERATION HANDLERS
     // =========================================================================
-    async function clearAllBallotDocsInCloud() {
+    async function resetBallotVotesInCloud(winnerIdToDelete = null) {
       if (!state.ballots.length) return;
       const batch = writeBatch(db);
+      const voterUidsToClear = new Set();
+
       state.ballots.forEach((b) => {
-        batch.delete(doc(db, 'leagues', LEAGUE_ID, 'ballots', b.id));
+        if (Array.isArray(b.voterIds)) {
+          b.voterIds.forEach((uid) => {
+            if (typeof uid === 'string' && uid.trim()) voterUidsToClear.add(uid);
+          });
+        }
+
+        const ballotRef = doc(db, 'leagues', LEAGUE_ID, 'ballots', b.id);
+        if (winnerIdToDelete && b.id === winnerIdToDelete) {
+          batch.delete(ballotRef);
+        } else {
+          batch.update(ballotRef, {
+            votes: 0,
+            voteCount: 0,
+            voterIds: [],
+            status: 'OPEN',
+            updatedAt: serverTimestamp(),
+          });
+        }
       });
+
+      voterUidsToClear.forEach((uid) => {
+        batch.delete(doc(db, 'leagues', LEAGUE_ID, 'userVotes', uid));
+      });
+
       await batch.commit();
     }
 
@@ -5196,7 +5220,7 @@
       const winnerVotes = getBallotVoteCount(winner);
 
       const bannerMsg =
-        `LOCKED: "${winner.title}" (${winnerVotes} ${winnerVotes === 1 ? 'VOTE' : 'VOTES'}) ASSIGNED TO ${targetName.toUpperCase()} IN HALL OF SHAME! BALLOT WIPED FOR NEXT GW.`;
+        `LOCKED: "${winner.title}" (${winnerVotes} ${winnerVotes === 1 ? 'VOTE' : 'VOTES'}) ASSIGNED TO ${targetName.toUpperCase()} IN HALL OF SHAME! UNUSED IDEAS KEPT & VOTES RESET FOR NEXT GW.`;
 
       try {
         await setDoc(doc(db, 'leagues', LEAGUE_ID, 'forfeits', newForfeitId), {
@@ -5213,7 +5237,7 @@
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
-        await clearAllBallotDocsInCloud();
+        await resetBallotVotesInCloud(winner.id);
         showVoteToast(bannerMsg, 0);
         state.adminBannerMsg = bannerMsg;
         renderVotingPanel();
@@ -5228,13 +5252,13 @@
       if (!ensureCloudReady()) return;
 
       try {
-        await clearAllBallotDocsInCloud();
-        showVoteToast('BALLOT WIPED FOR NEXT GAMEWEEK BY ADMIN!', 0);
-        state.adminBannerMsg = 'ACTIVE BALLOT WIPED CLEAN FOR THE NEXT GAMEWEEK.';
+        await resetBallotVotesInCloud(null);
+        showVoteToast('ALL VOTES RESET TO 0 FOR NEXT GAMEWEEK — UNUSED IDEAS KEPT!', 0);
+        state.adminBannerMsg = 'RESET ALL VOTE COUNTS TO 0 WHILE KEEPING FORFEIT IDEAS ON THE BALLOT.';
         renderVotingPanel();
         renderAdminPanel();
       } catch (err) {
-        surfaceFirebaseError(err, OperationType.DELETE, `leagues/${LEAGUE_ID}/ballots`);
+        surfaceFirebaseError(err, OperationType.UPDATE, `leagues/${LEAGUE_ID}/ballots`);
       }
     }
 
