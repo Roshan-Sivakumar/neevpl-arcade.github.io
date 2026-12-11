@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T07:50:50.664Z",
+  "updated_at": "2026-12-11T01:13:55.829Z",
   "current_gw": 14,
   "gw_meta": {
     "name": "Gameweek 14",
@@ -216,6 +216,27 @@
   ],
   "news": [
     {
+      "title": "Sutton's predictions v The Twang frontman Phil Etheridge",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6kgvyp91vwwo?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport football expert Chris Sutton takes on The Twang frontman Phil Etheridge, plus the BBC readers and AI, with his predictions for this weekend's Premier League fixtures.",
+      "pubDate": "Thu, 10 Dec 2026 17:35:20 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Emery signs new Villa deal until 2031",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6z0v0r9n5vko?at_medium=RSS&at_campaign=rss",
+      "description": "Aston Villa manager Unai Emery signs a new contract that runs until 2031.",
+      "pubDate": "Thu, 10 Dec 2026 11:03:43 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man Utd unlikely to get Wilcox replacement before transfer window shuts",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6g7l42881vvo?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United do not expect to appoint Jason Wilcox's replacement as director of football until after the transfer window closes on 1 February.",
+      "pubDate": "Thu, 10 Dec 2026 13:00:11 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Concern or defiance? Man City fans' verdict on the club they love",
       "link": "https://www.bbc.co.uk/sport/football/articles/cm9d73e63ydxo?at_medium=RSS&at_campaign=rss",
       "description": "How Manchester City fans view their club following the release of the full report into the 114 charges of financial irregularities.",
@@ -262,27 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/c68x0711jdylo?at_medium=RSS&at_campaign=rss",
       "description": "Ibrahim Mbaye has given Aston Villa a tantalising glimpse into the future, but will he be the difference against his former club Paris St-Germain in the Champions League on Tuesday?",
       "pubDate": "Tue, 08 Dec 2026 08:22:28 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Who are the Man City officials in 'sham' funding 'circle of trust'?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c6pv9x1yzwlzo?at_medium=RSS&at_campaign=rss",
-      "description": "BBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.",
-      "pubDate": "Mon, 07 Dec 2026 13:57:30 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Bezos consortium wins approval to buy Liverpool stake",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmy0e1yrx3n5o?at_medium=RSS&at_campaign=rss",
-      "description": "A consortium including Amazon founder Jeff Bezos and Facebook co-founder Eduardo Saverin wins approval from regulators to buy a stake in Liverpool.",
-      "pubDate": "Mon, 07 Dec 2026 11:09:03 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Pochettino criticises Premier League over Yoro injury",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cw5y1vjy4r52o?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester United believe the Premier League's refusal to allow them more time to warm-up before the delayed clash with Coventry was to blame for the muscle injury suffered by Leny Yoro.",
-      "pubDate": "Mon, 07 Dec 2026 15:56:57 GMT",
       "source": "BBC Sport"
     }
   ]
