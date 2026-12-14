@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T04:52:50.586Z",
+  "updated_at": "2026-12-14T22:02:09.773Z",
   "current_gw": 15,
   "gw_meta": {
     "name": "Gameweek 15",
@@ -49,13 +49,24 @@
       "total": 264
     },
     {
+      "id": 11302883,
+      "entry": 11302883,
+      "entry_name": "Akshat's Team",
+      "player_name": "Akshat M",
+      "rank": 4,
+      "last_rank": 3,
+      "rank_sort": 4,
+      "event_total": 53,
+      "total": 262
+    },
+    {
       "id": 11306205,
       "entry": 11306205,
       "entry_name": "Kaiser Crown XI",
       "player_name": "Mohit P",
-      "rank": 4,
+      "rank": 5,
       "last_rank": 8,
-      "rank_sort": 4,
+      "rank_sort": 5,
       "event_total": 71,
       "total": 258
     },
@@ -64,22 +75,11 @@
       "entry": 11302916,
       "entry_name": "Yuvaan's Team",
       "player_name": "Yuvaan Seth",
-      "rank": 5,
+      "rank": 6,
       "last_rank": 0,
-      "rank_sort": 5,
+      "rank_sort": 6,
       "event_total": 56,
       "total": 255
-    },
-    {
-      "id": 11302883,
-      "entry": 11302883,
-      "entry_name": "Akshat's Team",
-      "player_name": "Akshat M",
-      "rank": 6,
-      "last_rank": 3,
-      "rank_sort": 6,
-      "event_total": 43,
-      "total": 252
     },
     {
       "id": 11302746,
@@ -279,10 +279,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Defensive shambles and missed chances - Man Utd survival in serious doubt",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c6x28zwg58xqo?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester United are facing up to the real prospect of being bottom of the Premier League on Christmas Day.",
-      "pubDate": "Sun, 13 Dec 2026 23:23:53 GMT",
+      "title": "How Man Utd defence has got worse - and a dilemma for January",
+      "link": "https://www.bbc.co.uk/sport/football/articles/crjwj515151yo?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United can't stop conceding goals and it risks costing them their place in the Premier League.",
+      "pubDate": "Mon, 14 Dec 2026 13:07:01 GMT",
       "source": "BBC Sport"
     }
   ]
