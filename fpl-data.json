@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-13T13:46:55.762Z",
+  "updated_at": "2026-12-14T02:08:27.785Z",
   "current_gw": 15,
   "gw_meta": {
     "name": "Gameweek 15",
     "finished": false,
     "deadline_time": "2026-12-12T13:30:00Z",
-    "average_entry_score": 23,
-    "highest_score": 102
+    "average_entry_score": 50,
+    "highest_score": 140
   },
   "league": {
     "id": 2497227,
@@ -23,118 +23,118 @@
       "rank": 1,
       "last_rank": 2,
       "rank_sort": 1,
-      "event_total": 24,
-      "total": 238
-    },
-    {
-      "id": 1720853,
-      "entry": 1720853,
-      "entry_name": "spudszftw",
-      "player_name": "Vinayak Sharma",
-      "rank": 2,
-      "last_rank": 1,
-      "rank_sort": 2,
-      "event_total": 15,
-      "total": 238
-    },
-    {
-      "id": 11302746,
-      "entry": 11302746,
-      "entry_name": "beru",
-      "player_name": "Aryan Choudhary",
-      "rank": 3,
-      "last_rank": 11,
-      "rank_sort": 3,
-      "event_total": 60,
-      "total": 236
+      "event_total": 78,
+      "total": 292
     },
     {
       "id": 11303325,
       "entry": 11303325,
       "entry_name": "Mohnish H's Team",
       "player_name": "Mohnish H Reddy",
-      "rank": 4,
+      "rank": 2,
       "last_rank": 6,
-      "rank_sort": 4,
-      "event_total": 47,
-      "total": 235
+      "rank_sort": 2,
+      "event_total": 87,
+      "total": 275
     },
     {
-      "id": 11302883,
-      "entry": 11302883,
-      "entry_name": "Akshat's Team",
-      "player_name": "Akshat M",
-      "rank": 5,
-      "last_rank": 3,
-      "rank_sort": 5,
-      "event_total": 23,
-      "total": 232
-    },
-    {
-      "id": 11306997,
-      "entry": 11306997,
-      "entry_name": "coldpraxx",
-      "player_name": "Hecker _PR",
-      "rank": 6,
-      "last_rank": 4,
-      "rank_sort": 6,
-      "event_total": 29,
-      "total": 219
+      "id": 1720853,
+      "entry": 1720853,
+      "entry_name": "spudszftw",
+      "player_name": "Vinayak Sharma",
+      "rank": 3,
+      "last_rank": 1,
+      "rank_sort": 3,
+      "event_total": 41,
+      "total": 264
     },
     {
       "id": 11306205,
       "entry": 11306205,
       "entry_name": "Kaiser Crown XI",
       "player_name": "Mohit P",
-      "rank": 7,
+      "rank": 4,
       "last_rank": 8,
+      "rank_sort": 4,
+      "event_total": 71,
+      "total": 258
+    },
+    {
+      "id": 11302916,
+      "entry": 11302916,
+      "entry_name": "Yuvaan's Team",
+      "player_name": "Yuvaan Seth",
+      "rank": 5,
+      "last_rank": 0,
+      "rank_sort": 5,
+      "event_total": 56,
+      "total": 255
+    },
+    {
+      "id": 11302883,
+      "entry": 11302883,
+      "entry_name": "Akshat's Team",
+      "player_name": "Akshat M",
+      "rank": 6,
+      "last_rank": 3,
+      "rank_sort": 6,
+      "event_total": 43,
+      "total": 252
+    },
+    {
+      "id": 11302746,
+      "entry": 11302746,
+      "entry_name": "beru",
+      "player_name": "Aryan Choudhary",
+      "rank": 7,
+      "last_rank": 11,
       "rank_sort": 7,
-      "event_total": 23,
-      "total": 210
+      "event_total": 72,
+      "total": 248
+    },
+    {
+      "id": 11306997,
+      "entry": 11306997,
+      "entry_name": "coldpraxx",
+      "player_name": "Hecker _PR",
+      "rank": 8,
+      "last_rank": 4,
+      "rank_sort": 8,
+      "event_total": 47,
+      "total": 237
+    },
+    {
+      "id": 9799371,
+      "entry": 9799371,
+      "entry_name": "chair",
+      "player_name": "Dhruv Joshi",
+      "rank": 9,
+      "last_rank": 10,
+      "rank_sort": 9,
+      "event_total": 58,
+      "total": 236
     },
     {
       "id": 11305633,
       "entry": 11305633,
       "entry_name": "Tony Team",
       "player_name": "Rohan Tony",
-      "rank": 8,
+      "rank": 10,
       "last_rank": 5,
-      "rank_sort": 8,
-      "event_total": 17,
-      "total": 208
+      "rank_sort": 10,
+      "event_total": 41,
+      "total": 232
     },
     {
       "id": 11303169,
       "entry": 11303169,
       "entry_name": "Varun's Team",
       "player_name": "Varun Siddam",
-      "rank": 9,
-      "last_rank": 9,
-      "rank_sort": 9,
-      "event_total": 16,
-      "total": 200
-    },
-    {
-      "id": 9971421,
-      "entry": 9971421,
-      "entry_name": "unactivated_liver",
-      "player_name": "rishon rejish",
-      "rank": 10,
-      "last_rank": 16,
-      "rank_sort": 10,
-      "event_total": 40,
-      "total": 200
-    },
-    {
-      "id": 11298381,
-      "entry": 11298381,
-      "entry_name": "Omkar's Team",
-      "player_name": "Omkar Swamy",
       "rank": 11,
-      "last_rank": 7,
+      "last_rank": 9,
       "rank_sort": 11,
-      "event_total": 12,
-      "total": 196
+      "event_total": 45,
+      "total": 229
     },
     {
       "id": 11049055,
@@ -144,66 +144,112 @@
       "rank": 12,
       "last_rank": 13,
       "rank_sort": 12,
-      "event_total": 27,
-      "total": 195
-    },
-    {
-      "id": 9799371,
-      "entry": 9799371,
-      "entry_name": "chair",
-      "player_name": "Dhruv Joshi",
-      "rank": 13,
-      "last_rank": 10,
-      "rank_sort": 13,
-      "event_total": 17,
-      "total": 195
+      "event_total": 60,
+      "total": 228
     },
     {
       "id": 11298366,
       "entry": 11298366,
       "entry_name": "Sreesh's team",
       "player_name": "Sreesh Srikanth",
-      "rank": 14,
+      "rank": 13,
       "last_rank": 12,
-      "rank_sort": 14,
-      "event_total": 9,
-      "total": 185
+      "rank_sort": 13,
+      "event_total": 50,
+      "total": 226
     },
     {
-      "id": 11300892,
-      "entry": 11300892,
-      "entry_name": "Vidhatru's Team",
-      "player_name": "Vidhatru Donthi",
-      "rank": 15,
-      "last_rank": 14,
-      "rank_sort": 15,
-      "event_total": 19,
-      "total": 184
+      "id": 11298381,
+      "entry": 11298381,
+      "entry_name": "Omkar's Team",
+      "player_name": "Omkar Swamy",
+      "rank": 14,
+      "last_rank": 7,
+      "rank_sort": 14,
+      "event_total": 38,
+      "total": 222
     },
     {
       "id": 11302927,
       "entry": 11302927,
       "entry_name": "mallu_represent",
       "player_name": "Nived Nair",
-      "rank": 16,
+      "rank": 15,
       "last_rank": 15,
+      "rank_sort": 15,
+      "event_total": 52,
+      "total": 214
+    },
+    {
+      "id": 9971421,
+      "entry": 9971421,
+      "entry_name": "unactivated_liver",
+      "player_name": "rishon rejish",
+      "rank": 16,
+      "last_rank": 16,
       "rank_sort": 16,
-      "event_total": 22,
-      "total": 184
+      "event_total": 52,
+      "total": 212
+    },
+    {
+      "id": 11300892,
+      "entry": 11300892,
+      "entry_name": "Vidhatru's Team",
+      "player_name": "Vidhatru Donthi",
+      "rank": 17,
+      "last_rank": 14,
+      "rank_sort": 17,
+      "event_total": 37,
+      "total": 202
     },
     {
       "id": 11134514,
       "entry": 11134514,
       "entry_name": "Sunrisers Manchester",
       "player_name": "Rishabh P",
-      "rank": 17,
+      "rank": 18,
       "last_rank": 17,
-      "rank_sort": 17,
-      "event_total": 5,
-      "total": 158
+      "rank_sort": 18,
+      "event_total": 40,
+      "total": 193
     }
   ],
   "news": [
+    {
+      "title": "Man Utd stay in relegation zone after defeat by bottom side Palace",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cr5y199ld370o?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United remain in the Premier League relegation zone after Jean-Philippe Mateta's double secures a priceless victory for bottom club Crystal Palace.",
+      "pubDate": "Sun, 13 Dec 2026 21:37:00 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Arsenal thrash Bournemouth to extend lead at top of table",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c8e39dd2w1x4o?at_medium=RSS&at_campaign=rss",
+      "description": "Martin Odegaard scores twice as Arsenal get their Premier League title defence back on track with an emphatic win against Bournemouth at Emirates Stadium.",
+      "pubDate": "Sun, 13 Dec 2026 21:29:13 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Jackson hits hat-trick as Aston Villa demolish Coventry",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cq808mmg0k5no?at_medium=RSS&at_campaign=rss",
+      "description": "Nicolas Jackson scores a hat-trick as Aston Villa thrash Coventry City in the first Premier League game between the clubs for 25 years.",
+      "pubDate": "Sun, 13 Dec 2026 21:28:12 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Brighton end winless run with victory against Everton",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cmr4g11qy16go?at_medium=RSS&at_campaign=rss",
+      "description": "Pascal Gross and Charalampos Kostoulas were on target as Brighton ende a four-match winless run in the Premier League with a deserved victory over a tepid Everton.",
+      "pubDate": "Sun, 13 Dec 2026 21:28:04 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "O'Nien gets first Premier League goal as Sunderland draw with Forest",
+      "link": "https://www.bbc.co.uk/sport/football/videos/ck053dd930rpo?at_medium=RSS&at_campaign=rss",
+      "description": "Centre-back Luke O'Nien pops up with a rare strike to earn Sunderland a draw in an entertaining four-goal encounter with fellow strugglers Nottingham Forest.",
+      "pubDate": "Sun, 13 Dec 2026 21:27:54 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Man City draw with Chelsea in six-goal thriller after late own goal",
       "link": "https://www.bbc.co.uk/sport/football/videos/ck1ewq93n71zo?at_medium=RSS&at_campaign=rss",
@@ -233,45 +279,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Drama, chaos and uncertainty - a game to sum up Man City's season",
-      "link": "https://www.bbc.co.uk/sport/articles/cm782gl93d3yo?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester City's dramatic 3-3 draw against Chelsea sums up Enzo Maresca's side's chaotic season and 101 minutes of action encapsulates the lack of control they possess both on and off the pitch.",
-      "pubDate": "Sat, 12 Dec 2026 21:19:01 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Rogers and Palmer shine against former club - Man City v Chelsea player ratings",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cme394w56vr9o?at_medium=RSS&at_campaign=rss",
-      "description": "How Manchester City and Chelsea players rated in their thrilling 3-3 Premier League match.",
-      "pubDate": "Sat, 12 Dec 2026 19:34:49 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Liverpool's goalscoring problems prove costly for Iraola",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cx5y102nv08ro?at_medium=RSS&at_campaign=rss",
-      "description": "Liverpool failed to score at Anfield for the fourth time in the Premier League this season in the draw with Leeds. Do they have a goal problem?",
-      "pubDate": "Sat, 12 Dec 2026 19:03:24 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Lewis-Potter catches the eye in front of Tuchel",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c3qj5x9r1w2yo?at_medium=RSS&at_campaign=rss",
-      "description": "Brentford defender Keane Lewis-Potter caps an eye-catching display against Fulham with a goal in front of England boss Thomas Tuchel.",
-      "pubDate": "Sat, 12 Dec 2026 19:54:58 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "207? 77? 42? Calculating how many points Man City could be deducted",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cw7725yz0pvzo?at_medium=RSS&at_campaign=rss",
-      "description": "What kind of punishment could Man City face if their appeal against breaches of profit and sustainability rules fails?",
-      "pubDate": "Fri, 11 Dec 2026 09:48:36 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Have Newcastle made a mistake letting Woltemade go?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c6kgvpdy1jd9o?at_medium=RSS&at_campaign=rss",
-      "description": "As Newcastle struggle to convert chances into wins, Nick Woltemade is making an impression at Juventus, the club he joined on loan from the Magpies.",
-      "pubDate": "Fri, 11 Dec 2026 07:45:43 GMT",
+      "title": "Defensive shambles and missed chances - Man Utd survival in serious doubt",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6x28zwg58xqo?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United are facing up to the real prospect of being bottom of the Premier League on Christmas Day.",
+      "pubDate": "Sun, 13 Dec 2026 23:23:53 GMT",
       "source": "BBC Sport"
     }
   ]
