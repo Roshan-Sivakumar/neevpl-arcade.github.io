@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-14T22:02:09.773Z",
+  "updated_at": "2026-12-15T16:02:23.266Z",
   "current_gw": 15,
   "gw_meta": {
     "name": "Gameweek 15",
-    "finished": false,
+    "finished": true,
     "deadline_time": "2026-12-12T13:30:00Z",
-    "average_entry_score": 50,
-    "highest_score": 140
+    "average_entry_score": 55,
+    "highest_score": 145
   },
   "league": {
     "id": 2497227,
@@ -34,8 +34,8 @@
       "rank": 2,
       "last_rank": 6,
       "rank_sort": 2,
-      "event_total": 87,
-      "total": 275
+      "event_total": 89,
+      "total": 277
     },
     {
       "id": 1720853,
@@ -45,8 +45,8 @@
       "rank": 3,
       "last_rank": 1,
       "rank_sort": 3,
-      "event_total": 41,
-      "total": 264
+      "event_total": 49,
+      "total": 272
     },
     {
       "id": 11302883,
@@ -56,40 +56,51 @@
       "rank": 4,
       "last_rank": 3,
       "rank_sort": 4,
-      "event_total": 53,
-      "total": 262
-    },
-    {
-      "id": 11306205,
-      "entry": 11306205,
-      "entry_name": "Kaiser Crown XI",
-      "player_name": "Mohit P",
-      "rank": 5,
-      "last_rank": 8,
-      "rank_sort": 5,
-      "event_total": 71,
-      "total": 258
+      "event_total": 62,
+      "total": 271
     },
     {
       "id": 11302916,
       "entry": 11302916,
       "entry_name": "Yuvaan's Team",
       "player_name": "Yuvaan Seth",
-      "rank": 6,
+      "rank": 5,
       "last_rank": 0,
-      "rank_sort": 6,
-      "event_total": 56,
-      "total": 255
+      "rank_sort": 5,
+      "event_total": 62,
+      "total": 261
     },
     {
       "id": 11302746,
       "entry": 11302746,
       "entry_name": "beru",
       "player_name": "Aryan Choudhary",
-      "rank": 7,
+      "rank": 6,
       "last_rank": 11,
+      "rank_sort": 6,
+      "event_total": 85,
+      "total": 261
+    },
+    {
+      "id": 11306205,
+      "entry": 11306205,
+      "entry_name": "Kaiser Crown XI",
+      "player_name": "Mohit P",
+      "rank": 7,
+      "last_rank": 8,
       "rank_sort": 7,
-      "event_total": 72,
+      "event_total": 71,
+      "total": 258
+    },
+    {
+      "id": 9799371,
+      "entry": 9799371,
+      "entry_name": "chair",
+      "player_name": "Dhruv Joshi",
+      "rank": 8,
+      "last_rank": 10,
+      "rank_sort": 8,
+      "event_total": 70,
       "total": 248
     },
     {
@@ -97,44 +108,33 @@
       "entry": 11306997,
       "entry_name": "coldpraxx",
       "player_name": "Hecker _PR",
-      "rank": 8,
-      "last_rank": 4,
-      "rank_sort": 8,
-      "event_total": 47,
-      "total": 237
-    },
-    {
-      "id": 9799371,
-      "entry": 9799371,
-      "entry_name": "chair",
-      "player_name": "Dhruv Joshi",
       "rank": 9,
-      "last_rank": 10,
+      "last_rank": 4,
       "rank_sort": 9,
-      "event_total": 58,
-      "total": 236
-    },
-    {
-      "id": 11305633,
-      "entry": 11305633,
-      "entry_name": "Tony Team",
-      "player_name": "Rohan Tony",
-      "rank": 10,
-      "last_rank": 5,
-      "rank_sort": 10,
-      "event_total": 41,
-      "total": 232
+      "event_total": 53,
+      "total": 243
     },
     {
       "id": 11303169,
       "entry": 11303169,
       "entry_name": "Varun's Team",
       "player_name": "Varun Siddam",
-      "rank": 11,
+      "rank": 10,
       "last_rank": 9,
+      "rank_sort": 10,
+      "event_total": 51,
+      "total": 235
+    },
+    {
+      "id": 11298366,
+      "entry": 11298366,
+      "entry_name": "Sreesh's team",
+      "player_name": "Sreesh Srikanth",
+      "rank": 11,
+      "last_rank": 12,
       "rank_sort": 11,
-      "event_total": 45,
-      "total": 229
+      "event_total": 58,
+      "total": 234
     },
     {
       "id": 11049055,
@@ -144,41 +144,41 @@
       "rank": 12,
       "last_rank": 13,
       "rank_sort": 12,
-      "event_total": 60,
-      "total": 228
+      "event_total": 64,
+      "total": 232
     },
     {
-      "id": 11298366,
-      "entry": 11298366,
-      "entry_name": "Sreesh's team",
-      "player_name": "Sreesh Srikanth",
-      "rank": 13,
-      "last_rank": 12,
+      "id": 11305633,
+      "entry": 11305633,
+      "entry_name": "Tony Team",
+      "player_name": "Rohan Tony",
+      "rank": 12,
+      "last_rank": 5,
       "rank_sort": 13,
-      "event_total": 50,
-      "total": 226
-    },
-    {
-      "id": 11298381,
-      "entry": 11298381,
-      "entry_name": "Omkar's Team",
-      "player_name": "Omkar Swamy",
-      "rank": 14,
-      "last_rank": 7,
-      "rank_sort": 14,
-      "event_total": 38,
-      "total": 222
+      "event_total": 41,
+      "total": 232
     },
     {
       "id": 11302927,
       "entry": 11302927,
       "entry_name": "mallu_represent",
       "player_name": "Nived Nair",
-      "rank": 15,
+      "rank": 14,
       "last_rank": 15,
+      "rank_sort": 14,
+      "event_total": 62,
+      "total": 224
+    },
+    {
+      "id": 11298381,
+      "entry": 11298381,
+      "entry_name": "Omkar's Team",
+      "player_name": "Omkar Swamy",
+      "rank": 15,
+      "last_rank": 7,
       "rank_sort": 15,
-      "event_total": 52,
-      "total": 214
+      "event_total": 38,
+      "total": 222
     },
     {
       "id": 9971421,
@@ -192,29 +192,36 @@
       "total": 212
     },
     {
-      "id": 11300892,
-      "entry": 11300892,
-      "entry_name": "Vidhatru's Team",
-      "player_name": "Vidhatru Donthi",
-      "rank": 17,
-      "last_rank": 14,
-      "rank_sort": 17,
-      "event_total": 37,
-      "total": 202
-    },
-    {
       "id": 11134514,
       "entry": 11134514,
       "entry_name": "Sunrisers Manchester",
       "player_name": "Rishabh P",
-      "rank": 18,
+      "rank": 17,
       "last_rank": 17,
+      "rank_sort": 17,
+      "event_total": 53,
+      "total": 206
+    },
+    {
+      "id": 11300892,
+      "entry": 11300892,
+      "entry_name": "Vidhatru's Team",
+      "player_name": "Vidhatru Donthi",
+      "rank": 18,
+      "last_rank": 14,
       "rank_sort": 18,
-      "event_total": 40,
-      "total": 193
+      "event_total": 37,
+      "total": 202
     }
   ],
   "news": [
+    {
+      "title": "Hull punish Spurs' early errors to extend unbeaten run",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo?at_medium=RSS&at_campaign=rss",
+      "description": "Hull climb to sixth in the Premier League after capitalising on two first-half errors to beat Tottenham 2-0, extending their unbeaten run to five matches. Goalkeeper Antonin Kinsky's 10th-minute own goal was followed by an Oli McBurnie penalty after a Mohammed Kudus handball.",
+      "pubDate": "Mon, 14 Dec 2026 22:32:57 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Man Utd stay in relegation zone after defeat by bottom side Palace",
       "link": "https://www.bbc.co.uk/sport/football/videos/cr5y199ld370o?at_medium=RSS&at_campaign=rss",
@@ -276,13 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/videos/c3n0lwzrze90o?at_medium=RSS&at_campaign=rss",
       "description": "Jaidon Anthony and Keane Lewis-Potter score early to guide Brentford to a comfortable 2-0 win at local rivals Fulham - a victory which moves the away side into the top four of the Premier League.",
       "pubDate": "Sat, 12 Dec 2026 19:59:28 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "How Man Utd defence has got worse - and a dilemma for January",
-      "link": "https://www.bbc.co.uk/sport/football/articles/crjwj515151yo?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester United can't stop conceding goals and it risks costing them their place in the Premier League.",
-      "pubDate": "Mon, 14 Dec 2026 13:07:01 GMT",
       "source": "BBC Sport"
     }
   ]
