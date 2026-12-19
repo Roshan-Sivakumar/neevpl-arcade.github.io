@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-19T07:59:08.020Z",
-  "current_gw": 15,
+  "updated_at": "2026-12-19T14:00:13.808Z",
+  "current_gw": 16,
   "gw_meta": {
-    "name": "Gameweek 15",
-    "finished": true,
-    "deadline_time": "2026-12-12T13:30:00Z",
-    "average_entry_score": 55,
-    "highest_score": 145
+    "name": "Gameweek 16",
+    "finished": false,
+    "deadline_time": "2026-12-19T11:00:00Z",
+    "average_entry_score": 0,
+    "highest_score": 0
   },
   "league": {
     "id": 2497227,
@@ -16,26 +16,26 @@
   },
   "standings": [
     {
-      "id": 11302532,
-      "entry": 11302532,
-      "entry_name": "GREENBLAZE",
-      "player_name": "Pranav Chowdary",
-      "rank": 1,
-      "last_rank": 2,
-      "rank_sort": 1,
-      "event_total": 78,
-      "total": 292
-    },
-    {
       "id": 11303325,
       "entry": 11303325,
       "entry_name": "Mohnish H's Team",
       "player_name": "Mohnish H Reddy",
+      "rank": 1,
+      "last_rank": 2,
+      "rank_sort": 1,
+      "event_total": 18,
+      "total": 295
+    },
+    {
+      "id": 11302532,
+      "entry": 11302532,
+      "entry_name": "GREENBLAZE",
+      "player_name": "Pranav Chowdary",
       "rank": 2,
-      "last_rank": 6,
+      "last_rank": 1,
       "rank_sort": 2,
-      "event_total": 89,
-      "total": 277
+      "event_total": 0,
+      "total": 292
     },
     {
       "id": 1720853,
@@ -43,10 +43,10 @@
       "entry_name": "spudszftw",
       "player_name": "Vinayak Sharma",
       "rank": 3,
-      "last_rank": 1,
+      "last_rank": 3,
       "rank_sort": 3,
-      "event_total": 49,
-      "total": 272
+      "event_total": 18,
+      "total": 290
     },
     {
       "id": 11302883,
@@ -54,9 +54,9 @@
       "entry_name": "Akshat's Team",
       "player_name": "Akshat M",
       "rank": 4,
-      "last_rank": 3,
+      "last_rank": 4,
       "rank_sort": 4,
-      "event_total": 62,
+      "event_total": 0,
       "total": 271
     },
     {
@@ -65,9 +65,9 @@
       "entry_name": "Yuvaan's Team",
       "player_name": "Yuvaan Seth",
       "rank": 5,
-      "last_rank": 0,
+      "last_rank": 5,
       "rank_sort": 5,
-      "event_total": 62,
+      "event_total": 0,
       "total": 261
     },
     {
@@ -76,9 +76,20 @@
       "entry_name": "beru",
       "player_name": "Aryan Choudhary",
       "rank": 6,
-      "last_rank": 11,
+      "last_rank": 6,
       "rank_sort": 6,
-      "event_total": 85,
+      "event_total": 0,
+      "total": 261
+    },
+    {
+      "id": 11306997,
+      "entry": 11306997,
+      "entry_name": "coldpraxx",
+      "player_name": "Hecker _PR",
+      "rank": 7,
+      "last_rank": 9,
+      "rank_sort": 7,
+      "event_total": 18,
       "total": 261
     },
     {
@@ -86,10 +97,10 @@
       "entry": 11306205,
       "entry_name": "Kaiser Crown XI",
       "player_name": "Mohit P",
-      "rank": 7,
-      "last_rank": 8,
-      "rank_sort": 7,
-      "event_total": 71,
+      "rank": 8,
+      "last_rank": 7,
+      "rank_sort": 8,
+      "event_total": 0,
       "total": 258
     },
     {
@@ -97,32 +108,32 @@
       "entry": 9799371,
       "entry_name": "chair",
       "player_name": "Dhruv Joshi",
-      "rank": 8,
-      "last_rank": 10,
-      "rank_sort": 8,
-      "event_total": 70,
+      "rank": 9,
+      "last_rank": 8,
+      "rank_sort": 9,
+      "event_total": 0,
       "total": 248
     },
     {
-      "id": 11306997,
-      "entry": 11306997,
-      "entry_name": "coldpraxx",
-      "player_name": "Hecker _PR",
-      "rank": 9,
-      "last_rank": 4,
-      "rank_sort": 9,
-      "event_total": 53,
-      "total": 243
+      "id": 11298381,
+      "entry": 11298381,
+      "entry_name": "Omkar's Team",
+      "player_name": "Omkar Swamy",
+      "rank": 10,
+      "last_rank": 15,
+      "rank_sort": 10,
+      "event_total": 18,
+      "total": 240
     },
     {
       "id": 11303169,
       "entry": 11303169,
       "entry_name": "Varun's Team",
       "player_name": "Varun Siddam",
-      "rank": 10,
-      "last_rank": 9,
-      "rank_sort": 10,
-      "event_total": 51,
+      "rank": 11,
+      "last_rank": 10,
+      "rank_sort": 11,
+      "event_total": 0,
       "total": 235
     },
     {
@@ -130,10 +141,10 @@
       "entry": 11298366,
       "entry_name": "Sreesh's team",
       "player_name": "Sreesh Srikanth",
-      "rank": 11,
-      "last_rank": 12,
-      "rank_sort": 11,
-      "event_total": 58,
+      "rank": 12,
+      "last_rank": 11,
+      "rank_sort": 12,
+      "event_total": 0,
       "total": 234
     },
     {
@@ -141,10 +152,10 @@
       "entry": 11049055,
       "entry_name": "AFC",
       "player_name": "Adish Das",
-      "rank": 12,
-      "last_rank": 13,
-      "rank_sort": 12,
-      "event_total": 64,
+      "rank": 13,
+      "last_rank": 12,
+      "rank_sort": 13,
+      "event_total": 0,
       "total": 232
     },
     {
@@ -152,10 +163,10 @@
       "entry": 11305633,
       "entry_name": "Tony Team",
       "player_name": "Rohan Tony",
-      "rank": 12,
-      "last_rank": 5,
-      "rank_sort": 13,
-      "event_total": 41,
+      "rank": 13,
+      "last_rank": 12,
+      "rank_sort": 14,
+      "event_total": 0,
       "total": 232
     },
     {
@@ -163,44 +174,33 @@
       "entry": 11302927,
       "entry_name": "mallu_represent",
       "player_name": "Nived Nair",
-      "rank": 14,
-      "last_rank": 15,
-      "rank_sort": 14,
-      "event_total": 62,
-      "total": 224
-    },
-    {
-      "id": 11298381,
-      "entry": 11298381,
-      "entry_name": "Omkar's Team",
-      "player_name": "Omkar Swamy",
       "rank": 15,
-      "last_rank": 7,
+      "last_rank": 14,
       "rank_sort": 15,
-      "event_total": 38,
-      "total": 222
-    },
-    {
-      "id": 9971421,
-      "entry": 9971421,
-      "entry_name": "unactivated_liver",
-      "player_name": "rishon rejish",
-      "rank": 16,
-      "last_rank": 16,
-      "rank_sort": 16,
-      "event_total": 52,
-      "total": 212
+      "event_total": 0,
+      "total": 224
     },
     {
       "id": 11134514,
       "entry": 11134514,
       "entry_name": "Sunrisers Manchester",
       "player_name": "Rishabh P",
-      "rank": 17,
+      "rank": 16,
       "last_rank": 17,
+      "rank_sort": 16,
+      "event_total": 18,
+      "total": 220
+    },
+    {
+      "id": 9971421,
+      "entry": 9971421,
+      "entry_name": "unactivated_liver",
+      "player_name": "rishon rejish",
+      "rank": 17,
+      "last_rank": 16,
       "rank_sort": 17,
-      "event_total": 53,
-      "total": 206
+      "event_total": 5,
+      "total": 213
     },
     {
       "id": 11300892,
@@ -208,9 +208,9 @@
       "entry_name": "Vidhatru's Team",
       "player_name": "Vidhatru Donthi",
       "rank": 18,
-      "last_rank": 14,
+      "last_rank": 18,
       "rank_sort": 18,
-      "event_total": 37,
+      "event_total": 0,
       "total": 202
     }
   ],
