@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T19:54:56.641Z",
+  "updated_at": "2026-12-20T23:09:10.592Z",
   "current_gw": 16,
   "gw_meta": {
     "name": "Gameweek 16",
@@ -216,6 +216,34 @@
   ],
   "news": [
     {
+      "title": "Arsenal edge five-goal contest to leave Man Utd bottom at Christmas",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss",
+      "description": "Reigning champions Arsenal hold on for a 3-2 win over Manchester United to restore their six-point lead at the top of the Premier League and leave Mauricio Pochettino's side bottom at Christmas.",
+      "pubDate": "Sun, 20 Dec 2026 20:03:21 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Palace squander two-goal lead as Sunderland leave it late to earn point",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cr4gn88p23xno?at_medium=RSS&at_campaign=rss",
+      "description": "Kevin Danso's dramatic late equaliser helps Sunderland battle back from two goals down to earn a crucial point against Premier League relegation rivals Crystal Palace at the Stadium of Light.",
+      "pubDate": "Sun, 20 Dec 2026 20:03:18 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Forest withstand nervy finish to earn win over Everton",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cqn7088ev33eo?at_medium=RSS&at_campaign=rss",
+      "description": "Liam Delap gets on the scoresheet as Nottingham Forest hang on to claim a deserved 2-1 win over Everton at the City Ground to move five points clear of the Premier League relegation zone.",
+      "pubDate": "Sun, 20 Dec 2026 20:30:09 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Brighton dismantle Ipswich to bring O'Neil's reign to an end",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c9rkkm27rn2po?at_medium=RSS&at_campaign=rss",
+      "description": "A Diego Gomez double powers Brighton to a 4-0 win which leaves Fabian Hurzeler's side sitting third in the Premier League table at Christmas, while a tenth game without a win ends Gary O'Neil's time in charge at Ipswich Town.",
+      "pubDate": "Sun, 20 Dec 2026 20:02:26 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Gakpo nets twice as Liverpool beat Spurs to keep pressure on top two",
       "link": "https://www.bbc.co.uk/sport/football/videos/cx8dvllr906vo?at_medium=RSS&at_campaign=rss",
       "description": "Cody Gakpo's double gives Liverpool a 2-1 win over Tottenham in a tightly contested fixture, to move third in the Premier League.",
@@ -255,34 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo?at_medium=RSS&at_campaign=rss",
       "description": "Hull climb to sixth in the Premier League after capitalising on two first-half errors to beat Tottenham 2-0, extending their unbeaten run to five matches. Goalkeeper Antonin Kinsky's 10th-minute own goal was followed by an Oli McBurnie penalty after a Mohammed Kudus handball.",
       "pubDate": "Mon, 14 Dec 2026 22:32:57 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Man Utd stay in relegation zone after defeat by bottom side Palace",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cr5y199ld370o?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester United remain in the Premier League relegation zone after Jean-Philippe Mateta's double secures a priceless victory for bottom club Crystal Palace.",
-      "pubDate": "Sun, 13 Dec 2026 21:37:00 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Arsenal thrash Bournemouth to extend lead at top of table",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c8e39dd2w1x4o?at_medium=RSS&at_campaign=rss",
-      "description": "Martin Odegaard scores twice as Arsenal get their Premier League title defence back on track with an emphatic win against Bournemouth at Emirates Stadium.",
-      "pubDate": "Sun, 13 Dec 2026 21:29:13 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Jackson hits hat-trick as Aston Villa demolish Coventry",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cq808mmg0k5no?at_medium=RSS&at_campaign=rss",
-      "description": "Nicolas Jackson scores a hat-trick as Aston Villa thrash Coventry City in the first Premier League game between the clubs for 25 years.",
-      "pubDate": "Sun, 13 Dec 2026 21:28:12 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Brighton end winless run with victory against Everton",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cmr4g11qy16go?at_medium=RSS&at_campaign=rss",
-      "description": "Pascal Gross and Charalampos Kostoulas were on target as Brighton ende a four-match winless run in the Premier League with a deserved victory over a tepid Everton.",
-      "pubDate": "Sun, 13 Dec 2026 21:28:04 GMT",
       "source": "BBC Sport"
     }
   ]
