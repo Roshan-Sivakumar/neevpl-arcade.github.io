@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21T18:45:07.299Z",
+  "updated_at": "2026-12-22T01:02:44.301Z",
   "current_gw": 16,
   "gw_meta": {
     "name": "Gameweek 16",
     "finished": false,
     "deadline_time": "2026-12-19T11:00:00Z",
-    "average_entry_score": 62,
-    "highest_score": 151
+    "average_entry_score": 65,
+    "highest_score": 155
   },
   "league": {
     "id": 2497227,
@@ -16,26 +16,26 @@
   },
   "standings": [
     {
-      "id": 1720853,
-      "entry": 1720853,
-      "entry_name": "spudszftw",
-      "player_name": "Vinayak Sharma",
-      "rank": 1,
-      "last_rank": 3,
-      "rank_sort": 1,
-      "event_total": 107,
-      "total": 379
-    },
-    {
       "id": 11302532,
       "entry": 11302532,
       "entry_name": "GREENBLAZE",
       "player_name": "Pranav Chowdary",
-      "rank": 2,
+      "rank": 1,
       "last_rank": 1,
+      "rank_sort": 1,
+      "event_total": 88,
+      "total": 380
+    },
+    {
+      "id": 1720853,
+      "entry": 1720853,
+      "entry_name": "spudszftw",
+      "player_name": "Vinayak Sharma",
+      "rank": 2,
+      "last_rank": 3,
       "rank_sort": 2,
-      "event_total": 86,
-      "total": 378
+      "event_total": 107,
+      "total": 379
     },
     {
       "id": 11303325,
@@ -45,8 +45,8 @@
       "rank": 3,
       "last_rank": 2,
       "rank_sort": 3,
-      "event_total": 92,
-      "total": 369
+      "event_total": 96,
+      "total": 373
     },
     {
       "id": 11302916,
@@ -56,8 +56,8 @@
       "rank": 4,
       "last_rank": 5,
       "rank_sort": 4,
-      "event_total": 83,
-      "total": 344
+      "event_total": 85,
+      "total": 346
     },
     {
       "id": 11306997,
@@ -100,8 +100,8 @@
       "rank": 8,
       "last_rank": 8,
       "rank_sort": 8,
-      "event_total": 75,
-      "total": 323
+      "event_total": 77,
+      "total": 325
     },
     {
       "id": 11302746,
@@ -111,8 +111,8 @@
       "rank": 9,
       "last_rank": 6,
       "rank_sort": 9,
-      "event_total": 59,
-      "total": 320
+      "event_total": 61,
+      "total": 322
     },
     {
       "id": 11303169,
@@ -122,8 +122,8 @@
       "rank": 10,
       "last_rank": 10,
       "rank_sort": 10,
-      "event_total": 81,
-      "total": 316
+      "event_total": 83,
+      "total": 318
     },
     {
       "id": 11298366,
@@ -133,8 +133,8 @@
       "rank": 11,
       "last_rank": 11,
       "rank_sort": 11,
-      "event_total": 72,
-      "total": 306
+      "event_total": 74,
+      "total": 308
     },
     {
       "id": 11049055,
@@ -144,8 +144,8 @@
       "rank": 12,
       "last_rank": 12,
       "rank_sort": 12,
-      "event_total": 64,
-      "total": 296
+      "event_total": 66,
+      "total": 298
     },
     {
       "id": 11305633,
@@ -155,8 +155,8 @@
       "rank": 13,
       "last_rank": 12,
       "rank_sort": 13,
-      "event_total": 54,
-      "total": 286
+      "event_total": 56,
+      "total": 288
     },
     {
       "id": 11298381,
@@ -166,8 +166,8 @@
       "rank": 14,
       "last_rank": 15,
       "rank_sort": 14,
-      "event_total": 59,
-      "total": 281
+      "event_total": 65,
+      "total": 287
     },
     {
       "id": 11134514,
@@ -177,8 +177,8 @@
       "rank": 15,
       "last_rank": 17,
       "rank_sort": 15,
-      "event_total": 76,
-      "total": 278
+      "event_total": 78,
+      "total": 280
     },
     {
       "id": 11302927,
@@ -188,8 +188,8 @@
       "rank": 16,
       "last_rank": 14,
       "rank_sort": 16,
-      "event_total": 52,
-      "total": 276
+      "event_total": 55,
+      "total": 279
     },
     {
       "id": 9971421,
@@ -199,8 +199,8 @@
       "rank": 17,
       "last_rank": 16,
       "rank_sort": 17,
-      "event_total": 56,
-      "total": 264
+      "event_total": 58,
+      "total": 266
     },
     {
       "id": 11300892,
@@ -210,11 +210,18 @@
       "rank": 18,
       "last_rank": 18,
       "rank_sort": 18,
-      "event_total": 48,
-      "total": 250
+      "event_total": 50,
+      "total": 252
     }
   ],
   "news": [
+    {
+      "title": "Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cxj05vve9lr1o?at_medium=RSS&at_campaign=rss",
+      "description": "Alysson scores twice as 10-man Aston Villa extend their unbeaten run to 12 Premier League games with victory over Chelsea in a dramatic match at Stamford Bridge.",
+      "pubDate": "Mon, 21 Dec 2026 22:52:40 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Arsenal edge five-goal contest to leave Man Utd bottom at Christmas",
       "link": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss",
@@ -276,13 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/videos/cmy8611vnp78o?at_medium=RSS&at_campaign=rss",
       "description": "Substitute Tatsuhiro Sakamoto's 89th-minute equaliser earns Coventry City a 1-1 away draw at Bournemouth, as Marco Rose's side go six games without a win in all competitions.",
       "pubDate": "Sat, 19 Dec 2026 20:00:40 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Hull punish Spurs' early errors to extend unbeaten run",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo?at_medium=RSS&at_campaign=rss",
-      "description": "Hull climb to sixth in the Premier League after capitalising on two first-half errors to beat Tottenham 2-0, extending their unbeaten run to five matches. Goalkeeper Antonin Kinsky's 10th-minute own goal was followed by an Oli McBurnie penalty after a Mohammed Kudus handball.",
-      "pubDate": "Mon, 14 Dec 2026 22:32:57 GMT",
       "source": "BBC Sport"
     }
   ]
