@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T13:45:37.599Z",
+  "updated_at": "2026-12-26T18:40:19.567Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
@@ -23,8 +23,8 @@
       "rank": 1,
       "last_rank": 1,
       "rank_sort": 1,
-      "event_total": 8,
-      "total": 388
+      "event_total": 41,
+      "total": 421
     },
     {
       "id": 11303325,
@@ -34,8 +34,8 @@
       "rank": 2,
       "last_rank": 3,
       "rank_sort": 2,
-      "event_total": 8,
-      "total": 381
+      "event_total": 38,
+      "total": 411
     },
     {
       "id": 1720853,
@@ -45,8 +45,8 @@
       "rank": 3,
       "last_rank": 2,
       "rank_sort": 3,
-      "event_total": 0,
-      "total": 379
+      "event_total": 32,
+      "total": 411
     },
     {
       "id": 11302916,
@@ -56,8 +56,19 @@
       "rank": 4,
       "last_rank": 4,
       "rank_sort": 4,
-      "event_total": 8,
-      "total": 354
+      "event_total": 33,
+      "total": 379
+    },
+    {
+      "id": 9799371,
+      "entry": 9799371,
+      "entry_name": "chair",
+      "player_name": "Dhruv Joshi",
+      "rank": 5,
+      "last_rank": 8,
+      "rank_sort": 5,
+      "event_total": 46,
+      "total": 371
     },
     {
       "id": 11306997,
@@ -66,31 +77,20 @@
       "player_name": "Hecker _PR",
       "rank": 5,
       "last_rank": 5,
-      "rank_sort": 5,
-      "event_total": 1,
-      "total": 345
+      "rank_sort": 6,
+      "event_total": 27,
+      "total": 371
     },
     {
       "id": 11302883,
       "entry": 11302883,
       "entry_name": "Akshat's Team",
       "player_name": "Akshat M",
-      "rank": 6,
-      "last_rank": 6,
-      "rank_sort": 6,
-      "event_total": 0,
-      "total": 334
-    },
-    {
-      "id": 9799371,
-      "entry": 9799371,
-      "entry_name": "chair",
-      "player_name": "Dhruv Joshi",
       "rank": 7,
-      "last_rank": 8,
+      "last_rank": 6,
       "rank_sort": 7,
-      "event_total": 8,
-      "total": 333
+      "event_total": 28,
+      "total": 362
     },
     {
       "id": 11306205,
@@ -100,107 +100,107 @@
       "rank": 8,
       "last_rank": 7,
       "rank_sort": 8,
-      "event_total": 1,
-      "total": 329
-    },
-    {
-      "id": 11302746,
-      "entry": 11302746,
-      "entry_name": "beru",
-      "player_name": "Aryan Choudhary",
-      "rank": 9,
-      "last_rank": 9,
-      "rank_sort": 9,
-      "event_total": 0,
-      "total": 322
+      "event_total": 25,
+      "total": 353
     },
     {
       "id": 11303169,
       "entry": 11303169,
       "entry_name": "Varun's Team",
       "player_name": "Varun Siddam",
-      "rank": 10,
+      "rank": 9,
       "last_rank": 10,
-      "rank_sort": 10,
-      "event_total": 1,
-      "total": 319
-    },
-    {
-      "id": 11298381,
-      "entry": 11298381,
-      "entry_name": "Omkar's Team",
-      "player_name": "Omkar Swamy",
-      "rank": 11,
-      "last_rank": 12,
-      "rank_sort": 11,
-      "event_total": 16,
-      "total": 318
+      "rank_sort": 9,
+      "event_total": 33,
+      "total": 351
     },
     {
       "id": 11298366,
       "entry": 11298366,
       "entry_name": "Sreesh's team",
       "player_name": "Sreesh Srikanth",
-      "rank": 12,
+      "rank": 10,
       "last_rank": 11,
-      "rank_sort": 12,
-      "event_total": 8,
-      "total": 308
+      "rank_sort": 10,
+      "event_total": 48,
+      "total": 348
     },
     {
       "id": 11049055,
       "entry": 11049055,
       "entry_name": "AFC",
       "player_name": "Adish Das",
-      "rank": 13,
+      "rank": 11,
       "last_rank": 13,
-      "rank_sort": 13,
-      "event_total": 8,
-      "total": 307
+      "rank_sort": 11,
+      "event_total": 43,
+      "total": 342
     },
     {
-      "id": 11305633,
-      "entry": 11305633,
-      "entry_name": "Tony Team",
-      "player_name": "Rohan Tony",
-      "rank": 14,
-      "last_rank": 14,
-      "rank_sort": 14,
-      "event_total": 0,
-      "total": 288
+      "id": 11298381,
+      "entry": 11298381,
+      "entry_name": "Omkar's Team",
+      "player_name": "Omkar Swamy",
+      "rank": 12,
+      "last_rank": 12,
+      "rank_sort": 12,
+      "event_total": 39,
+      "total": 341
+    },
+    {
+      "id": 11302746,
+      "entry": 11302746,
+      "entry_name": "beru",
+      "player_name": "Aryan Choudhary",
+      "rank": 13,
+      "last_rank": 9,
+      "rank_sort": 13,
+      "event_total": 18,
+      "total": 340
     },
     {
       "id": 11302927,
       "entry": 11302927,
       "entry_name": "mallu_represent",
       "player_name": "Nived Nair",
-      "rank": 15,
+      "rank": 14,
       "last_rank": 16,
-      "rank_sort": 15,
-      "event_total": 8,
-      "total": 287
+      "rank_sort": 14,
+      "event_total": 34,
+      "total": 313
     },
     {
-      "id": 9971421,
-      "entry": 9971421,
-      "entry_name": "unactivated_liver",
-      "player_name": "rishon rejish",
-      "rank": 16,
-      "last_rank": 17,
-      "rank_sort": 16,
-      "event_total": 2,
-      "total": 268
+      "id": 11305633,
+      "entry": 11305633,
+      "entry_name": "Tony Team",
+      "player_name": "Rohan Tony",
+      "rank": 15,
+      "last_rank": 14,
+      "rank_sort": 15,
+      "event_total": 20,
+      "total": 308
     },
     {
       "id": 11134514,
       "entry": 11134514,
       "entry_name": "Sunrisers Manchester",
       "player_name": "Rishabh P",
-      "rank": 17,
+      "rank": 16,
       "last_rank": 15,
+      "rank_sort": 16,
+      "event_total": 22,
+      "total": 286
+    },
+    {
+      "id": 9971421,
+      "entry": 9971421,
+      "entry_name": "unactivated_liver",
+      "player_name": "rishon rejish",
+      "rank": 17,
+      "last_rank": 17,
       "rank_sort": 17,
-      "event_total": 1,
-      "total": 265
+      "event_total": 18,
+      "total": 284
     },
     {
       "id": 11300892,
@@ -210,11 +210,53 @@
       "rank": 18,
       "last_rank": 18,
       "rank_sort": 18,
-      "event_total": 0,
-      "total": 252
+      "event_total": 26,
+      "total": 278
     }
   ],
   "news": [
+    {
+      "title": "'Absolute calamity' - where does Gruev rank in list of shocking own goals?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cmvggpk43q1vo?at_medium=RSS&at_campaign=rss",
+      "description": "Leeds United's Ilia Gruev scored a calamitous own goal in their defeat at Aston Villa - where does it rank in the list of shocking own goals?",
+      "pubDate": "Sat, 26 Dec 2026 16:28:27 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Pochettino wants Man Utd players to ignore transfer rumours",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6800v9kz447o?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United head coach Mauricio Pochettino tells his squad not to listen to transfer rumours, saying his \"office is open 24/7\" if players are concerned about their futures.",
+      "pubDate": "Sat, 26 Dec 2026 15:56:53 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Garnacho wants to leave Villa in January - Emery",
+      "link": "https://www.bbc.co.uk/sport/football/articles/ckx22vxv7l0xo?at_medium=RSS&at_campaign=rss",
+      "description": "Aston Villa boss Unai Emery says Alejandro Garnacho wants to leave the club in the January transfer window.",
+      "pubDate": "Sat, 26 Dec 2026 16:51:39 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Why Donnarumma is struggling - and what Man City should do",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cm4gg503g18yo?at_medium=RSS&at_campaign=rss",
+      "description": "Tony Pulis explains how he would deal with a goalkeeper who is making as many mistakes as Manchester City's Gianluigi Donnarumma has this season.",
+      "pubDate": "Sat, 26 Dec 2026 08:28:00 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "The reasons behind Liverpool's curious running stats",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cx8ddj6vj82no?at_medium=RSS&at_campaign=rss",
+      "description": "Liverpool are running less than their Premier League rivals but sprinting more - are they working smarter or is Andoni Iraola having to compromise?",
+      "pubDate": "Sat, 26 Dec 2026 06:25:23 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Sutton's predictions v Everything Everything drummer Michael Spearman",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport football expert Chris Sutton takes on Everything Everything drummer Michael Spearman, plus the BBC readers and AI, with his predictions for this weekend's Premier League fixtures.",
+      "pubDate": "Thu, 24 Dec 2026 13:56:24 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run",
       "link": "https://www.bbc.co.uk/sport/football/videos/cxj05vve9lr1o?at_medium=RSS&at_campaign=rss",
@@ -241,48 +283,6 @@
       "link": "https://www.bbc.co.uk/sport/football/videos/cqn7088ev33eo?at_medium=RSS&at_campaign=rss",
       "description": "Liam Delap gets on the scoresheet as Nottingham Forest hang on to claim a deserved 2-1 win over Everton at the City Ground to move five points clear of the Premier League relegation zone.",
       "pubDate": "Sun, 20 Dec 2026 20:30:09 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Brighton dismantle Ipswich to bring O'Neil's reign to an end",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c9rkkm27rn2po?at_medium=RSS&at_campaign=rss",
-      "description": "A Diego Gomez double powers Brighton to a 4-0 win which leaves Fabian Hurzeler's side sitting third in the Premier League table at Christmas, while a tenth game without a win ends Gary O'Neil's time in charge at Ipswich Town.",
-      "pubDate": "Sun, 20 Dec 2026 20:02:26 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Gakpo nets twice as Liverpool beat Spurs to keep pressure on top two",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cx8dvllr906vo?at_medium=RSS&at_campaign=rss",
-      "description": "Cody Gakpo's double gives Liverpool a 2-1 win over Tottenham in a tightly contested fixture, to move third in the Premier League.",
-      "pubDate": "Sat, 19 Dec 2026 20:17:15 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Haaland scores twice as Man City beat Hull to keep pressure on Arsenal",
-      "link": "https://www.bbc.co.uk/sport/football/videos/ck868ee7wx5no?at_medium=RSS&at_campaign=rss",
-      "description": "Erling Haaland scores either side of half-time to give Manchester City just their second win in the Premier League in two months, with a 2-1 victory over Hull City at the Etihad to move to within three points of champions Arsenal at the top of the table.",
-      "pubDate": "Sat, 19 Dec 2026 20:00:18 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Barnes scores twice as Newcastle come back to thrash Brentford",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cw7v2vjddpv5o?at_medium=RSS&at_campaign=rss",
-      "description": "Harvey Barnes scores twice as Newcastle United come from behind to beat 10-man Brentford 4-1 at the Gtech Community Stadium in the Premier League.",
-      "pubDate": "Sat, 19 Dec 2026 20:00:34 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Calvert-Lewin at the double as Leeds see off 10-man Fulham",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cmq5v990lle9o?at_medium=RSS&at_campaign=rss",
-      "description": "Dominic Calvert-Lewin scores twice as Leeds United beat 10-man Fulham 3-0 at Elland Road, to move up to fifth in the Premier League table.",
-      "pubDate": "Sat, 19 Dec 2026 20:00:31 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Coventry earn late point to extend Bournemouth's winless run",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cmy8611vnp78o?at_medium=RSS&at_campaign=rss",
-      "description": "Substitute Tatsuhiro Sakamoto's 89th-minute equaliser earns Coventry City a 1-1 away draw at Bournemouth, as Marco Rose's side go six games without a win in all competitions.",
-      "pubDate": "Sat, 19 Dec 2026 20:00:40 GMT",
       "source": "BBC Sport"
     }
   ]
