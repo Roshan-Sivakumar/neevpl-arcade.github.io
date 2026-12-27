@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T20:05:02.777Z",
+  "updated_at": "2026-12-27T23:56:37.372Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
     "finished": false,
     "deadline_time": "2026-12-26T11:00:00Z",
-    "average_entry_score": 42,
-    "highest_score": 118
+    "average_entry_score": 57,
+    "highest_score": 136
   },
   "league": {
     "id": 2497227,
@@ -23,8 +23,8 @@
       "rank": 1,
       "last_rank": 1,
       "rank_sort": 1,
-      "event_total": 69,
-      "total": 449
+      "event_total": 70,
+      "total": 450
     },
     {
       "id": 11303325,
@@ -56,8 +56,8 @@
       "rank": 4,
       "last_rank": 4,
       "rank_sort": 4,
-      "event_total": 61,
-      "total": 407
+      "event_total": 67,
+      "total": 413
     },
     {
       "id": 11302883,
@@ -78,8 +78,8 @@
       "rank": 6,
       "last_rank": 5,
       "rank_sort": 6,
-      "event_total": 57,
-      "total": 401
+      "event_total": 58,
+      "total": 402
     },
     {
       "id": 9799371,
@@ -89,8 +89,8 @@
       "rank": 7,
       "last_rank": 8,
       "rank_sort": 7,
-      "event_total": 71,
-      "total": 396
+      "event_total": 72,
+      "total": 397
     },
     {
       "id": 11306205,
@@ -100,30 +100,30 @@
       "rank": 8,
       "last_rank": 7,
       "rank_sort": 8,
-      "event_total": 57,
-      "total": 385
-    },
-    {
-      "id": 11049055,
-      "entry": 11049055,
-      "entry_name": "AFC",
-      "player_name": "Adish Das",
-      "rank": 9,
-      "last_rank": 13,
-      "rank_sort": 9,
-      "event_total": 80,
-      "total": 379
+      "event_total": 63,
+      "total": 391
     },
     {
       "id": 11303169,
       "entry": 11303169,
       "entry_name": "Varun's Team",
       "player_name": "Varun Siddam",
-      "rank": 10,
+      "rank": 9,
       "last_rank": 10,
+      "rank_sort": 9,
+      "event_total": 62,
+      "total": 380
+    },
+    {
+      "id": 11049055,
+      "entry": 11049055,
+      "entry_name": "AFC",
+      "player_name": "Adish Das",
+      "rank": 10,
+      "last_rank": 13,
       "rank_sort": 10,
-      "event_total": 60,
-      "total": 378
+      "event_total": 80,
+      "total": 379
     },
     {
       "id": 11302746,
@@ -144,8 +144,8 @@
       "rank": 12,
       "last_rank": 11,
       "rank_sort": 12,
-      "event_total": 69,
-      "total": 369
+      "event_total": 70,
+      "total": 370
     },
     {
       "id": 11298381,
@@ -155,8 +155,8 @@
       "rank": 13,
       "last_rank": 12,
       "rank_sort": 13,
-      "event_total": 60,
-      "total": 362
+      "event_total": 59,
+      "total": 361
     },
     {
       "id": 11305633,
@@ -166,8 +166,8 @@
       "rank": 14,
       "last_rank": 14,
       "rank_sort": 14,
-      "event_total": 39,
-      "total": 327
+      "event_total": 41,
+      "total": 329
     },
     {
       "id": 11302927,
@@ -177,8 +177,8 @@
       "rank": 15,
       "last_rank": 16,
       "rank_sort": 15,
-      "event_total": 44,
-      "total": 323
+      "event_total": 45,
+      "total": 324
     },
     {
       "id": 11134514,
@@ -188,7 +188,18 @@
       "rank": 16,
       "last_rank": 15,
       "rank_sort": 16,
-      "event_total": 27,
+      "event_total": 28,
+      "total": 292
+    },
+    {
+      "id": 9971421,
+      "entry": 9971421,
+      "entry_name": "unactivated_liver",
+      "player_name": "rishon rejish",
+      "rank": 17,
+      "last_rank": 17,
+      "rank_sort": 17,
+      "event_total": 25,
       "total": 291
     },
     {
@@ -196,37 +207,61 @@
       "entry": 11300892,
       "entry_name": "Vidhatru's Team",
       "player_name": "Vidhatru Donthi",
-      "rank": 17,
-      "last_rank": 18,
-      "rank_sort": 17,
-      "event_total": 38,
-      "total": 290
-    },
-    {
-      "id": 9971421,
-      "entry": 9971421,
-      "entry_name": "unactivated_liver",
-      "player_name": "rishon rejish",
       "rank": 18,
-      "last_rank": 17,
+      "last_rank": 18,
       "rank_sort": 18,
-      "event_total": 24,
+      "event_total": 38,
       "total": 290
     }
   ],
   "news": [
     {
+      "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
+      "link": "https://www.bbc.co.uk/sport/football/articles/ck86634eg437o?at_medium=RSS&at_campaign=rss",
+      "description": "Arsenal are top of the Premier League, but nine games without a clean sheet has given their title rivals hope.",
+      "pubDate": "Sun, 27 Dec 2026 23:21:56 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss",
+      "description": "Marcus Rashford ends his 756-day wait for a Manchester United goal - but no corners have been turned just yet, writes Simon Stone.",
+      "pubDate": "Sun, 27 Dec 2026 21:11:37 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "'VAR needs more cameras' - Frank unhappy but was Havertz goal handball?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cqrkkej1kjmro?at_medium=RSS&at_campaign=rss",
+      "description": "Crystal Palace boss Thomas Frank praises his side's performance against Arsenal, but feels the Premier League leaders' goal should have been ruled out for handball.",
+      "pubDate": "Sun, 27 Dec 2026 23:01:46 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Disasi defiant, Tzolis struggles - Palace v Arsenal ratings",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cr744enppxeeo?at_medium=RSS&at_campaign=rss",
+      "description": "How Crystal Palace and Arsenal's players rated following their Premier League draw at Selhurst Park.",
+      "pubDate": "Sun, 27 Dec 2026 21:09:17 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "'I hate myself today' - Glasner 'upset' at Man Utd goals",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss",
+      "description": "Nottingham Forest boss Oliver Glasner says he is to blame for Manchester United's goals in Sunday's 2-0 defeat at Old Trafford.",
+      "pubDate": "Sun, 27 Dec 2026 21:30:29 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "A rare win - but who rated highest for Man Utd against Nottm Forest?",
       "link": "https://www.bbc.co.uk/sport/football/articles/cwyvv44ddpyqo?at_medium=RSS&at_campaign=rss",
       "description": "Youri Tielemans and Marcus Rashford scored in Manchester United's win against Nottingham Forest - here's how the players rated at Old Trafford.",
-      "pubDate": "Sun, 27 Dec 2026 18:24:04 GMT",
+      "pubDate": "Sun, 27 Dec 2026 21:30:23 GMT",
       "source": "BBC Sport"
     },
     {
       "title": "'Lethal' Joao Pedro returns in style - did Rogers predict it with FPL reveal?",
       "link": "https://www.bbc.co.uk/sport/football/articles/cwm221j3nvvjo?at_medium=RSS&at_campaign=rss",
-      "description": "Joao Pedro marked his Chelsea return after two months out with a goal.",
-      "pubDate": "Sun, 27 Dec 2026 18:07:23 GMT",
+      "description": "Joao Pedro marked his Chelsea return after two months out with a goal - did Morgan Rogers give him a Fantasy Premier League boost beforehand?",
+      "pubDate": "Sun, 27 Dec 2026 21:32:06 GMT",
       "source": "BBC Sport"
     },
     {
@@ -244,45 +279,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "'Absolute calamity' - where does Gruev rank in list of shocking own goals?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmvggpk43q1vo?at_medium=RSS&at_campaign=rss",
-      "description": "Leeds United's Ilia Gruev scored a calamitous own goal in their defeat at Aston Villa - where does it rank in the list of shocking own goals?",
-      "pubDate": "Sat, 26 Dec 2026 16:28:27 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Rooney says Moyes criticism is unfair, but can he survive latest slump?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo?at_medium=RSS&at_campaign=rss",
-      "description": "Boos greeted the final whistle at Everton as they lost to Sunderland, extending their winless run to seven games, but can David Moyes turn things around?",
-      "pubDate": "Sat, 26 Dec 2026 19:22:15 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Cool Haaland, hapless Donnarumma - Newcastle v Man City player ratings",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmzxxd5jvzkxo?at_medium=RSS&at_campaign=rss",
-      "description": "How Newcastle and Man City players rated following their Premier League match.",
-      "pubDate": "Sat, 26 Dec 2026 22:00:02 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Ngumoha shines but Isak poor - player ratings for Hull v Liverpool",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm7886yxy2qpo?at_medium=RSS&at_campaign=rss",
-      "description": "How Hull and Liverpool players rated after they played out a 1-1 draw in the Premier League.",
-      "pubDate": "Sat, 26 Dec 2026 19:34:43 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Doku spares Donnarumma's blushes as Man City beat Newcastle",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cke89lll3pqzo?at_medium=RSS&at_campaign=rss",
-      "description": "Jeremy Doku's brilliant curling effort cancels out another Gianluigi Donnarumma howler, as Manchester City defeat Newcastle United 2-1 to win back-to-back games in the Premier League for the first time since October.",
-      "pubDate": "Sat, 26 Dec 2026 22:37:47 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Contentious Hull equaliser earns draw with Liverpool",
-      "link": "https://www.bbc.co.uk/sport/football/videos/cxr5g111v2dlo?at_medium=RSS&at_campaign=rss",
-      "description": "Hull City come from behind to earn a 1-1 draw with Liverpool, with the equaliser coming as the visitors are momentarily forced to defend with ten men due to play being stopped for a foul on Joe Gomez.",
-      "pubDate": "Sat, 26 Dec 2026 22:37:30 GMT",
+      "title": "Disasi header earns Palace deserved draw against Arsenal",
+      "link": "https://www.bbc.co.uk/sport/football/videos/c3n0lwww9nkno?at_medium=RSS&at_campaign=rss",
+      "description": "Arsenal are held to a frustrating draw by struggling Crystal Palace at Selhurst Park, meaning their advantage at the top of the Premier League is down to four points.",
+      "pubDate": "Sun, 27 Dec 2026 21:32:28 GMT",
       "source": "BBC Sport"
     }
   ]
