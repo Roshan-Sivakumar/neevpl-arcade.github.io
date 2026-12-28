@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T23:56:37.372Z",
+  "updated_at": "2026-12-28T05:39:15.597Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
@@ -212,9 +212,27 @@
       "rank_sort": 18,
       "event_total": 38,
       "total": 290
+    },
+    {
+      "id": 11352647,
+      "entry": 11352647,
+      "entry_name": "Roshan's Team",
+      "player_name": "Roshan Sivakumar",
+      "rank": 19,
+      "last_rank": 0,
+      "rank_sort": 19,
+      "event_total": 45,
+      "total": 279
     }
   ],
   "news": [
+    {
+      "title": "Who has made Troy's Premier League team of the week?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c9kggrzydz8ko?at_medium=RSS&at_campaign=rss",
+      "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
+      "pubDate": "Sun, 27 Dec 2026 23:56:04 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
       "link": "https://www.bbc.co.uk/sport/football/articles/ck86634eg437o?at_medium=RSS&at_campaign=rss",
@@ -269,13 +287,6 @@
       "link": "https://www.bbc.co.uk/sport/articles/cv366e94dpn1o?at_medium=RSS&at_campaign=rss",
       "description": "Manchester City boss Enzo Maresca concedes goalkeeper Gianluigi Donnarumma may need a rest after making another error against Newcastle.",
       "pubDate": "Sat, 26 Dec 2026 23:41:23 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss",
-      "description": "Andoni Iraola says referee Darren England made \"a lot of mistakes in a row\" leading up to Hull's equaliser against Liverpool.",
-      "pubDate": "Sat, 26 Dec 2026 21:16:32 GMT",
       "source": "BBC Sport"
     },
     {
