@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T05:39:15.597Z",
+  "updated_at": "2026-12-28T14:52:25.975Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
-    "finished": false,
+    "finished": true,
     "deadline_time": "2026-12-26T11:00:00Z",
-    "average_entry_score": 57,
+    "average_entry_score": 60,
     "highest_score": 136
   },
   "league": {
@@ -67,8 +67,8 @@
       "rank": 5,
       "last_rank": 6,
       "rank_sort": 5,
-      "event_total": 72,
-      "total": 406
+      "event_total": 73,
+      "total": 407
     },
     {
       "id": 11306997,
@@ -133,8 +133,8 @@
       "rank": 11,
       "last_rank": 9,
       "rank_sort": 11,
-      "event_total": 50,
-      "total": 372
+      "event_total": 52,
+      "total": 374
     },
     {
       "id": 11298366,
@@ -155,8 +155,8 @@
       "rank": 13,
       "last_rank": 12,
       "rank_sort": 13,
-      "event_total": 59,
-      "total": 361
+      "event_total": 64,
+      "total": 366
     },
     {
       "id": 11305633,
@@ -166,8 +166,8 @@
       "rank": 14,
       "last_rank": 14,
       "rank_sort": 14,
-      "event_total": 41,
-      "total": 329
+      "event_total": 50,
+      "total": 338
     },
     {
       "id": 11302927,
@@ -188,8 +188,8 @@
       "rank": 16,
       "last_rank": 15,
       "rank_sort": 16,
-      "event_total": 28,
-      "total": 292
+      "event_total": 46,
+      "total": 310
     },
     {
       "id": 9971421,
@@ -221,11 +221,18 @@
       "rank": 19,
       "last_rank": 0,
       "rank_sort": 19,
-      "event_total": 45,
-      "total": 279
+      "event_total": 46,
+      "total": 280
     }
   ],
   "news": [
+    {
+      "title": "McNulty's Premier League half-term report: How have teams fared so far?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport chief football writer Phil McNulty gives his verdict on every Premier League team so far this season.",
+      "pubDate": "Mon, 28 Dec 2026 12:02:20 GMT",
+      "source": "BBC Sport"
+    },
     {
       "title": "Who has made Troy's Premier League team of the week?",
       "link": "https://www.bbc.co.uk/sport/football/articles/c9kggrzydz8ko?at_medium=RSS&at_campaign=rss",
@@ -280,13 +287,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/cwm221j3nvvjo?at_medium=RSS&at_campaign=rss",
       "description": "Joao Pedro marked his Chelsea return after two months out with a goal - did Morgan Rogers give him a Fantasy Premier League boost beforehand?",
       "pubDate": "Sun, 27 Dec 2026 21:32:06 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Another 'huge mistake' - even Maresca says Donnarumma may need rest",
-      "link": "https://www.bbc.co.uk/sport/articles/cv366e94dpn1o?at_medium=RSS&at_campaign=rss",
-      "description": "Manchester City boss Enzo Maresca concedes goalkeeper Gianluigi Donnarumma may need a rest after making another error against Newcastle.",
-      "pubDate": "Sat, 26 Dec 2026 23:41:23 GMT",
       "source": "BBC Sport"
     },
     {
