@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T00:06:21.235Z",
+  "updated_at": "2026-12-29T07:09:27.608Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
@@ -227,6 +227,13 @@
   ],
   "news": [
     {
+      "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport analyses the circumstances that might dictate Arsenal's transfer business next month and in future windows.",
+      "pubDate": "Tue, 29 Dec 2026 06:53:11 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Everton owners at heart of crisis - but Moyes must also take blame",
       "link": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o?at_medium=RSS&at_campaign=rss",
       "description": "Everton's absent owners are at the heart of the club's latest crisis - but manager David Moyes cannot escape responsibility, says chief football writer Phil McNulty.",
@@ -287,13 +294,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss",
       "description": "Nottingham Forest boss Oliver Glasner says he is to blame for Manchester United's goals in Sunday's 2-0 defeat at Old Trafford.",
       "pubDate": "Sun, 27 Dec 2026 21:30:29 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "A rare win - but who rated highest for Man Utd against Nottm Forest?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwyvv44ddpyqo?at_medium=RSS&at_campaign=rss",
-      "description": "Youri Tielemans and Marcus Rashford scored in Manchester United's win against Nottingham Forest - here's how the players rated at Old Trafford.",
-      "pubDate": "Sun, 27 Dec 2026 21:30:23 GMT",
       "source": "BBC Sport"
     }
   ]
