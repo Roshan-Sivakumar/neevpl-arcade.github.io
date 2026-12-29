@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T14:52:25.975Z",
+  "updated_at": "2026-12-29T00:06:21.235Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
@@ -227,6 +227,13 @@
   ],
   "news": [
     {
+      "title": "Everton owners at heart of crisis - but Moyes must also take blame",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o?at_medium=RSS&at_campaign=rss",
+      "description": "Everton's absent owners are at the heart of the club's latest crisis - but manager David Moyes cannot escape responsibility, says chief football writer Phil McNulty.",
+      "pubDate": "Mon, 28 Dec 2026 19:25:37 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "McNulty's Premier League half-term report: How have teams fared so far?",
       "link": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss",
       "description": "BBC Sport chief football writer Phil McNulty gives his verdict on every Premier League team so far this season.",
@@ -234,10 +241,17 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Who has made Troy's Premier League team of the week?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c9kggrzydz8ko?at_medium=RSS&at_campaign=rss",
-      "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
-      "pubDate": "Sun, 27 Dec 2026 23:56:04 GMT",
+      "title": "Sutton's predictions v superstar DJ Paul Oakenfold",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6700jl72718o?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport football expert Chris Sutton takes on superstar DJ Paul Oakenfold, plus the BBC readers and AI, with his predictions for the midweek Premier League fixtures.",
+      "pubDate": "Mon, 28 Dec 2026 16:21:26 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Man Utd transfer stance could open door to Amad exit",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cqzrrl5lxvlgo?at_medium=RSS&at_campaign=rss",
+      "description": "Manchester United are open to the idea of selling Amad Diallo next month if it generates funds to bolster Mauricio Pochettino's squad.",
+      "pubDate": "Mon, 28 Dec 2026 17:25:57 GMT",
       "source": "BBC Sport"
     },
     {
@@ -245,6 +259,13 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/ck86634eg437o?at_medium=RSS&at_campaign=rss",
       "description": "Arsenal are top of the Premier League, but nine games without a clean sheet has given their title rivals hope.",
       "pubDate": "Sun, 27 Dec 2026 23:21:56 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Who has made Troy's Premier League team of the week?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c9kggrzydz8ko?at_medium=RSS&at_campaign=rss",
+      "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
+      "pubDate": "Sun, 27 Dec 2026 23:56:04 GMT",
       "source": "BBC Sport"
     },
     {
@@ -262,13 +283,6 @@
       "source": "BBC Sport"
     },
     {
-      "title": "Disasi defiant, Tzolis struggles - Palace v Arsenal ratings",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cr744enppxeeo?at_medium=RSS&at_campaign=rss",
-      "description": "How Crystal Palace and Arsenal's players rated following their Premier League draw at Selhurst Park.",
-      "pubDate": "Sun, 27 Dec 2026 21:09:17 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "'I hate myself today' - Glasner 'upset' at Man Utd goals",
       "link": "https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss",
       "description": "Nottingham Forest boss Oliver Glasner says he is to blame for Manchester United's goals in Sunday's 2-0 defeat at Old Trafford.",
@@ -280,20 +294,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/cwyvv44ddpyqo?at_medium=RSS&at_campaign=rss",
       "description": "Youri Tielemans and Marcus Rashford scored in Manchester United's win against Nottingham Forest - here's how the players rated at Old Trafford.",
       "pubDate": "Sun, 27 Dec 2026 21:30:23 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'Lethal' Joao Pedro returns in style - did Rogers predict it with FPL reveal?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwm221j3nvvjo?at_medium=RSS&at_campaign=rss",
-      "description": "Joao Pedro marked his Chelsea return after two months out with a goal - did Morgan Rogers give him a Fantasy Premier League boost beforehand?",
-      "pubDate": "Sun, 27 Dec 2026 21:32:06 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Disasi header earns Palace deserved draw against Arsenal",
-      "link": "https://www.bbc.co.uk/sport/football/videos/c3n0lwww9nkno?at_medium=RSS&at_campaign=rss",
-      "description": "Arsenal are held to a frustrating draw by struggling Crystal Palace at Selhurst Park, meaning their advantage at the top of the Premier League is down to four points.",
-      "pubDate": "Sun, 27 Dec 2026 21:32:28 GMT",
       "source": "BBC Sport"
     }
   ]
