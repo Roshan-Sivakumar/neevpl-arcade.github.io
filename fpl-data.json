@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:09:27.608Z",
+  "updated_at": "2026-12-29T15:47:43.757Z",
   "current_gw": 17,
   "gw_meta": {
     "name": "Gameweek 17",
@@ -227,6 +227,27 @@
   ],
   "news": [
     {
+      "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c90kkgz05eg3o?at_medium=RSS&at_campaign=rss",
+      "description": "Chelsea defender Wesley Fofana apologises to fans, saying it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.",
+      "pubDate": "Tue, 29 Dec 2026 14:17:07 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "The potential striker signings that could save a club's season",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cq9vvm2yjp9yo?at_medium=RSS&at_campaign=rss",
+      "description": "BBC Sport looks at some of the strikers who could be available this January.",
+      "pubDate": "Tue, 29 Dec 2026 08:21:46 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Pogba urges legends to stop 'killing' Man Utd in media",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c3lyyd8g4v44o?at_medium=RSS&at_campaign=rss",
+      "description": "Former Manchester United midfielder Paul Pogba urges ex-players to stop \"killing\" the current squad in the media amid the club's struggles this season.",
+      "pubDate": "Tue, 29 Dec 2026 11:39:58 GMT",
+      "source": "BBC Sport"
+    },
+    {
       "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
       "link": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o?at_medium=RSS&at_campaign=rss",
       "description": "BBC Sport analyses the circumstances that might dictate Arsenal's transfer business next month and in future windows.",
@@ -273,27 +294,6 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/c9kggrzydz8ko?at_medium=RSS&at_campaign=rss",
       "description": "After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?",
       "pubDate": "Sun, 27 Dec 2026 23:56:04 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss",
-      "description": "Marcus Rashford ends his 756-day wait for a Manchester United goal - but no corners have been turned just yet, writes Simon Stone.",
-      "pubDate": "Sun, 27 Dec 2026 21:11:37 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'VAR needs more cameras' - Frank unhappy but was Havertz goal handball?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cqrkkej1kjmro?at_medium=RSS&at_campaign=rss",
-      "description": "Crystal Palace boss Thomas Frank praises his side's performance against Arsenal, but feels the Premier League leaders' goal should have been ruled out for handball.",
-      "pubDate": "Sun, 27 Dec 2026 23:01:46 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "'I hate myself today' - Glasner 'upset' at Man Utd goals",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss",
-      "description": "Nottingham Forest boss Oliver Glasner says he is to blame for Manchester United's goals in Sunday's 2-0 defeat at Old Trafford.",
-      "pubDate": "Sun, 27 Dec 2026 21:30:29 GMT",
       "source": "BBC Sport"
     }
   ]
