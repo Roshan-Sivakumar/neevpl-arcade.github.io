@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T09:55:58.308Z",
+  "updated_at": "2026-12-30T21:25:21.188Z",
   "current_gw": 18,
   "gw_meta": {
     "name": "Gameweek 18",
@@ -23,8 +23,8 @@
       "rank": 1,
       "last_rank": 1,
       "rank_sort": 1,
-      "event_total": 24,
-      "total": 474
+      "event_total": 67,
+      "total": 517
     },
     {
       "id": 11303325,
@@ -34,8 +34,8 @@
       "rank": 2,
       "last_rank": 2,
       "rank_sort": 2,
-      "event_total": 25,
-      "total": 468
+      "event_total": 48,
+      "total": 491
     },
     {
       "id": 1720853,
@@ -45,8 +45,8 @@
       "rank": 3,
       "last_rank": 3,
       "rank_sort": 3,
-      "event_total": 23,
-      "total": 460
+      "event_total": 41,
+      "total": 478
     },
     {
       "id": 11302916,
@@ -56,30 +56,30 @@
       "rank": 4,
       "last_rank": 4,
       "rank_sort": 4,
-      "event_total": 28,
-      "total": 441
-    },
-    {
-      "id": 11302883,
-      "entry": 11302883,
-      "entry_name": "Akshat's Team",
-      "player_name": "Akshat M",
-      "rank": 5,
-      "last_rank": 5,
-      "rank_sort": 5,
-      "event_total": 25,
-      "total": 432
+      "event_total": 50,
+      "total": 463
     },
     {
       "id": 11306997,
       "entry": 11306997,
       "entry_name": "coldpraxx",
       "player_name": "Hecker _PR",
-      "rank": 6,
+      "rank": 5,
       "last_rank": 6,
+      "rank_sort": 5,
+      "event_total": 57,
+      "total": 459
+    },
+    {
+      "id": 11302883,
+      "entry": 11302883,
+      "entry_name": "Akshat's Team",
+      "player_name": "Akshat M",
+      "rank": 6,
+      "last_rank": 5,
       "rank_sort": 6,
-      "event_total": 13,
-      "total": 415
+      "event_total": 51,
+      "total": 458
     },
     {
       "id": 9799371,
@@ -89,8 +89,8 @@
       "rank": 7,
       "last_rank": 7,
       "rank_sort": 7,
-      "event_total": 15,
-      "total": 412
+      "event_total": 37,
+      "total": 434
     },
     {
       "id": 11306205,
@@ -100,52 +100,52 @@
       "rank": 8,
       "last_rank": 8,
       "rank_sort": 8,
-      "event_total": 19,
-      "total": 410
-    },
-    {
-      "id": 11303169,
-      "entry": 11303169,
-      "entry_name": "Varun's Team",
-      "player_name": "Varun Siddam",
-      "rank": 9,
-      "last_rank": 9,
-      "rank_sort": 9,
-      "event_total": 18,
-      "total": 398
-    },
-    {
-      "id": 11302746,
-      "entry": 11302746,
-      "entry_name": "beru",
-      "player_name": "Aryan Choudhary",
-      "rank": 10,
-      "last_rank": 11,
-      "rank_sort": 10,
-      "event_total": 18,
-      "total": 392
-    },
-    {
-      "id": 11049055,
-      "entry": 11049055,
-      "entry_name": "AFC",
-      "player_name": "Adish Das",
-      "rank": 11,
-      "last_rank": 10,
-      "rank_sort": 11,
-      "event_total": 12,
-      "total": 391
+      "event_total": 35,
+      "total": 426
     },
     {
       "id": 11298366,
       "entry": 11298366,
       "entry_name": "Sreesh's team",
       "player_name": "Sreesh Srikanth",
-      "rank": 12,
+      "rank": 9,
       "last_rank": 12,
+      "rank_sort": 9,
+      "event_total": 53,
+      "total": 423
+    },
+    {
+      "id": 11303169,
+      "entry": 11303169,
+      "entry_name": "Varun's Team",
+      "player_name": "Varun Siddam",
+      "rank": 10,
+      "last_rank": 9,
+      "rank_sort": 10,
+      "event_total": 41,
+      "total": 421
+    },
+    {
+      "id": 11302746,
+      "entry": 11302746,
+      "entry_name": "beru",
+      "player_name": "Aryan Choudhary",
+      "rank": 11,
+      "last_rank": 11,
+      "rank_sort": 11,
+      "event_total": 38,
+      "total": 412
+    },
+    {
+      "id": 11049055,
+      "entry": 11049055,
+      "entry_name": "AFC",
+      "player_name": "Adish Das",
+      "rank": 12,
+      "last_rank": 10,
       "rank_sort": 12,
-      "event_total": 14,
-      "total": 384
+      "event_total": 22,
+      "total": 401
     },
     {
       "id": 11298381,
@@ -155,8 +155,8 @@
       "rank": 13,
       "last_rank": 13,
       "rank_sort": 13,
-      "event_total": 11,
-      "total": 373
+      "event_total": 37,
+      "total": 399
     },
     {
       "id": 11305633,
@@ -166,8 +166,8 @@
       "rank": 14,
       "last_rank": 14,
       "rank_sort": 14,
-      "event_total": 25,
-      "total": 363
+      "event_total": 41,
+      "total": 379
     },
     {
       "id": 11302927,
@@ -177,8 +177,8 @@
       "rank": 15,
       "last_rank": 15,
       "rank_sort": 15,
-      "event_total": 15,
-      "total": 339
+      "event_total": 40,
+      "total": 364
     },
     {
       "id": 11134514,
@@ -188,30 +188,30 @@
       "rank": 16,
       "last_rank": 16,
       "rank_sort": 16,
-      "event_total": 24,
-      "total": 334
-    },
-    {
-      "id": 11300892,
-      "entry": 11300892,
-      "entry_name": "Vidhatru's Team",
-      "player_name": "Vidhatru Donthi",
-      "rank": 17,
-      "last_rank": 18,
-      "rank_sort": 17,
-      "event_total": 15,
-      "total": 305
+      "event_total": 50,
+      "total": 360
     },
     {
       "id": 9971421,
       "entry": 9971421,
       "entry_name": "unactivated_liver",
       "player_name": "rishon rejish",
-      "rank": 18,
+      "rank": 17,
       "last_rank": 17,
+      "rank_sort": 17,
+      "event_total": 39,
+      "total": 330
+    },
+    {
+      "id": 11300892,
+      "entry": 11300892,
+      "entry_name": "Vidhatru's Team",
+      "player_name": "Vidhatru Donthi",
+      "rank": 18,
+      "last_rank": 18,
       "rank_sort": 18,
-      "event_total": 8,
-      "total": 299
+      "event_total": 29,
+      "total": 319
     },
     {
       "id": 11352647,
@@ -221,16 +221,23 @@
       "rank": 19,
       "last_rank": 19,
       "rank_sort": 19,
-      "event_total": 12,
-      "total": 292
+      "event_total": 23,
+      "total": 303
     }
   ],
   "news": [
     {
-      "title": "Rulli justifies Donnarumma call but Man City fail to put pressure on Arsenal",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cw2334r01velo?at_medium=RSS&at_campaign=rss",
-      "description": "Geronimo Rulli justified Manchester City manager Enzo Maresca's decision to drop number one Gianluigi Donnarumma by keeping a clean sheet in Tuesday's goalless draw at Everton.",
-      "pubDate": "Tue, 29 Dec 2026 20:00:14 GMT",
+      "title": "Picked ahead of Welbeck and Estevao - who is Chelsea teenager Ezenwata?",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cm755dweyy73o?at_medium=RSS&at_campaign=rss",
+      "description": "With Joao Pedro only fit enough for the bench against Ipswich, who is Chizaram Ezenwata, the 18-year-old Chelsea boss Xabi Alonso has turned to?",
+      "pubDate": "Wed, 30 Dec 2026 20:08:01 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Freedman leaves role amid Premier League return links",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cr1eenwx0y47o?at_medium=RSS&at_campaign=rss",
+      "description": "Dougie Freedman leaves his role at Saudi Arabian side Diriyah amid reports linking him with a move back to the Premier League.",
+      "pubDate": "Wed, 30 Dec 2026 11:47:56 GMT",
       "source": "BBC Sport"
     },
     {
@@ -238,6 +245,13 @@
       "link": "https://www.bbc.co.uk/sport/football/articles/cm3vvw70lek6o?at_medium=RSS&at_campaign=rss",
       "description": "Tottenham Hotspur's clear improvement under Roberto de Zerbi risks stalling unless they sign a capable striker in January, says chief football writer Phil McNulty.",
       "pubDate": "Tue, 29 Dec 2026 23:23:18 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Rulli justifies Donnarumma call but Man City fail to put pressure on Arsenal",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cw2334r01velo?at_medium=RSS&at_campaign=rss",
+      "description": "Geronimo Rulli justified Manchester City manager Enzo Maresca's decision to drop number one Gianluigi Donnarumma by keeping a clean sheet in Tuesday's goalless draw at Everton.",
+      "pubDate": "Tue, 29 Dec 2026 20:00:14 GMT",
       "source": "BBC Sport"
     },
     {
@@ -262,38 +276,24 @@
       "source": "BBC Sport"
     },
     {
-      "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c90kkgz05eg3o?at_medium=RSS&at_campaign=rss",
-      "description": "Chelsea defender Wesley Fofana apologises to fans, saying it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.",
-      "pubDate": "Tue, 29 Dec 2026 14:17:07 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Aluko likely to lead Ipswich in next two games",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c8lyyzkwv29do?at_medium=RSS&at_campaign=rss",
-      "description": "Sone Aluko is likely to stay in charge of Ipswich Town for their next two Premier League games as they search for a replacement for Gary O'Neil.",
-      "pubDate": "Tue, 29 Dec 2026 17:20:53 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "The potential striker signings that could save a club's season",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cq9vvm2yjp9yo?at_medium=RSS&at_campaign=rss",
-      "description": "BBC Sport looks at some of the strikers who could be available this January.",
-      "pubDate": "Tue, 29 Dec 2026 08:21:46 GMT",
-      "source": "BBC Sport"
-    },
-    {
-      "title": "Pogba urges legends to stop 'killing' Man Utd in media",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c3lyyd8g4v44o?at_medium=RSS&at_campaign=rss",
-      "description": "Former Manchester United midfielder Paul Pogba urges ex-players to stop \"killing\" the current squad in the media amid the club's struggles this season.",
-      "pubDate": "Tue, 29 Dec 2026 11:39:58 GMT",
-      "source": "BBC Sport"
-    },
-    {
       "title": "Five-star Leeds thrash Hull to move into top four",
       "link": "https://www.bbc.co.uk/sport/football/videos/ck879wwwl4gpo?at_medium=RSS&at_campaign=rss",
       "description": "Leeds United end Hull City's unbeaten home league record this season in emphatic style as the away side win 5-0 to move into the Premier League top four.",
       "pubDate": "Tue, 29 Dec 2026 22:29:08 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Everton left to rue missed chances in goalless draw against Man City",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cmx28rrryqqeo?at_medium=RSS&at_campaign=rss",
+      "description": "Geronimo Rulli enjoys a clean sheet on his Premier League debut, as the Manchester City goalkeeper frustrates Everton at the Hill Dickinson Stadium, as the Premier League match between the two sides finishes goalless.",
+      "pubDate": "Tue, 29 Dec 2026 22:58:30 GMT",
+      "source": "BBC Sport"
+    },
+    {
+      "title": "Marmoush scores but Tottenham held at home by Brighton",
+      "link": "https://www.bbc.co.uk/sport/football/videos/cr0jx666v1yjo?at_medium=RSS&at_campaign=rss",
+      "description": "Omar Marmoush responds to recent criticism from his manager Roberto De Zerbi by scoring for Tottenham, but it's not enough for victory, as the home side are held to a 1-1 draw with Brighton in the Premier League.",
+      "pubDate": "Tue, 29 Dec 2026 22:29:05 GMT",
       "source": "BBC Sport"
     }
   ]
