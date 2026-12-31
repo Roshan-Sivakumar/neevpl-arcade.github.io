@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-31T03:34:53.694Z",
+  "updated_at": "2026-12-31T11:37:11.184Z",
   "current_gw": 18,
   "gw_meta": {
     "name": "Gameweek 18",
     "finished": false,
     "deadline_time": "2026-12-29T18:00:00Z",
-    "average_entry_score": 54,
-    "highest_score": 139
+    "average_entry_score": 56,
+    "highest_score": 140
   },
   "league": {
     "id": 2497227,
@@ -23,8 +23,8 @@
       "rank": 1,
       "last_rank": 1,
       "rank_sort": 1,
-      "event_total": 83,
-      "total": 533
+      "event_total": 79,
+      "total": 529
     },
     {
       "id": 11303325,
@@ -93,25 +93,25 @@
       "total": 464
     },
     {
-      "id": 11298366,
-      "entry": 11298366,
-      "entry_name": "Sreesh's team",
-      "player_name": "Sreesh Srikanth",
-      "rank": 8,
-      "last_rank": 12,
-      "rank_sort": 8,
-      "event_total": 71,
-      "total": 441
-    },
-    {
       "id": 11302746,
       "entry": 11302746,
       "entry_name": "beru",
       "player_name": "Aryan Choudhary",
-      "rank": 9,
+      "rank": 8,
       "last_rank": 11,
-      "rank_sort": 9,
+      "rank_sort": 8,
       "event_total": 65,
+      "total": 439
+    },
+    {
+      "id": 11298366,
+      "entry": 11298366,
+      "entry_name": "Sreesh's team",
+      "player_name": "Sreesh Srikanth",
+      "rank": 9,
+      "last_rank": 12,
+      "rank_sort": 9,
+      "event_total": 69,
       "total": 439
     },
     {
@@ -144,8 +144,8 @@
       "rank": 12,
       "last_rank": 13,
       "rank_sort": 12,
-      "event_total": 65,
-      "total": 427
+      "event_total": 68,
+      "total": 430
     },
     {
       "id": 11049055,
@@ -155,8 +155,8 @@
       "rank": 13,
       "last_rank": 10,
       "rank_sort": 13,
-      "event_total": 45,
-      "total": 424
+      "event_total": 47,
+      "total": 426
     },
     {
       "id": 11305633,
@@ -188,8 +188,8 @@
       "rank": 16,
       "last_rank": 16,
       "rank_sort": 16,
-      "event_total": 53,
-      "total": 363
+      "event_total": 54,
+      "total": 364
     },
     {
       "id": 9971421,
@@ -221,8 +221,8 @@
       "rank": 19,
       "last_rank": 19,
       "rank_sort": 19,
-      "event_total": 35,
-      "total": 315
+      "event_total": 41,
+      "total": 321
     }
   ],
   "news": [
@@ -276,7 +276,7 @@
       "source": "BBC Sport"
     },
     {
-      "title": "A sliding doors moment - so will the real Liverpool now stand up?",
+      "title": "A sliding-doors moment - so will the real Liverpool now stand up?",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmp331yd7r5lo?at_medium=RSS&at_campaign=rss",
       "description": "Tyrone Mings' red card helps Liverpool to an improbable 5-2 comeback win at Aston Villa - but concerns remain over their persistent flaws.",
       "pubDate": "Thu, 31 Dec 2026 00:58:09 GMT",
@@ -290,10 +290,10 @@
       "source": "BBC Sport"
     },
     {
-      "title": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cx4gg2mj93lvo?at_medium=RSS&at_campaign=rss",
-      "description": "Mikel Arteta says leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been \"extremely painful\" - but he is still a player he \"loves\".",
-      "pubDate": "Wed, 30 Dec 2026 23:45:38 GMT",
+      "title": "Transfer sagas and wonder kids - young players to watch in 2027",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo?at_medium=RSS&at_campaign=rss",
+      "description": "From wonder kids to transfer sagas, BBC Sport takes a look at the young players to keep an eye on in 2027.",
+      "pubDate": "Thu, 31 Dec 2026 08:05:56 GMT",
       "source": "BBC Sport"
     }
   ]
