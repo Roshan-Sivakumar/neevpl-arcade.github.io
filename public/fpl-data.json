@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31T11:37:11.184Z",
+  "updated_at": "2026-12-31T19:02:18.484Z",
   "current_gw": 18,
   "gw_meta": {
     "name": "Gameweek 18",
-    "finished": false,
+    "finished": true,
     "deadline_time": "2026-12-29T18:00:00Z",
     "average_entry_score": 56,
     "highest_score": 140
@@ -276,24 +276,24 @@
       "source": "BBC Sport"
     },
     {
-      "title": "A sliding-doors moment - so will the real Liverpool now stand up?",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmp331yd7r5lo?at_medium=RSS&at_campaign=rss",
-      "description": "Tyrone Mings' red card helps Liverpool to an improbable 5-2 comeback win at Aston Villa - but concerns remain over their persistent flaws.",
-      "pubDate": "Thu, 31 Dec 2026 00:58:09 GMT",
+      "title": "Real Madrid agree to sign Gabriel, 16, on three-year deal",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro?at_medium=RSS&at_campaign=rss",
+      "description": "Real Madrid agree to sign Manchester United's highly rated forward JJ Gabriel on a three-year contract.",
+      "pubDate": "Thu, 31 Dec 2026 16:28:02 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Why Man Utd's January agenda hangs on Rashford's future",
-      "link": "https://www.bbc.co.uk/sport/football/articles/c65yy5xl4k5qo?at_medium=RSS&at_campaign=rss",
-      "description": "Marcus Rashford's recent form has changed the mood around him - and whether he stays at Manchester United will dictate their January strategy.",
-      "pubDate": "Thu, 31 Dec 2026 00:08:49 GMT",
+      "title": "Farke signs new Leeds deal until 2029",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cw244qg6n9d2o?at_medium=RSS&at_campaign=rss",
+      "description": "Leeds United manager Daniel Farke signs a new deal with the club to extend his stay until 2029.",
+      "pubDate": "Thu, 31 Dec 2026 13:59:50 GMT",
       "source": "BBC Sport"
     },
     {
-      "title": "Transfer sagas and wonder kids - young players to watch in 2027",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm2l5d5kkywxo?at_medium=RSS&at_campaign=rss",
-      "description": "From wonder kids to transfer sagas, BBC Sport takes a look at the young players to keep an eye on in 2027.",
-      "pubDate": "Thu, 31 Dec 2026 08:05:56 GMT",
+      "title": "Everton aiming to have new owners by summer 2027",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo?at_medium=RSS&at_campaign=rss",
+      "description": "Everton are optimistic they will have new owners by summer 2027 as talks over a sale progress.",
+      "pubDate": "Thu, 31 Dec 2026 17:01:59 GMT",
       "source": "BBC Sport"
     }
   ]
